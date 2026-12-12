@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 2 Tutorial Solutions (Q1–Q23): Sequences &amp; Series — IC Notes 2.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-unit="tut2">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">∫</span>
+        <span>IC Notes 2.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Unit Navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="chapter0.html" class="nav-pill">Ch 0</a>
+        <a href="unit1.html" class="nav-pill">Unit 1</a>
+        <a href="unit2.html" class="nav-pill">Unit 2</a>
+        <a href="unit3.html" class="nav-pill">Unit 3</a>
+        <a href="unit4.html" class="nav-pill">Unit 4</a>
+        <a href="unit5.html" class="nav-pill">Unit 5</a>
+        <a href="tutorials.html" class="nav-pill active">📝 Tutorials</a>
+        <a href="formulas.html" class="nav-pill">📐 Formulas</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-syllabus btn-sm" data-open-syllabus>📋 Syllabus</button>
+        <button type="button" class="btn icon-btn" data-theme-toggle aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="unit-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Unit 2 Tutorial · Q1–Q23</div>
+      <ul class="toc-list">
+        <li><a href="#tut2-seq">Q1–Q5: Sequence Limits</a></li>
+        <li><a href="#tut2-mono">Q6–Q10: Bounds &amp; Monotonicity</a></li>
+        <li><a href="#tut2-ser">Q11–Q18: Series Convergence &amp; Sum</a></li>
+        <li><a href="#tut2-pow">Q19–Q23: Power, Taylor &amp; Maclaurin</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div style="font-size:0.82rem; font-weight:700;" id="unit-progress-label">0 of 4 sections mastered (0%)</div>
+        <div class="progress-track"><div class="progress-fill" id="unit-progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="unit-hero">
+        <span class="badge">Adani University Tutorial Sheet · Sequences &amp; Series · 23 Questions · Zero Skipped Steps</span>
+        <h1>Unit 2 Tutorial: Sequences &amp; Series (Q1 – Q23)</h1>
+        <p style="margin:0; color:var(--text-muted);">
+          Every question Q1 through Q23 from your Sequences &amp; Series Tutorial Sheet is solved step by step below—explaining why each method is chosen and showing every fraction, sign flip, and algebra step without shortcuts.
+        </p>
+      </section>
+
+      <div class="unit-toolbar">
+        <input type="search" id="unit-search" class="search-input" placeholder="Search Q1..Q23 (e.g., Q9, Q15, Sandwich, Taylor, power)..." />
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="unit2.html" class="btn btn-sm">📘 Back to Unit 2 Notes</a>
+          <a href="tut-unit3.html" class="btn btn-primary btn-sm">Next: Unit 3 Tutorial →</a>
+        </div>
+      </div>
+
+      <!-- PART A: Q1-Q5 -->
+      <section class="lesson-section" id="tut2-seq">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Tutorial Part A · Sequence Limits</span>
+            <h2>Q1 – Q5: Evaluating Sequence Limits Step by Step</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t2-s1" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q1: Find lim<sub>n→∞</sub> √(n² + 4n) / (n + 1)</span><span class="tag tag-pdf">Q1</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Step 1: Why we cannot plug in ∞ directly</div>
+              <p>If <span class="m">n</span> becomes huge, both top and bottom go to <span class="m">∞</span> (giving meaningless <span class="m">∞/∞</span>). So we factor out the highest power of <span class="m">n</span> to make tiny <span class="m">1/n</span> fractions that shrink to 0!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Step 2: Factor n² out inside the square root, then divide top &amp; bottom by n</div>
+              <div class="calc-note">
+                1) Inside the square root: <span class="m">n<sup>2</sup> + 4n = n<sup>2</sup>(1 + <span class="frac"><span class="n">4</span><span class="d">n</span></span>)</span> (check: <span class="m">n<sup>2</sup>·1 + n<sup>2</sup>·(4/n) = n<sup>2</sup> + 4n</span>!).<br>
+                2) Since <span class="m">n &gt; 0</span>, <span class="m"><span class="sqrt"><span class="rad">√</span><span class="radicand">n<sup>2</sup></span></span> = n</span>, so top becomes <span class="m">n <span class="sqrt"><span class="rad">√</span><span class="radicand">1 + 4/n</span></span></span>.<br>
+                3) On bottom: <span class="m">n + 1 = n(1 + <span class="frac"><span class="n">1</span><span class="d">n</span></span>)</span>.<br>
+                4) Cancel <span class="m">n</span> top and bottom, then take <span class="m">n → ∞</span> (<span class="m">4/n → 0</span>, <span class="m">1/n → 0</span>): <span class="m"><span class="frac"><span class="n"><span class="sqrt"><span class="rad">√</span><span class="radicand">1 + 0</span></span></span><span class="d">1 + 0</span></span> = <span class="frac"><span class="n">1</span><span class="d">1</span></span> = 1</span>.
+              </div>
+            </div>
+            <div class="final-ans">Q1: Limit = 1.</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q2: Find lim<sub>n→∞</sub> (1 + 3/n)ⁿ</span><span class="tag tag-pdf">Q2 · 1^∞ Form</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Step 1: Spot the 1^∞ form &amp; bring exponent down using ln</div>
+              <p>Inside becomes <span class="m">1 + 0 = 1</span> while outer power <span class="m">n → ∞</span>. Let <span class="m">L = lim (1 + 3/n)<sup>n</sup></span>. Take natural log <span class="m">ln</span> of both sides so <span class="m">ln(A<sup>n</sup>) = n ln A</span>:</p>
+              <div class="mb">ln L = <span class="op"><span class="op-main">lim</span><span class="op-sub">n→∞</span></span> n ln(1 + <span class="frac"><span class="n">3</span><span class="d">n</span></span>)</div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Step 2: Change t = 1/n and apply L’Hospital’s Rule</div>
+              <div class="calc-note">
+                Put <span class="m">t = <span class="frac"><span class="n">1</span><span class="d">n</span></span></span>, so <span class="m">n = <span class="frac"><span class="n">1</span><span class="d">t</span></span></span> and as <span class="m">n → ∞</span>, <span class="m">t → 0<sup>+</sup></span>.<br>
+                Expression becomes <span class="m"><span class="frac"><span class="n">ln(1 + 3t)</span><span class="d">t</span></span></span> (at <span class="m">t=0</span>: <span class="m"><span class="frac"><span class="n">ln 1</span><span class="d">0</span></span> = <span class="frac"><span class="n">0</span><span class="d">0</span></span></span>!).<br>
+                Differentiate top (<span class="m">1/(1+3t) × 3</span>) and bottom (<span class="m">1</span>): <span class="m"><span class="frac"><span class="n">3</span><span class="d">1 + 3t</span></span> → <span class="frac"><span class="n">3</span><span class="d">1 + 0</span></span> = 3</span>.<br>
+                Undo <span class="m">ln</span>: <span class="m">ln L = 3 ⇒ L = e<sup>3</sup></span>.
+              </div>
+            </div>
+            <div class="final-ans">Q2: Limit = e³.</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q3: Test aₙ = (−1)ⁿ n/(n + 1) &nbsp;|&nbsp; Q4: lim (2ⁿ + (−2)ⁿ)/3ⁿ &nbsp;|&nbsp; Q5: lim n! / nⁿ</span><span class="tag tag-pdf">Q3 – Q5</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q3 Step-by-Step: Split into Even and Odd positions</div>
+              <p>A sequence converges ONLY if ALL terms walk toward ONE target. Look at even vs odd positions:</p>
+              <div class="calc-note">
+                • Even positions (<span class="m">n = 2, 4, 6, ...</span>): <span class="m">(−1)<sup>n</sup> = +1</span>. So <span class="m">a<sub>n</sub> = +<span class="frac"><span class="n">n</span><span class="d">n + 1</span></span> = <span class="frac"><span class="n">1</span><span class="d">1 + 1/n</span></span> → +1</span>.<br>
+                • Odd positions (<span class="m">n = 1, 3, 5, ...</span>): <span class="m">(−1)<sup>n</sup> = −1</span>. So <span class="m">a<sub>n</sub> = −<span class="frac"><span class="n">n</span><span class="d">n + 1</span></span> → −1</span>.
+              </div>
+              <p>Because even terms climb to <span class="m">+1</span> while odd terms dive to <span class="m">−1</span>, they never settle to one value ⇒ <strong>Diverges</strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q4 Step-by-Step: Sandwich (2ⁿ + (−2)ⁿ) / 3ⁿ</div>
+              <div class="calc-note">
+                If <span class="m">n</span> is odd, <span class="m">(−2)<sup>n</sup> = −2<sup>n</sup></span>, so numerator <span class="m">2<sup>n</sup> − 2<sup>n</sup> = 0</span>!<br>
+                If <span class="m">n</span> is even, <span class="m">(−2)<sup>n</sup> = +2<sup>n</sup></span>, so numerator <span class="m">2<sup>n</sup> + 2<sup>n</sup> = 2 · 2<sup>n</sup></span>.<br>
+                Thus for EVERY <span class="m">n</span>: <span class="m">0 ≤ <span class="frac"><span class="n">2<sup>n</sup> + (−2)<sup>n</sup></span><span class="d">3<sup>n</sup></span></span> ≤ 2 · (<span class="frac"><span class="n">2</span><span class="d">3</span></span>)<sup>n</sup></span>.<br>
+                Because <span class="m"><span class="frac"><span class="n">2</span><span class="d">3</span></span> &lt; 1</span>, multiplying <span class="m">2/3</span> by itself endlessly makes <span class="m">(2/3)<sup>n</sup> → 0</span> ⇒ by Sandwich Theorem, limit is <strong>0</strong>!
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q5 Step-by-Step: Sandwich n! / nⁿ</div>
+              <div class="calc-note">
+                Write out <span class="m">n! = 1 · 2 · 3 ··· n</span> over <span class="m">n<sup>n</sup> = n · n · n ··· n</span> (<span class="m">n</span> copies of <span class="m">n</span>):<br>
+                <span class="m">0 &lt; <span class="frac"><span class="n">n!</span><span class="d">n<sup>n</sup></span></span> = (<span class="frac"><span class="n">1</span><span class="d">n</span></span>) · (<span class="frac"><span class="n">2</span><span class="d">n</span></span> · <span class="frac"><span class="n">3</span><span class="d">n</span></span> · ... · <span class="frac"><span class="n">n</span><span class="d">n</span></span>)</span>.<br>
+                Since every fraction in the second parentheses has top <span class="m">≤ n</span>, EVERY one of them is <span class="m">≤ 1</span>! Multiplying them gives at most 1:<br>
+                <span class="m">0 &lt; <span class="frac"><span class="n">n!</span><span class="d">n<sup>n</sup></span></span> ≤ <span class="frac"><span class="n">1</span><span class="d">n</span></span> · 1 = <span class="frac"><span class="n">1</span><span class="d">n</span></span></span>. Both fences <span class="m">0</span> and <span class="m">1/n</span> go to 0 ⇒ Sandwich forces <strong>Convergent; limit = 0</strong>.
+              </div>
+            </div>
+            <div class="final-ans">Q3: Divergent &nbsp;|&nbsp; Q4: 0 &nbsp;|&nbsp; Q5: Converges to 0.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART A CONT: Q6-Q10 -->
+      <section class="lesson-section" id="tut2-mono">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Tutorial Part A (Continued) · Bounds &amp; Direction</span>
+            <h2>Q6 – Q10: Checking Boundedness, Increasing/Decreasing &amp; Limits</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t2-s2" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q6: Bounds of n sin(1/n) &nbsp;|&nbsp; Q7: Monotonicity of n² − 4n &nbsp;|&nbsp; Q8: (−1)ⁿ n/(n+1)</span><span class="tag tag-pdf">Q6 – Q8</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q6: n sin(1/n)</div>
+              <p>For <span class="m">n ≥ 1</span>, angle <span class="m">θ = <span class="frac"><span class="n">1</span><span class="d">n</span></span></span> lies inside <span class="m">(0, 1]</span> radians (under <span class="m">π/2 ≈ 1.57</span>). Here <span class="m">0 &lt; sin(θ) &lt; θ</span> always holds in calculus!</p>
+              <div class="calc-note">Replace <span class="m">θ</span> by <span class="m">1/n</span>: <span class="m">0 &lt; sin(<span class="frac"><span class="n">1</span><span class="d">n</span></span>) &lt; <span class="frac"><span class="n">1</span><span class="d">n</span></span></span>. Multiply every piece by positive <span class="m">n</span>: <span class="m">0 &lt; n sin(<span class="frac"><span class="n">1</span><span class="d">n</span></span>) &lt; 1</span>!<br>Limit as <span class="m">n → ∞</span> (put <span class="m">t = 1/n → 0</span>): <span class="m"><span class="frac"><span class="n">sin t</span><span class="d">t</span></span> → 1</span>.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q7: aₙ = n² − 4n — Check first terms &amp; compute aₙ₊₁ − aₙ</div>
+              <div class="calc-note">
+                List first terms: <span class="m">a<sub>1</sub> = 1−4 = −3</span>, <span class="m">a<sub>2</sub> = 4−8 = −4</span> (went down!), <span class="m">a<sub>3</sub> = 9−12 = −3</span> (went up!), <span class="m">a<sub>4</sub> = 16−16 = 0</span>.<br>
+                Exact algebra: <span class="m">a<sub>n+1</sub> = (n+1)<sup>2</sup> − 4(n+1) = (n<sup>2</sup> + 2n + 1) − (4n + 4) = n<sup>2</sup> − 2n − 3</span>.<br>
+                Subtract <span class="m">a<sub>n</sub> = n<sup>2</sup> − 4n</span>: <span class="m">(n<sup>2</sup> − 2n − 3) − (n<sup>2</sup> − 4n) = 2n − 3</span>.<br>
+                Solve <span class="m">2n − 3 ≥ 0 ⇒ 2n ≥ 3 ⇒ n ≥ 1.5</span>. Whole numbers <span class="m">n ≥ 2</span> make it always positive!
+              </div>
+              <p>Verdict: Strictly <strong>increasing for all n ≥ 2</strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q8: (−1)ⁿ n/(n + 1)</div>
+              <div class="calc-note">Write out first 4 terms: <span class="m">a<sub>1</sub> = −<span class="frac"><span class="n">1</span><span class="d">2</span></span> = −0.5</span>, <span class="m">a<sub>2</sub> = +<span class="frac"><span class="n">2</span><span class="d">3</span></span> ≈ +0.67</span> (rose!), <span class="m">a<sub>3</sub> = −<span class="frac"><span class="n">3</span><span class="d">4</span></span> = −0.75</span> (fell!), <span class="m">a<sub>4</sub> = +<span class="frac"><span class="n">4</span><span class="d">5</span></span> = +0.8</span> (rose!).</div>
+              <p>Because signs keep flipping up and down, it is <strong>neither increasing nor decreasing</strong>.</p>
+            </div>
+            <div class="final-ans">Q6: Bounded (0 &lt; aₙ &lt; 1), lim = 1 | Q7: Increasing for n ≥ 2 | Q8: Neither.</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q9: n² / (n² + n + 1) &nbsp;|&nbsp; Q10: √(n + 1) − √n</span><span class="tag tag-pdf">Q9 &amp; Q10 · Monotone Convergence</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q9: Check aₙ₊₁ − aₙ, Bounds &amp; Limit for n²/(n² + n + 1)</div>
+              <div class="calc-note">
+                1) Write <span class="m">a<sub>n+1</sub></span> denominator: <span class="m">(n+1)<sup>2</sup> + (n+1) + 1 = (n<sup>2</sup> + 2n + 1) + n + 2 = n<sup>2</sup> + 3n + 3</span>.<br>
+                2) Subtract <span class="m"><span class="frac"><span class="n">(n+1)<sup>2</sup></span><span class="d">n<sup>2</sup>+3n+3</span></span> − <span class="frac"><span class="n">n<sup>2</sup></span><span class="d">n<sup>2</sup>+n+1</span></span></span>: multiply tops carefully!<br>
+                • Left top × Right bottom: <span class="m">(n<sup>2</sup>+2n+1)(n<sup>2</sup>+n+1) = n<sup>4</sup>+n<sup>3</sup>+n<sup>2</sup> + 2n<sup>3</sup>+2n<sup>2</sup>+2n + n<sup>2</sup>+n+1 = n<sup>4</sup> + 3n<sup>3</sup> + 4n<sup>2</sup> + 3n + 1</span>.<br>
+                • Right top × Left bottom: <span class="m">n<sup>2</sup>(n<sup>2</sup>+3n+3) = n<sup>4</sup> + 3n<sup>3</sup> + 3n<sup>2</sup></span>.<br>
+                • Subtract: <span class="m">n<sup>4</sup>−n<sup>4</sup> = 0</span>, <span class="m">3n<sup>3</sup>−3n<sup>3</sup> = 0</span>, <span class="m">4n<sup>2</sup>−3n<sup>2</sup> = n<sup>2</sup></span>, leaving <span class="m"><strong>n<sup>2</sup> + 3n + 1 &gt; 0</strong></span> over positive bottom ⇒ <strong>Increasing</strong>!<br>
+                3) Bounds: <span class="m">n<sup>2</sup> &gt; 0</span> and <span class="m">n<sup>2</sup> &lt; n<sup>2</sup> + n + 1</span>, so <span class="m">0 &lt; a<sub>n</sub> &lt; 1</span> (<strong>Bounded</strong>!).<br>
+                4) Limit: divide top &amp; bottom by <span class="m">n<sup>2</sup></span>: <span class="m"><span class="frac"><span class="n">1</span><span class="d">1 + 1/n + 1/n<sup>2</sup></span></span> → 1</span>.
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q10: Rationalize √(n + 1) − √n to see everything at once!</div>
+              <p>Why multiply top and bottom by <span class="m"><span class="sqrt"><span class="rad">√</span><span class="radicand">n+1</span></span> + <span class="sqrt"><span class="rad">√</span><span class="radicand">n</span></span></span>? Because <span class="m">(A − B)(A + B) = A<sup>2</sup> − B<sup>2</sup></span> deletes the square roots on top!</p>
+              <div class="calc-note">
+                Top: <span class="m">(<span class="sqrt"><span class="rad">√</span><span class="radicand">n+1</span></span>)<sup>2</sup> − (<span class="sqrt"><span class="rad">√</span><span class="radicand">n</span></span>)<sup>2</sup> = (n + 1) − n = 1</span>.<br>
+                So <span class="m">a<sub>n</sub> = <span class="frac"><span class="n">1</span><span class="d"><span class="sqrt"><span class="rad">√</span><span class="radicand">n+1</span></span> + <span class="sqrt"><span class="rad">√</span><span class="radicand">n</span></span></span></span></span>.<br>
+                • As <span class="m">n</span> increases, bottom gets strictly larger, so dividing 1 by a bigger bottom gives a smaller fraction ⇒ <strong>Decreasing</strong>!<br>
+                • Bottom is always positive (at least <span class="m">√2 + 1</span>), so <span class="m">0 &lt; a<sub>n</sub> ≤ √2 − 1</span> (<strong>Bounded</strong>!).<br>
+                • Limit as <span class="m">n → ∞</span>: <span class="m"><span class="frac"><span class="n">1</span><span class="d">∞</span></span> = <strong>0</strong></span>.
+              </div>
+            </div>
+            <div class="final-ans">Q9: Increasing &amp; bounded, lim = 1 &nbsp;|&nbsp; Q10: Decreasing &amp; bounded, lim = 0.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART B: Q11-Q18 -->
+      <section class="lesson-section" id="tut2-ser">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Tutorial Part B · Convergence Tests &amp; Geometric Series</span>
+            <h2>Q11 – Q18: Choosing &amp; Applying Every Test Step by Step</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t2-s3" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q11 (Divergence), Q12 (Integral), Q13 (Ratio) &amp; Q14 (Root Test)</span><span class="tag tag-pdf">Q11 – Q14</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q11: ∑ (4n³ − 2n + 1)/(n³ + 5) &amp; Q12: ∑<sub>n=2</sub><sup>∞</sup> 1/(n √ln n)</div>
+              <p><strong>Q11 (Always check lim a<sub>n</sub> first!):</strong> Divide top &amp; bottom by <span class="m">n<sup>3</sup></span>: <span class="m"><span class="frac"><span class="n">4 − 2/n<sup>2</sup> + 1/n<sup>3</sup></span><span class="d">1 + 5/n<sup>3</sup></span></span> → <span class="frac"><span class="n">4</span><span class="d">1</span></span> = 4 ≠ 0</span>. Because we keep adding terms near 4 forever, the sum blows up ⇒ <strong>Divergent</strong>!</p>
+              <p><strong>Q12 (Integral Test):</strong> <span class="m">f(x) = 1/(x √(ln x))</span> is positive and decreasing for <span class="m">x ≥ 2</span>. Set <span class="m">u = ln x, du = (1/x) dx</span>:</p>
+              <div class="calc-note"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>ln N</span><span>ln 2</span></span></span> u<sup>−1/2</sup> du = [2√u]<sub>ln 2</sub><sup>ln N</sup> = 2√(ln N) − 2√(ln 2) → ∞</div>
+              <p>Because the integral diverges to <span class="m">∞</span>, Q12 is <strong>Divergent</strong>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q13 (Ratio Test: ∑ n³/3ⁿ) &amp; Q14 (Cauchy Root Test: ∑ ((2n²+1)/(4n²+3))ⁿ)</div>
+              <div class="calc-note">
+                <strong>Q13:</strong> <span class="m">a<sub>n</sub> = n<sup>3</sup>/3<sup>n</sup></span> and <span class="m">a<sub>n+1</sub> = (n+1)<sup>3</sup>/3<sup>n+1</sup></span>.<br>
+                Ratio <span class="m"><span class="frac"><span class="n">a<sub>n+1</sub></span><span class="d">a<sub>n</sub></span></span> = <span class="frac"><span class="n">(n+1)<sup>3</sup></span><span class="d">3<sup>n+1</sup></span></span> · <span class="frac"><span class="n">3<sup>n</sup></span><span class="d">n<sup>3</sup></span></span> = (<span class="frac"><span class="n">n + 1</span><span class="d">n</span></span>)<sup>3</sup> · <span class="frac"><span class="n">1</span><span class="d">3</span></span></span> (since <span class="m">3<sup>n</sup>/3<sup>n+1</sup> = 1/3</span>).<br>
+                Limit as <span class="m">n → ∞</span>: <span class="m">(1 + 0)<sup>3</sup> · <span class="frac"><span class="n">1</span><span class="d">3</span></span> = <span class="frac"><span class="n">1</span><span class="d">3</span></span> &lt; 1</span> ⇒ <strong>Convergent</strong>!<br><br>
+                <strong>Q14:</strong> Take <span class="m">1/n</span> power to peel off the outer <span class="m">n</span> exponent: <span class="m">(a<sub>n</sub>)<sup>1/n</sup> = <span class="frac"><span class="n">2n<sup>2</sup> + 1</span><span class="d">4n<sup>2</sup> + 3</span></span></span>.<br>
+                Divide top &amp; bottom by <span class="m">n<sup>2</sup></span>: <span class="m"><span class="frac"><span class="n">2 + 1/n<sup>2</sup></span><span class="d">4 + 3/n<sup>2</sup></span></span> → <span class="frac"><span class="n">2</span><span class="d">4</span></span> = <span class="frac"><span class="n">1</span><span class="d">2</span></span> &lt; 1</span> ⇒ <strong>Convergent</strong>!
+              </div>
+            </div>
+            <div class="final-ans">Q11: Divergent | Q12: Divergent | Q13: Convergent | Q14: Convergent.</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q15 (Alternating), Q16 (Absolute), Q17 (Factorial Ratio) &amp; Q18 (Geometric Sum)</span><span class="tag tag-pdf">Q15 – Q18</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q15 &amp; Q16: Absolute vs Conditional Convergence</div>
+              <p><strong>Q15: <span class="m">∑<sub>n=2</sub><sup>∞</sup> (−1)<sup>n</sup> <span class="frac"><span class="n">ln n</span><span class="d">n</span></span></span>.</strong></p>
+              <div class="calc-note">
+                1) Test original alternating series with Leibnitz (<span class="m">u<sub>n</sub> = (ln n)/n</span>):<br>
+                • Differentiate <span class="m">f(x) = <span class="frac"><span class="n">ln x</span><span class="d">x</span></span></span> by Quotient Rule: <span class="m"><span class="frac"><span class="n">(1/x)·x − (ln x)·1</span><span class="d">x<sup>2</sup></span></span> = <span class="frac"><span class="n">1 − ln x</span><span class="d">x<sup>2</sup></span></span></span>. Since <span class="m">ln 3 &gt; ln e = 1</span>, numerator is negative for all <span class="m">n ≥ 3</span> ⇒ shrinking!<br>
+                • Limit via L'Hospital (<span class="m">∞/∞</span>): <span class="m"><span class="frac"><span class="n">1/n</span><span class="d">1</span></span> → 0</span>! So original alternating series <strong>Converges</strong>.<br>
+                2) Test absolute value <span class="m">∑ <span class="frac"><span class="n">ln n</span><span class="d">n</span></span></span>: since <span class="m">ln n &gt; 1</span> for <span class="m">n ≥ 3</span>, <span class="m"><span class="frac"><span class="n">ln n</span><span class="d">n</span></span> &gt; <span class="frac"><span class="n">1</span><span class="d">n</span></span></span>. Harmonic series <span class="m">∑ 1/n</span> diverges ⇒ positive version <strong>Diverges</strong>!
+              </div>
+              <p>Verdict Q15: <strong>Conditionally Convergent</strong>!</p>
+              <p><strong>Q16: <span class="m">∑ (−1)<sup>n</sup> / n<sup>4/3</sup></span>.</strong> Absolute value gives <span class="m">∑ 1/n<sup>4/3</sup></span>, a p-series with <span class="m">p = 4/3 ≈ 1.33 &gt; 1</span> (converges!) ⇒ <strong>Absolutely Convergent</strong>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q17 (∑ n!/6ⁿ) &amp; Q18 (∑<sub>n=0</sub><sup>∞</sup> (−3/5)ⁿ Exact Sum)</div>
+              <div class="calc-note">
+                <strong>Q17:</strong> Ratio <span class="m"><span class="frac"><span class="n">a<sub>n+1</sub></span><span class="d">a<sub>n</sub></span></span> = <span class="frac"><span class="n">(n+1)!</span><span class="d">6<sup>n+1</sup></span></span> · <span class="frac"><span class="n">6<sup>n</sup></span><span class="d">n!</span></span> = <span class="frac"><span class="n">(n+1) · n!</span><span class="d">6 · 6<sup>n</sup></span></span> · <span class="frac"><span class="n">6<sup>n</sup></span><span class="d">n!</span></span> = <span class="frac"><span class="n">n + 1</span><span class="d">6</span></span> → ∞ &gt; 1</span> ⇒ <strong>Divergent</strong>.<br><br>
+                <strong>Q18:</strong> Plug <span class="m">n = 0</span> for first term <span class="m">a = (−3/5)<sup>0</sup> = 1</span>. Each next term multiplies by <span class="m">r = −<span class="frac"><span class="n">3</span><span class="d">5</span></span></span>. Since <span class="m">|r| = 0.6 &lt; 1</span>, it converges!<br>
+                Bottom of <span class="m"><span class="frac"><span class="n">a</span><span class="d">1 − r</span></span></span>: <span class="m">1 − (−<span class="frac"><span class="n">3</span><span class="d">5</span></span>) = <span class="frac"><span class="n">5</span><span class="d">5</span></span> + <span class="frac"><span class="n">3</span><span class="d">5</span></span> = <span class="frac"><span class="n">8</span><span class="d">5</span></span></span>. Flip &amp; multiply: <span class="m">1 × <span class="frac"><span class="n">5</span><span class="d">8</span></span> = <strong><span class="frac"><span class="n">5</span><span class="d">8</span></span></strong></span>.
+              </div>
+            </div>
+            <div class="final-ans">Q15: Conditionally Convergent | Q16: Absolutely Convergent | Q17: Divergent | Q18: Convergent, S = 5/8.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART C: Q19-Q23 -->
+      <section class="lesson-section" id="tut2-pow">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Tutorial Part C · Power, Taylor &amp; Maclaurin Series</span>
+            <h2>Q19 – Q23: Intervals, Sums &amp; Polynomial Approximations</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t2-s4" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q19: ∑ (x−2)ⁿ/10ⁿ &nbsp;|&nbsp; Q20: ∑ (2x)ⁿ &nbsp;|&nbsp; Q21: ∑ n! xⁿ / (3·6·9···3n)</span><span class="tag tag-pdf">Q19 – Q21 · Power Series</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q19 Step-by-Step: Geometric Power Series Centered at x = 2</div>
+              <p>Rewrite <span class="m">(<span class="frac"><span class="n">x − 2</span><span class="d">10</span></span>)<sup>n</sup></span>. At <span class="m">n=0</span>, first term <span class="m">a = 1</span>; ratio <span class="m">r = <span class="frac"><span class="n">x − 2</span><span class="d">10</span></span></span>.</p>
+              <div class="calc-note">
+                Geometric condition: <span class="m">|<span class="frac"><span class="n">x − 2</span><span class="d">10</span></span>| &lt; 1 ⇒ −1 &lt; <span class="frac"><span class="n">x − 2</span><span class="d">10</span></span> &lt; 1</span>.<br>
+                Multiply all 3 parts by 10: <span class="m">−10 &lt; x − 2 &lt; 10</span>. Add 2 to all 3 parts: <span class="m"><strong>−8 &lt; x &lt; 12</strong></span>!<br>
+                (At endpoints <span class="m">x=−8, 12</span>, terms are <span class="m">(±1)<sup>n</sup></span> which fail divergence test ⇒ keep open parentheses <span class="m">(−8, 12)</span>.)<br>
+                Sum formula: <span class="m"><span class="frac"><span class="n">1</span><span class="d">1 − (x − 2)/10</span></span></span>. Multiply top &amp; bottom by 10: <span class="m"><span class="frac"><span class="n">10</span><span class="d">10 − (x − 2)</span></span> = <span class="frac"><span class="n">10</span><span class="d">10 − x + 2</span></span> = <strong><span class="frac"><span class="n">10</span><span class="d">12 − x</span></span></strong></span>.
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q20 &amp; Q21 Step-by-Step</div>
+              <div class="calc-note">
+                <strong>Q20:</strong> First term <span class="m">1</span>, ratio <span class="m">2x</span>. Need <span class="m">|2x| &lt; 1 ⇒ −1 &lt; 2x &lt; 1 ⇒ <strong>−1/2 &lt; x &lt; 1/2</strong></span>. Sum: <span class="m"><strong><span class="frac"><span class="n">1</span><span class="d">1 − 2x</span></span></strong></span>.<br><br>
+                <strong>Q21:</strong> Notice bottom multiplies <span class="m">(3·1)(3·2)(3·3)···(3·n)</span>. Pull out all <span class="m">n</span> copies of 3: bottom = <span class="m">3<sup>n</sup> · (1·2···n) = 3<sup>n</sup> n!</span>!<br>
+                Cancel <span class="m">n!</span> top and bottom! Left with pure geometric series <span class="m">∑<sub>n=1</sub><sup>∞</sup> (<span class="frac"><span class="n">x</span><span class="d">3</span></span>)<sup>n</sup></span>!<br>
+                Because <span class="m">n</span> starts at <strong>1</strong> (not 0!), first term <span class="m">a = <span class="frac"><span class="n">x</span><span class="d">3</span></span></span> and ratio <span class="m">r = <span class="frac"><span class="n">x</span><span class="d">3</span></span></span>.<br>
+                Need <span class="m">|x/3| &lt; 1 ⇒ <strong>(−3, 3)</strong></span>. Sum: <span class="m"><span class="frac"><span class="n">x/3</span><span class="d">1 − x/3</span></span> = <strong><span class="frac"><span class="n">x</span><span class="d">3 − x</span></span></strong></span> (multiplying top/bottom by 3!).
+              </div>
+            </div>
+            <div class="final-ans">Q19: (−8, 12), S=10/(12−x) | Q20: (−1/2, 1/2), S=1/(1−2x) | Q21: (−3, 3), S=x/(3−x).</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q22: Taylor Polynomials T₀..T₃ of √(1 − x) at a = 0 &nbsp;|&nbsp; Q23: Maclaurin of x²/(x + 1)</span><span class="tag tag-pdf">Q22 &amp; Q23</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q22: Differentiate f(x) = (1 − x)¹/² Three Times Without Skipping Chain Rule</div>
+              <div class="calc-note">
+                • Value at 0: <span class="m">f(0) = √(1 − 0) = 1 ⇒ <strong>T<sub>0</sub>(x) = 1</strong></span>.<br>
+                • 1st deriv (inner deriv of <span class="m">1 − x</span> is <span class="m">−1</span>!): <span class="m">f′(x) = <span class="frac"><span class="n">1</span><span class="d">2</span></span>(1−x)<sup>−1/2</sup>(−1) = −<span class="frac"><span class="n">1</span><span class="d">2</span></span>(1−x)<sup>−1/2</sup> ⇒ f′(0) = −<span class="frac"><span class="n">1</span><span class="d">2</span></span></span>.<br>
+                So <span class="m"><strong>T<sub>1</sub>(x) = 1 − <span class="frac"><span class="n">x</span><span class="d">2</span></span></strong></span>.<br>
+                • 2nd deriv: <span class="m">f′′(x) = (−<span class="frac"><span class="n">1</span><span class="d">2</span></span>)(−<span class="frac"><span class="n">1</span><span class="d">2</span></span>)(1−x)<sup>−3/2</sup>(−1)</span>. Count minus signs: THREE minuses multiply to <span class="m">−</span>! <span class="m">f′′(0) = −<span class="frac"><span class="n">1</span><span class="d">4</span></span></span>.<br>
+                Divide by <span class="m">2! = 2</span>: <span class="m"><span class="frac"><span class="n">−1/4</span><span class="d">2</span></span> = −<span class="frac"><span class="n">1</span><span class="d">8</span></span> ⇒ <strong>T<sub>2</sub>(x) = 1 − <span class="frac"><span class="n">x</span><span class="d">2</span></span> − <span class="frac"><span class="n">x<sup>2</sup></span><span class="d">8</span></span></strong></span>.<br>
+                • 3rd deriv: <span class="m">f′′′(x) = (−<span class="frac"><span class="n">1</span><span class="d">4</span></span>)(−<span class="frac"><span class="n">3</span><span class="d">2</span></span>)(1−x)<sup>−5/2</sup>(−1) = −<span class="frac"><span class="n">3</span><span class="d">8</span></span>(1−x)<sup>−5/2</sup> ⇒ f′′′(0) = −<span class="frac"><span class="n">3</span><span class="d">8</span></span></span>.<br>
+                Divide by <span class="m">3! = 6</span>: <span class="m"><span class="frac"><span class="n">−3/8</span><span class="d">6</span></span> = −<span class="frac"><span class="n">3</span><span class="d">48</span></span> = −<span class="frac"><span class="n">1</span><span class="d">16</span></span> ⇒ <strong>T<sub>3</sub>(x) = 1 − <span class="frac"><span class="n">x</span><span class="d">2</span></span> − <span class="frac"><span class="n">x<sup>2</sup></span><span class="d">8</span></span> − <span class="frac"><span class="n">x<sup>3</sup></span><span class="d">16</span></span></strong></span>.
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q23: Express x²/(x + 1) using Geometric Series 1/(1 − r) = ∑ rⁿ</div>
+              <div class="calc-note">
+                Write <span class="m"><span class="frac"><span class="n">x<sup>2</sup></span><span class="d">1 + x</span></span> = x<sup>2</sup> · <span class="frac"><span class="n">1</span><span class="d">1 − (−x)</span></span></span>. Set <span class="m">r = −x</span> (valid when <span class="m">|−x| = |x| &lt; 1</span>):<br>
+                <span class="m"><span class="frac"><span class="n">1</span><span class="d">1 + x</span></span> = <span class="op"><span class="op-top">∞</span><span class="op-main sum-sym">∑</span><span class="op-sub">n=0</span></span> (−x)<sup>n</sup> = <span class="op"><span class="op-top">∞</span><span class="op-main sum-sym">∑</span><span class="op-sub">n=0</span></span> (−1)<sup>n</sup> x<sup>n</sup></span>.<br>
+                Multiply every term by <span class="m">x<sup>2</sup></span> (add 2 to power <span class="m">x<sup>n</sup></span>): <span class="m"><strong><span class="op"><span class="op-top">∞</span><span class="op-main sum-sym">∑</span><span class="op-sub">n=0</span></span> (−1)<sup>n</sup> x<sup>n+2</sup></strong></span> for <span class="m">|x| &lt; 1</span>.
+              </div>
+            </div>
+            <div class="final-ans">Every solution Q1–Q23 matches the Official Answer Table!</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="unit-footer-nav">
+        <a href="tut-unit1.html" class="btn">← Previous: Unit 1 Tutorial</a>
+        <a href="tut-unit3.html" class="btn btn-primary">Next: Unit 3 Tutorial + QB (50 Qs) →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    IC Notes 2.0 · Unit 2 Official Tutorial Solutions (Q1–Q23)
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

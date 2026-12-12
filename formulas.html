@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formula &amp; Definitions Vault (Units 1–5) — IC Notes 2.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-unit="formulas">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">∫</span>
+        <span>IC Notes 2.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Unit Navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="chapter0.html" class="nav-pill">Ch 0</a>
+        <a href="unit1.html" class="nav-pill">Unit 1</a>
+        <a href="unit2.html" class="nav-pill">Unit 2</a>
+        <a href="unit3.html" class="nav-pill">Unit 3</a>
+        <a href="unit4.html" class="nav-pill">Unit 4</a>
+        <a href="unit5.html" class="nav-pill">Unit 5</a>
+        <a href="tutorials.html" class="nav-pill">📝 Tutorials</a>
+        <a href="formulas.html" class="nav-pill active">📐 Formulas</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-syllabus btn-sm" data-open-syllabus>📋 Syllabus</button>
+        <button type="button" class="btn icon-btn" data-theme-toggle aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="unit-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Formula Vault · Quick Exam Map</div>
+      <ul class="toc-list">
+        <li><a href="#f-ch0">Ch 0: Algebra, Derivatives &amp; Integrals</a></li>
+        <li><a href="#f-u1">Unit 1: Improper, Beta &amp; Gamma</a></li>
+        <li><a href="#f-u2">Unit 2: Sequences &amp; Series Tests</a></li>
+        <li><a href="#f-u3">Unit 3: Multivariable, Euler &amp; Jacobian</a></li>
+        <li><a href="#f-u4">Unit 4: 1st &amp; Higher Order ODEs</a></li>
+        <li><a href="#f-u5">Unit 5: Matrices &amp; Eigenvalues</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div style="font-size:0.82rem; font-weight:700;" id="unit-progress-label">0 of 6 sheets reviewed (0%)</div>
+        <div class="progress-track"><div class="progress-fill" id="unit-progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="unit-hero">
+        <span class="badge">Exam Revision &amp; Beginner Formula Handbook · Units 1–5</span>
+        <h1>Formula &amp; Key Definitions Vault</h1>
+        <p style="margin:0; color:var(--text-muted);">
+          Every important formula, symbol meaning, theorem, and "When do I use this?" rule across the entire course — explained in plain everyday English for quick revision and exam prep.
+        </p>
+      </section>
+
+      <div class="unit-toolbar">
+        <input type="search" id="unit-search" class="search-input" placeholder="Search any formula or test (e.g., Gamma, Ratio, Euler, Wronskian, Rank)..." />
+        <a href="tutorials.html" class="btn btn-primary btn-sm">📝 Go to 188 Solved Tutorial Qs →</a>
+      </div>
+
+      <!-- Ch 0 -->
+      <section class="lesson-section" id="f-ch0">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Chapter 0 · Foundation</span>
+            <h2>Basic Calculus, Derivatives, Integrals &amp; L'Hospital's Rule</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="f-ch0" /> Reviewed</label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Formula / Rule</th><th>Beginner Explanation (When &amp; Why)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Power Derivative</strong></td><td><span class="m"><span class="frac"><span class="n">d</span><span class="d">dx</span></span>(x<sup>n</sup>) = n x<sup>n−1</sup></span></td><td>Bring exponent <span class="m">n</span> down in front to multiply, then subtract 1 from the exponent.</td></tr>
+              <tr><td><strong>Power Integral</strong></td><td><span class="m">∫ x<sup>n</sup> dx = <span class="frac"><span class="n">x<sup>n+1</sup></span><span class="d">n + 1</span></span> + C</span> (<span class="m">n ≠ −1</span>)</td><td>Add 1 to the exponent, then divide by the new exponent. For <span class="m">n = −1</span> (<span class="m">1/x</span>), use <span class="m">ln|x|</span>!</td></tr>
+              <tr><td><strong>Integration by Parts</strong></td><td><span class="m">∫ u dv = uv − ∫ v du</span></td><td>Pick <span class="m">u</span> that gets simpler when differentiated (<span class="m">ln x, x<sup>n</sup></span>) and <span class="m">dv</span> that integrates nicely (<span class="m">e<sup>x</sup>, sin x</span>).</td></tr>
+              <tr><td><strong>FTC Part I &amp; II</strong></td><td><span class="m"><span class="frac"><span class="n">d</span><span class="d">dx</span></span> ∫<sub>a</sub><sup>x</sup> f(t)dt = f(x)</span>; &nbsp;<span class="m">∫<sub>a</sub><sup>b</sup> f(x)dx = F(b) − F(a)</span></td><td>Part I swaps <span class="m">t → x</span>; Part II computes definite area using top limit minus bottom limit.</td></tr>
+              <tr><td><strong>L’Hospital’s Rule</strong></td><td><span class="m">lim <span class="frac"><span class="n">f(x)</span><span class="d">g(x)</span></span> = lim <span class="frac"><span class="n">f'(x)</span><span class="d">g'(x)</span></span></span></td><td>Use ONLY when plugging in gives <span class="m">0/0</span> or <span class="m">∞/∞</span>. Differentiate TOP and BOTTOM separately!</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a href="chapter0.html" class="btn btn-sm">Open Chapter 0 Full Lessons →</a>
+      </section>
+
+      <!-- Unit 1 -->
+      <section class="lesson-section" id="f-u1">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Unit 1 · 5% Weightage</span>
+            <h2>Improper Integrals, Beta &amp; Gamma Functions</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="f-u1" /> Reviewed</label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Topic</th><th>Formula</th><th>How to Use It</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Type I (p-Test at ∞)</strong></td><td><span class="m">∫<sub>1</sub><sup>∞</sup> <span class="frac"><span class="n">1</span><span class="d">x<sup>p</sup></span></span> dx</span></td><td>Converges to <span class="m">1/(p−1)</span> if <strong>p &gt; 1</strong>; Diverges if <strong>p ≤ 1</strong>.</td></tr>
+              <tr><td><strong>Type II (p-Test at 0)</strong></td><td><span class="m">∫<sub>0</sub><sup>1</sup> <span class="frac"><span class="n">1</span><span class="d">x<sup>p</sup></span></span> dx</span></td><td>Reversed rule! Converges if <strong>p &lt; 1</strong>; Diverges if <strong>p ≥ 1</strong>.</td></tr>
+              <tr><td><strong>Gamma Definition</strong></td><td><span class="m">Γ(n) = ∫<sub>0</sub><sup>∞</sup> t<sup>n−1</sup> e<sup>−t</sup> dt</span> (<span class="m">n &gt; 0</span>)</td><td>Match power of <span class="m">t</span> to <span class="m">n − 1</span>! Whole numbers: <span class="m">Γ(n) = (n − 1)!</span>, <span class="m">Γ(1) = 1</span>, <span class="m">Γ(1/2) = √π</span>.</td></tr>
+              <tr><td><strong>Gamma Reduction</strong></td><td><span class="m">Γ(n + 1) = n Γ(n)</span></td><td>Peels 1 off fractional inputs: e.g., <span class="m">Γ(5/2) = (3/2)(1/2)√π = 3√π/4</span>.</td></tr>
+              <tr><td><strong>Beta &amp; Gamma Link</strong></td><td><span class="m">B(m, n) = ∫<sub>0</sub><sup>1</sup> t<sup>m−1</sup>(1−t)<sup>n−1</sup> dt = <span class="frac"><span class="n">Γ(m)Γ(n)</span><span class="d">Γ(m+n)</span></span></span></td><td>Also symmetric: <span class="m">B(m, n) = B(n, m)</span>.</td></tr>
+              <tr><td><strong>Beta Trig Form</strong></td><td><span class="m">∫<sub>0</sub><sup>π/2</sup> sin<sup>2p−1</sup>θ cos<sup>2q−1</sup>θ dθ = <span class="frac"><span class="n">1</span><span class="d">2</span></span> B(p, q)</span></td><td>Set <span class="m">2p − 1 = sine power</span> and <span class="m">2q − 1 = cosine power</span> to solve <span class="m">p, q</span>.</td></tr>
+              <tr><td><strong>Reflection Formula</strong></td><td><span class="m">Γ(n) Γ(1 − n) = <span class="frac"><span class="n">π</span><span class="d">sin(nπ)</span></span></span></td><td>Valid for <span class="m">0 &lt; n &lt; 1</span> (check: <span class="m">n = 1/2 ⇒ Γ(1/2)² = π</span>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="unit1.html" class="btn btn-sm">Open Unit 1 Notes →</a>
+          <a href="tut-unit1.html" class="btn btn-sm">📝 Unit 1 Tutorial (Q1–26)</a>
+        </div>
+      </section>
+
+      <!-- Unit 2 -->
+      <section class="lesson-section" id="f-u2">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Unit 2 · 25% Weightage</span>
+            <h2>Sequences, Series Convergence Tests &amp; Taylor Polynomials</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="f-u2" /> Reviewed</label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Test / Formula</th><th>Expression</th><th>Decision Rule</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Geometric Series</strong></td><td><span class="m">∑<sub>n=0</sub><sup>∞</sup> ar<sup>n</sup></span></td><td>Converges if <span class="m">|r| &lt; 1</span> to sum <span class="m">S = <span class="frac"><span class="n">first term</span><span class="d">1 − r</span></span></span>; diverges if <span class="m">|r| ≥ 1</span>.</td></tr>
+              <tr><td><strong>p-Series Test</strong></td><td><span class="m">∑<sub>n=1</sub><sup>∞</sup> <span class="frac"><span class="n">1</span><span class="d">n<sup>p</sup></span></span></span></td><td>Converges if <strong>p &gt; 1</strong>; Diverges if <strong>p ≤ 1</strong> (<span class="m">p=1</span> is Harmonic series).</td></tr>
+              <tr><td><strong>nth-Term Divergence</strong></td><td><span class="m">L = lim<sub>n→∞</sub> a<sub>n</sub></span></td><td>If <span class="m">L ≠ 0</span> ⇒ GUARANTEED Divergent! If <span class="m">L = 0</span> ⇒ Inconclusive (try another test!).</td></tr>
+              <tr><td><strong>D’Alembert Ratio</strong></td><td><span class="m">L = lim<sub>n→∞</sub> |a<sub>n+1</sub> / a<sub>n</sub>|</span></td><td><span class="m">L &lt; 1</span> ⇒ Converges; <span class="m">L &gt; 1</span> ⇒ Diverges; <span class="m">L = 1</span> ⇒ Fails (try Raabe!).</td></tr>
+              <tr><td><strong>Raabe’s Rescue Test</strong></td><td><span class="m">R = lim<sub>n→∞</sub> n(a<sub>n</sub>/a<sub>n+1</sub> − 1)</span></td><td>Use when Ratio Test hits 1! <span class="m">R &gt; 1</span> ⇒ Converges; <span class="m">R &lt; 1</span> ⇒ Diverges.</td></tr>
+              <tr><td><strong>Cauchy nth-Root Test</strong></td><td><span class="m">L = lim<sub>n→∞</sub> (a<sub>n</sub>)<sup>1/n</sup></span></td><td>Great when entire term is raised to power <span class="m">n</span>! <span class="m">L &lt; 1</span> conv, <span class="m">L &gt; 1</span> div.</td></tr>
+              <tr><td><strong>Leibnitz (Alternating)</strong></td><td><span class="m">∑ (−1)<sup>n−1</sup> u<sub>n</sub></span> (<span class="m">u<sub>n</sub> &gt; 0</span>)</td><td>Converges if BOTH (1) <span class="m">u<sub>n+1</sub> ≤ u<sub>n</sub></span> (shrinking) AND (2) <span class="m">lim u<sub>n</sub> = 0</span>.</td></tr>
+              <tr><td><strong>1D Taylor Series</strong></td><td><span class="m">∑<sub>n=0</sub><sup>∞</sup> <span class="frac"><span class="n">f<sup>(n)</sup>(a)</span><span class="d">n!</span></span>(x − a)<sup>n</sup></span></td><td>Maclaurin Series is the special case centered at <span class="m">a = 0</span>!</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="unit2.html" class="btn btn-sm">Open Unit 2 Notes →</a>
+          <a href="tut-unit2.html" class="btn btn-sm">📝 Unit 2 Tutorial (Q1–23)</a>
+        </div>
+      </section>
+
+      <!-- Unit 3 -->
+      <section class="lesson-section" id="f-u3">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Unit 3 · 25% Weightage</span>
+            <h2>Several Variables: Euler, Extrema, Lagrange, Gradient &amp; Jacobian</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="f-u3" /> Reviewed</label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Concept</th><th>Formula</th><th>Beginner Memory Aid</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Euler Homogeneous</strong></td><td><span class="m">x u<sub>x</sub> + y u<sub>y</sub> = n u</span></td><td>If scaling <span class="m">(x,y) → (tx,ty)</span> pulls out <span class="m">t<sup>n</sup></span>, degree = <span class="m">n</span>. (Disguised <span class="m">f(u)</span>: RHS = <span class="m">n f(u)/f'(u)</span>.)</td></tr>
+              <tr><td><strong>2D Extrema (r,s,t)</strong></td><td><span class="m">D = rt − s<sup>2</sup></span> (<span class="m">r=f<sub>xx</sub>, s=f<sub>xy</sub>, t=f<sub>yy</sub></span>)</td><td>First set <span class="m">f<sub>x</sub>=0, f<sub>y</sub>=0</span>. <span class="m">D&gt;0, r&gt;0</span> Min; <span class="m">D&gt;0, r&lt;0</span> Max; <span class="m">D&lt;0</span> Saddle.</td></tr>
+              <tr><td><strong>Lagrange Multipliers</strong></td><td><span class="m">∇f = λ ∇g</span> with <span class="m">g(x,y,z) = c</span></td><td>Equate partial derivatives of <span class="m">L = f − λ(g − c)</span> to 0 to solve <span class="m">x, y, z</span>.</td></tr>
+              <tr><td><strong>Gradient &amp; D<sub>u</sub>f</strong></td><td><span class="m">D<sub>u</sub>f = ∇f · <span class="frac"><span class="n"><span class="vec">v</span></span><span class="d">|<span class="vec">v</span>|</span></span></span></td><td>ALWAYS divide direction vector <span class="vec">v</span> by its own length <span class="m">|<span class="vec">v</span>|</span> before dotting!</td></tr>
+              <tr><td><strong>Tangent Plane</strong></td><td><span class="m">F<sub>x</sub>(x−x<sub>0</sub>)+F<sub>y</sub>(y−y<sub>0</sub>)+F<sub>z</sub>(z−z<sub>0</sub>)=0</span></td><td>At <span class="m">(x<sub>0</sub>,y<sub>0</sub>,z<sub>0</sub>)</span>; Normal line puts <span class="m">F<sub>x</sub>, F<sub>y</sub>, F<sub>z</sub></span> in denominators!</td></tr>
+              <tr><td><strong>2×2 Jacobian</strong></td><td><span class="m">∂(u,v)/∂(x,y) = u<sub>x</sub>v<sub>y</sub> − u<sub>y</sub>v<sub>x</sub></span></td><td>Row 1 = partials of <span class="m">u</span>, Row 2 = partials of <span class="m">v</span>, then cross-subtract!</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="unit3.html" class="btn btn-sm">Open Unit 3 Notes →</a>
+          <a href="tut-unit3.html" class="btn btn-sm">📝 Unit 3 Tutorial + QB (50 Qs)</a>
+        </div>
+      </section>
+
+      <!-- Unit 4 -->
+      <section class="lesson-section" id="f-u4">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Unit 4 · 30% Weightage (Largest!)</span>
+            <h2>1st Order &amp; Higher Order ODE Formulas</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="f-u4" /> Reviewed</label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Equation Type</th><th>Method / Formula</th><th>Key Step</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Exact ODE</strong></td><td><span class="m">∂M/∂y = ∂N/∂x</span></td><td>Integrate <span class="m">M</span> wrt <span class="m">x</span> (freezing <span class="m">y</span>) + terms of <span class="m">N</span> free of <span class="m">x</span> <span class="m">= C</span>.</td></tr>
+              <tr><td><strong>Linear 1st Order</strong></td><td><span class="m">y' + P(x)y = Q(x)</span> ⇒ <span class="m">I.F. = e<sup>∫ P dx</sup></span></td><td>Solution is <span class="m">y · (I.F.) = ∫ Q · (I.F.) dx + C</span>.</td></tr>
+              <tr><td><strong>Bernoulli ODE</strong></td><td><span class="m">y' + P y = Q y<sup>n</sup></span></td><td>Divide by <span class="m">y<sup>n</sup></span> and substitute <span class="m">v = y<sup>1−n</sup></span> to make it Linear!</td></tr>
+              <tr><td><strong>Clairaut’s Eq.</strong></td><td><span class="m">y = px + f(p)</span> (<span class="m">p = y'</span>)</td><td>General: swap <span class="m">p → C</span>; Singular envelope: solve <span class="m">x + f'(p) = 0</span>.</td></tr>
+              <tr><td><strong>Wronskian &amp; Variation</strong></td><td><span class="m">W = y<sub>1</sub>y<sub>2</sub>' − y<sub>2</sub>y<sub>1</sub>'</span></td><td>Standardize <span class="m">y''+Py'+Qy=R</span>; <span class="m">u<sub>1</sub> = −∫ (y<sub>2</sub>R)/W dx</span>, <span class="m">u<sub>2</sub> = +∫ (y<sub>1</sub>R)/W dx</span>.</td></tr>
+              <tr><td><strong>Operator 1/f(D)</strong></td><td><span class="m">e<sup>ax</sup>: D→a</span> &nbsp;|&nbsp; <span class="m">sin(ax): D²→−a²</span></td><td>If denominator turns 0 (Failure!), multiply by <span class="m">x</span> and differentiate denominator!</td></tr>
+              <tr><td><strong>Euler–Cauchy</strong></td><td>Set <span class="m">x = e<sup>t</sup></span> (<span class="m">t = ln x</span>)</td><td><span class="m">xD = θ</span>, &nbsp;<span class="m">x²D² = θ(θ−1)</span> where <span class="m">θ = d/dt</span>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="unit4.html" class="btn btn-sm">Open Unit 4 Notes →</a>
+          <a href="tut-unit4.html" class="btn btn-sm">📝 Unit 4 Tutorials + QB (59 Qs)</a>
+        </div>
+      </section>
+
+      <!-- Unit 5 -->
+      <section class="lesson-section" id="f-u5">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Unit 5 · 15% Weightage</span>
+            <h2>Matrices, Rank, Inverse, Cayley-Hamilton &amp; Diagonalization</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="f-u5" /> Reviewed</label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Topic</th><th>Rule / Formula</th><th>What It Tells You</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Rank ρ(A)</strong></td><td>Count nonzero rows in REF</td><td>Tells the number of truly independent rows/equations in <span class="m">A</span>.</td></tr>
+              <tr><td><strong>Gauss–Jordan Inverse</strong></td><td><span class="m">[A | I] → [I | A<sup>−1</sup>]</span></td><td>Apply row operations across both halves until left becomes Identity <span class="m">I</span>.</td></tr>
+              <tr><td><strong>System Consistency</strong></td><td>Compare <span class="m">ρ(A)</span> vs <span class="m">ρ([A|B])</span></td><td><span class="m">&lt;</span> means No Solution; <span class="m">= n</span> means Unique; <span class="m">= r &lt; n</span> means <span class="m">n−r</span> free params!</td></tr>
+              <tr><td><strong>Eigenvalues &amp; Shortcuts</strong></td><td><span class="m">|A − λI| = 0</span>, <span class="m">tr(A) = ∑λ</span>, <span class="m">|A| = ∏λ</span></td><td>3×3 fast eq: <span class="m">λ<sup>3</sup> − S<sub>1</sub>λ<sup>2</sup> + S<sub>2</sub>λ − |A| = 0</span> (<span class="m">S<sub>1</sub></span>=trace, <span class="m">S<sub>2</sub></span>=diagonal minors).</td></tr>
+              <tr><td><strong>Cayley–Hamilton</strong></td><td><span class="m">A</span> satisfies <span class="m">p(A) = O</span></td><td>Plug matrix <span class="m">A</span> into its own characteristic eq to get <span class="m">A<sup>−1</sup></span> or powers!</td></tr>
+              <tr><td><strong>Diagonalization &amp; Powers</strong></td><td><span class="m">P<sup>−1</sup>AP = D</span> ⇒ <span class="m">A<sup>k</sup> = P D<sup>k</sup> P<sup>−1</sup></span></td><td>Possible when <span class="m">GM = AM</span> for every <span class="m">λ</span> (<span class="m">GM = n − ρ(A − λI)</span>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="unit5.html" class="btn btn-sm">Open Unit 5 Notes →</a>
+          <a href="tut-unit5.html" class="btn btn-sm">📝 Unit 5 Tutorial + Extra (30 Qs)</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    IC Notes 2.0 · Formula &amp; Key Definitions Vault (Units 1–5)
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

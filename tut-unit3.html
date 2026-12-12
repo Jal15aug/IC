@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 3 Tutorial &amp; Question Bank (50 Qs): Multivariable Calculus — IC Notes 2.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-unit="tut3">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">∫</span>
+        <span>IC Notes 2.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Unit Navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="chapter0.html" class="nav-pill">Ch 0</a>
+        <a href="unit1.html" class="nav-pill">Unit 1</a>
+        <a href="unit2.html" class="nav-pill">Unit 2</a>
+        <a href="unit3.html" class="nav-pill">Unit 3</a>
+        <a href="unit4.html" class="nav-pill">Unit 4</a>
+        <a href="unit5.html" class="nav-pill">Unit 5</a>
+        <a href="tutorials.html" class="nav-pill active">📝 Tutorials</a>
+        <a href="formulas.html" class="nav-pill">📐 Formulas</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-syllabus btn-sm" data-open-syllabus>📋 Syllabus</button>
+        <button type="button" class="btn icon-btn" data-theme-toggle aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="unit-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Unit 3 Tutorial + QB · 50 Qs</div>
+      <ul class="toc-list">
+        <li><a href="#tut3-main">Tutorial-3: Q1 – Q12</a></li>
+        <li><a href="#tut3-part2">Tutorial-3: Q13 – Q25</a></li>
+        <li><a href="#tut3-qb">Question Bank: QB Q1 – Q13</a></li>
+        <li><a href="#tut3-qb2">Question Bank: QB Q14 – Q25</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div style="font-size:0.82rem; font-weight:700;" id="unit-progress-label">0 of 4 sections mastered (0%)</div>
+        <div class="progress-track"><div class="progress-fill" id="unit-progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="unit-hero">
+        <span class="badge">Adani University Tutorial-3 + Question Bank · 50 Questions · Zero Skipped Steps</span>
+        <h1>Unit 3 Tutorial: Functions of Several Variables</h1>
+        <p style="margin:0; color:var(--text-muted);">
+          All <strong>25 Tutorial-3 questions</strong> and all <strong>25 Question Bank questions</strong> explained in patient, simple English with every partial derivative, factorization, dot product, and handout typo note shown step by step.
+        </p>
+      </section>
+
+      <div class="unit-toolbar">
+        <input type="search" id="unit-search" class="search-input" placeholder="Search 50 problems (e.g., Q15, box, sphere, heat, QB12, QB25)..." />
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="unit3.html" class="btn btn-sm">📘 Back to Unit 3 Notes</a>
+          <a href="tut-unit4.html" class="btn btn-primary btn-sm">Next: Unit 4 Tutorials →</a>
+        </div>
+      </div>
+
+      <!-- PART 1: Q1 - Q12 -->
+      <section class="lesson-section" id="tut3-main">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Tutorial-3 Sheet · Part 1</span>
+            <h2>Tutorial-3 Questions: Q1 – Q12</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t3-s1" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q1–Q5: Chain Rule, Tangent Plane, Unit Normal &amp; Gradient Identities</span><span class="tag tag-pdf">Tutorial Q1 – Q5</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q1: z = tan⁻¹(x/y), x = u cos v, y = u sin v ⇒ Find ∂z/∂u and ∂z/∂v</div>
+              <p><strong>What it asks:</strong> How fast <span class="m">z</span> changes when we move <span class="m">u</span> or angle <span class="m">v</span>.</p>
+              <div class="calc-note">
+                1) Direct substitution: divide <span class="m">x/y = <span class="frac"><span class="n">u cos v</span><span class="d">u sin v</span></span> = <span class="frac"><span class="n">cos v</span><span class="d">sin v</span></span> = cot v = tan(<span class="frac"><span class="n">π</span><span class="d">2</span></span> − v)</span>.<br>
+                So <span class="m">z = <span class="frac"><span class="n">π</span><span class="d">2</span></span> − v</span> (variable <span class="m">u</span> disappears completely!). Therefore <strong><span class="m">∂z/∂u = 0</span></strong> and <strong><span class="m">∂z/∂v = −1</span></strong>.<br>
+                2) Chain Rule check: <span class="m">z<sub>x</sub> = <span class="frac"><span class="n">y</span><span class="d">x<sup>2</sup>+y<sup>2</sup></span></span>, z<sub>y</sub> = <span class="frac"><span class="n">−x</span><span class="d">x<sup>2</sup>+y<sup>2</sup></span></span></span>, and <span class="m">x<sup>2</sup>+y<sup>2</sup> = u<sup>2</sup>(cos<sup>2</sup>v + sin<sup>2</sup>v) = u<sup>2</sup></span>.<br>
+                • <span class="m">z<sub>u</sub> = z<sub>x</sub>(cos v) + z<sub>y</sub>(sin v) = <span class="frac"><span class="n">u sin v cos v − u cos v sin v</span><span class="d">u<sup>2</sup></span></span> = 0</span>.<br>
+                • <span class="m">z<sub>v</sub> = z<sub>x</sub>(−u sin v) + z<sub>y</sub>(u cos v) = <span class="frac"><span class="n">−u<sup>2</sup> sin<sup>2</sup>v − u<sup>2</sup> cos<sup>2</sup>v</span><span class="d">u<sup>2</sup></span></span> = −1</span>.
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q2: Tangent plane &amp; normal line to cos(πx) − x²y + e<sup>xz</sup> + yz = 4 at (0, 1, 2)</div>
+              <p>Let <span class="m">F(x, y, z) = cos(πx) − x<sup>2</sup>y + e<sup>xz</sup> + yz − 4 = 0</span>. Freeze two variables at a time and differentiate:</p>
+              <div class="calc-note">
+                • <span class="m">F<sub>x</sub> = −π sin(πx) − 2xy + z e<sup>xz</sup></span>. Plug <span class="m">(0,1,2)</span>: <span class="m">−π sin 0 − 2(0)(1) + 2 e<sup>0</sup> = 0 − 0 + 2(1) = <strong>2</strong></span>.<br>
+                • <span class="m">F<sub>y</sub> = 0 − x<sup>2</sup> + 0 + z = −x<sup>2</sup> + z</span>. Plug <span class="m">(0,1,2)</span>: <span class="m">−0<sup>2</sup> + 2 = <strong>2</strong></span>.<br>
+                • <span class="m">F<sub>z</sub> = 0 − 0 + x e<sup>xz</sup> + y = x e<sup>xz</sup> + y</span>. Plug <span class="m">(0,1,2)</span>: <span class="m">0(1) + 1 = <strong>1</strong></span>.<br>
+                <strong>Tangent Plane:</strong> <span class="m">2(x − 0) + 2(y − 1) + 1(z − 2) = 0 ⇒ 2x + 2y − 2 + z − 2 = 0 ⇒ <strong>2x + 2y + z = 4</strong></span>.<br>
+                <strong>Normal Line:</strong> Put <span class="m">F<sub>x</sub>, F<sub>y</sub>, F<sub>z</sub></span> underneath: <span class="m"><strong><span class="frac"><span class="n">x</span><span class="d">2</span></span> = <span class="frac"><span class="n">y − 1</span><span class="d">2</span></span> = <span class="frac"><span class="n">z − 2</span><span class="d">1</span></span></strong></span>.
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q3 (Unit Normal), Q4 (∇ ln r) &amp; Q5 (u = e<sup>x+y+z</sup>/(e<sup>x</sup>+e<sup>y</sup>+e<sup>z</sup>))</div>
+              <div class="calc-note">
+                <strong>Q3 (x²y + 2xz = 4 at (2, −2, 3)):</strong> Normal <span class="m">∇F = ⟨2xy + 2z, x<sup>2</sup>, 2x⟩</span>. At <span class="m">(2, −2, 3)</span>: <span class="m">⟨2(2)(−2) + 2(3), 2<sup>2</sup>, 2(2)⟩ = ⟨−8 + 6, 4, 4⟩ = ⟨−2, 4, 4⟩</span>. Length = <span class="m">√((−2)<sup>2</sup> + 4<sup>2</sup> + 4<sup>2</sup>) = √(4 + 16 + 16) = √36 = 6</span>. Divide each component by 6: <strong><span class="m">±<span class="frac"><span class="n">1</span><span class="d">3</span></span>(−<span class="hat">i</span> + 2<span class="hat">j</span> + 2<span class="hat">k</span>)</span></strong>.<br><br>
+                <strong>Q4 (∇(ln r)):</strong> Since <span class="m">r<sup>2</sup> = x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup></span>, <span class="m">r<sub>x</sub> = x/r, r<sub>y</sub> = y/r, r<sub>z</sub> = z/r</span>. By Chain Rule: <span class="m"><span class="frac"><span class="n">∂</span><span class="d">∂x</span></span>(ln r) = <span class="frac"><span class="n">1</span><span class="d">r</span></span>·<span class="frac"><span class="n">x</span><span class="d">r</span></span> = <span class="frac"><span class="n">x</span><span class="d">r<sup>2</sup></span></span></span>. Combining <span class="m">x<span class="hat">i</span> + y<span class="hat">j</span> + z<span class="hat">k</span> = <span class="vec">r̄</span></span> and using unit arrow <span class="m"><span class="hat">r</span> = <span class="vec">r̄</span>/r</span> gives <span class="m"><span class="frac"><span class="n"><span class="vec">r̄</span></span><span class="d">r<sup>2</sup></span></span> = <strong><span class="frac"><span class="n">1</span><span class="d">r</span></span> <span class="hat">r</span></strong></span>!<br><br>
+                <strong>Q5:</strong> Set top <span class="m">N = e<sup>x+y+z</sup></span> and bottom <span class="m">S = e<sup>x</sup> + e<sup>y</sup> + e<sup>z</sup></span>. Differentiate <span class="m">N/S</span> by Quotient Rule wrt <span class="m">x</span>: <span class="m">u<sub>x</sub> = <span class="frac"><span class="n">N·S − N·e<sup>x</sup></span><span class="d">S<sup>2</sup></span></span></span>. Repeat for <span class="m">y</span> (<span class="m">(NS − N e<sup>y</sup>)/S<sup>2</sup></span>) and <span class="m">z</span> (<span class="m">(NS − N e<sup>z</sup>)/S<sup>2</sup></span>). Add all 3: <span class="m"><span class="frac"><span class="n">3NS − N(e<sup>x</sup>+e<sup>y</sup>+e<sup>z</sup>)</span><span class="d">S<sup>2</sup></span></span> = <span class="frac"><span class="n">3NS − NS</span><span class="d">S<sup>2</sup></span></span> = <span class="frac"><span class="n">2NS</span><span class="d">S<sup>2</sup></span></span> = <span class="frac"><span class="n">2N</span><span class="d">S</span></span> = <strong>2u</strong></span>!
+              </div>
+            </div>
+            <div class="final-ans">Q1: 0, −1 | Q2: 2x+2y+z=4 | Q3: ±(−i+2j+2k)/3 | Q4: r̂/r | Q5: 2u.</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q6–Q12: Angle Between Surfaces, Cube in Sphere, Dir. Derivative, Extrema, Plane Distance, Open Box &amp; Continuity</span><span class="tag tag-pdf">Tutorial Q6 – Q12</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q6 (Surface Angle) &amp; Q7 (Max Box in Sphere) &amp; Q8 (Directional Derivative)</div>
+              <div class="calc-note">
+                <strong>Q6 (x²+y²+z²=9 &amp; x²+y²−z=3 at (2,−1,2)):</strong> Normals are <span class="m">n<sub>1</sub> = ⟨2x, 2y, 2z⟩ = ⟨4, −2, 4⟩</span> (length <span class="m">√(16+4+16) = 6</span>) and <span class="m">n<sub>2</sub> = ⟨2x, 2y, −1⟩ = ⟨4, −2, −1⟩</span> (length <span class="m">√(16+4+1) = √21</span>). Dot product <span class="m">n<sub>1</sub>·n<sub>2</sub> = 4(4) + (−2)(−2) + 4(−1) = 16 + 4 − 4 = 16</span>. Angle <span class="m">cos θ = <span class="frac"><span class="n">16</span><span class="d">6√21</span></span> = <strong><span class="frac"><span class="n">8</span><span class="d">3√21</span></span></strong></span> ⇒ <span class="m">θ = cos<sup>−1</sup>(8/(3√21))</span>.<br><br>
+                <strong>Q7 (Cube in Sphere x²+y²+z²=R²):</strong> Place center at <span class="m">(0,0,0)</span>; corner at <span class="m">(x, y, z)</span> gives side lengths <span class="m">2x, 2y, 2z</span> and volume <span class="m">V = (2x)(2y)(2z) = 8xyz</span>. Set <span class="m">∇V = λ ∇g</span>: <span class="m">8yz = 2λx</span>, <span class="m">8xz = 2λy</span>, <span class="m">8xy = 2λz</span>. Multiply the 1st by <span class="m">x</span>, the 2nd by <span class="m">y</span>, and the 3rd by <span class="m">z</span>: <span class="m">8xyz = 2λx<sup>2</sup> = 2λy<sup>2</sup> = 2λz<sup>2</sup></span>! Canceling <span class="m">2λ ≠ 0</span> proves <span class="m">x<sup>2</sup> = y<sup>2</sup> = z<sup>2</sup></span>, so <span class="m">x = y = z</span> (positive lengths) ⇒ side lengths <span class="m">2x, 2y, 2z</span> are all equal ⇒ a <strong>Cube</strong>!<br><br>
+                <strong>Q8 (x³−xy²−z at (1,1,0) along ⟨2,−3,6⟩):</strong> <span class="m">∇f = ⟨3x<sup>2</sup>−y<sup>2</sup>, −2xy, −1⟩</span>. At <span class="m">(1,1,0)</span>: <span class="m">⟨3(1)−1, −2(1)(1), −1⟩ = ⟨2, −2, −1⟩</span>. Length of <span class="m">⟨2,−3,6⟩</span> is <span class="m">√(4+9+36) = √49 = 7</span>. Unit vector <span class="m"><span class="hat">u</span> = <span class="frac"><span class="n">1</span><span class="d">7</span></span>⟨2, −3, 6⟩</span>. Dot product: <span class="m"><span class="frac"><span class="n">2(2) + (−2)(−3) + (−1)(6)</span><span class="d">7</span></span> = <span class="frac"><span class="n">4 + 6 − 6</span><span class="d">7</span></span> = <strong><span class="frac"><span class="n">4</span><span class="d">7</span></span></strong></span>.
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q9 (Extrema), Q10 (Origin to Plane), Q11 (Open Box V=32) &amp; Q12 (Continuity)</div>
+              <div class="calc-note">
+                <strong>Q9 (<span class="m">x<sup>3</sup> + 3xy<sup>2</sup> − 15x<sup>2</sup> − 15y<sup>2</sup> + 72x</span>):</strong><br>
+                • Set <span class="m">f<sub>x</sub> = 3x<sup>2</sup> + 3y<sup>2</sup> − 30x + 72 = 0 ⇒ x<sup>2</sup> + y<sup>2</sup> − 10x + 24 = 0</span>.<br>
+                • Set <span class="m">f<sub>y</sub> = 6xy − 30y = 6y(x − 5) = 0</span> ⇒ either <span class="m">y = 0</span> OR <span class="m">x = 5</span>.<br>
+                • Case <span class="m">y = 0</span>: <span class="m">x<sup>2</sup> − 10x + 24 = (x−4)(x−6) = 0 ⇒ (4,0), (6,0)</span>. Case <span class="m">x = 5</span>: <span class="m">25 + y<sup>2</sup> − 50 + 24 = 0 ⇒ y<sup>2</sup> = 1 ⇒ (5,1), (5,−1)</span>.<br>
+                • Second partials: <span class="m">r = 6x − 30, s = 6y, t = 6x − 30</span>. At <span class="m">(4,0)</span>: <span class="m">r=−6, s=0, t=−6 ⇒ D=36&gt;0, r&lt;0</span> (<strong>Max = 112</strong>). At <span class="m">(6,0)</span>: <span class="m">r=+6, s=0, t=+6 ⇒ D=36&gt;0, r&gt;0</span> (<strong>Min = 108</strong>). At <span class="m">(5,±1)</span>: <span class="m">r=0, s=±6, D=−36&lt;0</span> (<strong>Saddles</strong>).<br><br>
+                <strong>Q10 (Min distance² x²+y²+z² s.t. 2x+3y−z=5):</strong> <span class="m">2x = 2λ ⇒ x=λ</span>, <span class="m">2y = 3λ ⇒ y=3λ/2</span>, <span class="m">2z = −λ ⇒ z=−λ/2</span>. Plug into plane: <span class="m">2λ + 3(<span class="frac"><span class="n">3</span><span class="d">2</span></span>λ) − (−<span class="frac"><span class="n">1</span><span class="d">2</span></span>λ) = 5 ⇒ <span class="frac"><span class="n">4+9+1</span><span class="d">2</span></span>λ = 5 ⇒ 7λ = 5 ⇒ λ = <span class="frac"><span class="n">5</span><span class="d">7</span></span></span>. Point: <strong><span class="m">(<span class="frac"><span class="n">5</span><span class="d">7</span></span>, <span class="frac"><span class="n">15</span><span class="d">14</span></span>, −<span class="frac"><span class="n">5</span><span class="d">14</span></span>)</span></strong>.<br><br>
+                <strong>Q11 (Open box volume xyz = 32, min area S = xy + 2yz + 2xz):</strong> Replace <span class="m">z = <span class="frac"><span class="n">32</span><span class="d">xy</span></span></span>: <span class="m">S = xy + <span class="frac"><span class="n">64</span><span class="d">x</span></span> + <span class="frac"><span class="n">64</span><span class="d">y</span></span></span>. Set <span class="m">S<sub>x</sub> = y − 64/x<sup>2</sup> = 0 ⇒ x<sup>2</sup>y = 64</span> and <span class="m">S<sub>y</sub> = x − 64/y<sup>2</sup> = 0 ⇒ xy<sup>2</sup> = 64</span>. Divide: <span class="m">x/y = 1 ⇒ x = y ⇒ x<sup>3</sup> = 64 ⇒ <strong>x = 4, y = 4, z = 2</strong></span>! (Check Hessian: <span class="m">S<sub>xx</sub> = 128/64 = 2, S<sub>xy</sub> = 1, S<sub>yy</sub> = 2 ⇒ D = 4−1 = 3&gt;0, S<sub>xx</sub>&gt;0</span> ⇒ Min!).<br><br>
+                <strong>Q12 ((x³−y³)/(x²+y²)):</strong> Polar <span class="m">x = r cos θ, y = r sin θ</span> gives <span class="m"><span class="frac"><span class="n">r<sup>3</sup>(cos<sup>3</sup>θ − sin<sup>3</sup>θ)</span><span class="d">r<sup>2</sup></span></span> = r(cos<sup>3</sup>θ − sin<sup>3</sup>θ)</span>. Bounded by <span class="m">2r → 0 = f(0,0)</span> ⇒ <strong>Continuous everywhere</strong>!
+              </div>
+            </div>
+            <div class="final-ans">All Tutorial Q1–Q12 verified step by step!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 2: Q13 - Q25 -->
+      <section class="lesson-section" id="tut3-part2">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Tutorial-3 Sheet · Part 2</span>
+            <h2>Tutorial-3 Questions: Q13 – Q25</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t3-s2" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q13 (x³+y³=6xy), Q14 (rᵐ), Q15 (Full Critical Points) &amp; Q16–Q17 (Chain Rule)</span><span class="tag tag-pdf">Tutorial Q13 – Q17</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q13 (Implicit y'' step by step) &amp; Q14 (3D Laplacian of rᵐ)</div>
+              <div class="calc-note">
+                <strong>Q13 (<span class="m">x<sup>3</sup> + y<sup>3</sup> = 6xy</span>):</strong> Differentiate both sides wrt <span class="m">x</span> (using Chain Rule on <span class="m">y<sup>3</sup></span> and Product Rule on <span class="m">6xy</span>):<br>
+                <span class="m">3x<sup>2</sup> + 3y<sup>2</sup>y' = 6y + 6xy'</span>. Divide everything by 3: <span class="m">x<sup>2</sup> + y<sup>2</sup>y' = 2y + 2xy'</span>.<br>
+                Group <span class="m">y'</span> terms on left: <span class="m">(y<sup>2</sup> − 2x)y' = 2y − x<sup>2</sup> ⇒ <strong>y' = <span class="frac"><span class="n">2y − x<sup>2</sup></span><span class="d">y<sup>2</sup> − 2x</span></span></strong></span>.<br>
+                Differentiate again by Quotient Rule <span class="m">(<span class="frac"><span class="n">u</span><span class="d">v</span></span>)' = <span class="frac"><span class="n">u'v − uv'</span><span class="d">v<sup>2</sup></span></span></span>: <span class="m">y'' = <span class="frac"><span class="n">(2y'−2x)(y<sup>2</sup>−2x) − (2y−x<sup>2</sup>)(2yy'−2)</span><span class="d">(y<sup>2</sup>−2x)<sup>2</sup></span></span></span>. Substitute <span class="m">y' = (2y−x<sup>2</sup>)/(y<sup>2</sup>−2x)</span>, put over <span class="m">(y<sup>2</sup>−2x)<sup>3</sup></span>, and substitute <span class="m">x<sup>3</sup>+y<sup>3</sup>=6xy</span>: algebraic expansion collapses to <strong><span class="m">−<span class="frac"><span class="n">16xy</span><span class="d">(y<sup>2</sup>−2x)<sup>3</sup></span></span></span></strong>!<br><br>
+                <strong>Q14 (<span class="m">u = r<sup>m</sup></span>):</strong> With <span class="m">r<sub>x</sub> = x/r</span>, <span class="m">u<sub>x</sub> = m r<sup>m−1</sup>(<span class="frac"><span class="n">x</span><span class="d">r</span></span>) = m x r<sup>m−2</sup></span>. Product Rule for <span class="m">u<sub>xx</sub></span>: <span class="m">m(1)r<sup>m−2</sup> + mx(m−2)r<sup>m−3</sup>(<span class="frac"><span class="n">x</span><span class="d">r</span></span>) = m r<sup>m−2</sup> + m(m−2)x<sup>2</sup>r<sup>m−4</sup></span>. Computing <span class="m">u<sub>yy</sub></span> and <span class="m">u<sub>zz</sub></span> gives <span class="m">y<sup>2</sup></span> and <span class="m">z<sup>2</sup></span> in place of <span class="m">x<sup>2</sup></span>. Adding all three (<span class="m">x<sup>2</sup>+y<sup>2</sup>+z<sup>2</sup> = r<sup>2</sup></span>): <span class="m">3m r<sup>m−2</sup> + m(m−2)r<sup>2</sup>r<sup>m−4</sup> = [3m + m<sup>2</sup> − 2m] r<sup>m−2</sup> = <strong>m(m+1)r<sup>m−2</sup></strong></span>!
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q15 (x²y−xy²+4xy−4x²−4y²), Q16 (PDE Proof) &amp; Q17 (Chain Rule Table)</div>
+              <div class="calc-note">
+                <strong>Q15 Complete Step-by-Step Extrema:</strong><br>
+                1) <span class="m">f<sub>x</sub> = 2xy − y<sup>2</sup> + 4y − 8x = 0</span>; &nbsp;<span class="m">f<sub>y</sub> = x<sup>2</sup> − 2xy + 4x − 8y = 0</span>.<br>
+                2) Add both equations: <span class="m">x<sup>2</sup> − y<sup>2</sup> + 4(x+y) − 8(x+y) = (x+y)(x−y) − 4(x+y) = <strong>(x+y)(x−y−4) = 0</strong></span>!<br>
+                • If <span class="m">y = −x</span>: plug into <span class="m">f<sub>x</sub> = 0 ⇒ −2x<sup>2</sup> − x<sup>2</sup> − 4x − 8x = −3x<sup>2</sup> − 12x = −3x(x+4) = 0 ⇒ <strong>(0,0)</strong></span> and <strong><span class="m">(−4, 4)</span></strong>.<br>
+                • If <span class="m">y = x − 4</span>: plug into <span class="m">f<sub>x</sub> = 0 ⇒ 2x(x−4) − (x−4)<sup>2</sup> + 4(x−4) − 8x = x<sup>2</sup> − 4x − 32 = (x−8)(x+4) = 0 ⇒ <strong>(8, 4)</strong></span> and <strong><span class="m">(−4, −8)</span></strong>.<br>
+                3) Test <span class="m">r = 2y−8, s = 2x−2y+4, t = −2x−8</span>: <span class="m">(0,0)</span> has <span class="m">r=−8, s=4, t=−8, D = 64−16 = 48&gt;0, r&lt;0</span> ⇒ <strong>Local Max = 0</strong>; the other 3 points all give <span class="m">D = −144 &lt; 0</span> ⇒ <strong>Saddles</strong>!<br><br>
+                <strong>Q16:</strong> Let <span class="m">p=x<sup>2</sup>+2yz, q=y<sup>2</sup>+2zx</span>. <span class="m">u<sub>x</sub> = 2x f<sub>p</sub> + 2z f<sub>q</sub></span>, <span class="m">u<sub>y</sub> = 2z f<sub>p</sub> + 2y f<sub>q</sub></span>, <span class="m">u<sub>z</sub> = 2y f<sub>p</sub> + 2x f<sub>q</sub></span>. Multiplying by <span class="m">(y<sup>2</sup>−zx), (x<sup>2</sup>−yz), (z<sup>2</sup>−xy)</span> makes coeff of <span class="m">2f<sub>p</sub></span> cancel (<span class="m">xy<sup>2</sup>−zx<sup>2</sup>+zx<sup>2</sup>−yz<sup>2</sup>+yz<sup>2</sup>−xy<sup>2</sup> = 0</span>) and coeff of <span class="m">2f<sub>q</sub></span> cancel too ⇒ <strong>0</strong>!<br><br>
+                <strong>Q17 (Chain Rule Table):</strong> <span class="m">g(u,v) = f(e<sup>u</sup> + sin v, e<sup>u</sup> + cos v)</span>.<br>
+                At <span class="m">(u,v) = (0,0)</span>: <span class="m">x = e<sup>0</sup> + sin 0 = 1, y = e<sup>0</sup> + cos 0 = 2</span>! Using table entries at <span class="m">(1, 2)</span> (note "40" before <span class="m">f<sub>x</sub>(1,2)=2</span> is a stray question-number typo on the sheet; <span class="m">f<sub>x</sub>(1,2)=2, f<sub>y</sub>(1,2)=5</span>):<br>
+                • <span class="m">g<sub>u</sub>(0,0) = f<sub>x</sub>(1,2)(e<sup>0</sup>) + f<sub>y</sub>(1,2)(e<sup>0</sup>) = 2(1) + 5(1) = <strong>7</strong></span>.<br>
+                • <span class="m">g<sub>v</sub>(0,0) = f<sub>x</sub>(1,2)(cos 0) + f<sub>y</sub>(1,2)(−sin 0) = 2(1) + 5(0) = <strong>2</strong></span>.<br>
+                <em>Note on g<sub>u</sub>(1,2), g<sub>v</sub>(1,2):</em> <span class="m">(u,v)=(1,2)</span> evaluates <span class="m">f</span> at <span class="m">(e + sin 2, e + cos 2)</span>, which is missing from the table, so only symbolic forms <span class="m">e f<sub>x</sub> + e f<sub>y</sub></span> and <span class="m">(cos 2)f<sub>x</sub> − (sin 2)f<sub>y</sub></span> exist.
+              </div>
+            </div>
+            <div class="final-ans">Q13–Q17 completely worked out without any skipped factoring!</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q18–Q25: Constant k, Heat Eq, Triangle cosA cosB cosC, Closest Point on Sphere &amp; Lagrange Max/Min</span><span class="tag tag-pdf">Tutorial Q18 – Q25</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q18 – Q21</div>
+              <div class="calc-note">
+                <strong>Q18 (<span class="m">x<sup>2</sup>+kxy+y<sup>2</sup></span>):</strong> <span class="m">r = 2, s = k, t = 2 ⇒ D = 2(2) − k<sup>2</sup> = 4 − k<sup>2</sup></span>. Saddle when <span class="m">4 − k<sup>2</sup> &lt; 0 ⇒ k<sup>2</sup> &gt; 4 ⇒ <strong>|k| &gt; 2</strong></span>. Local min (<span class="m">r=2&gt;0</span>) when <span class="m">4 − k<sup>2</sup> &gt; 0 ⇒ <strong>−2 &lt; k &lt; 2</strong></span>.<br><br>
+                <strong>Q19 (<span class="m">u = e<sup>−α<sup>2</sup>k<sup>2</sup>t</sup> sin kx</span>):</strong> <span class="m">u<sub>t</sub> = −α<sup>2</sup>k<sup>2</sup> u</span>; <span class="m">u<sub>x</sub> = k e<sup>−α<sup>2</sup>k<sup>2</sup>t</sup> cos kx ⇒ u<sub>xx</sub> = −k<sup>2</sup> u</span>. Multiply by <span class="m">α<sup>2</sup></span>: <span class="m">α<sup>2</sup>u<sub>xx</sub> = −α<sup>2</sup>k<sup>2</sup> u = u<sub>t</sub></span>!<br><br>
+                <strong>Q20 (Triangle <span class="m">cos A cos B cos C</span>):</strong> Since <span class="m">C = π − (A+B)</span>, <span class="m">cos C = −cos(A+B)</span>. Optimize <span class="m">f(A,B) = −cos A cos B cos(A+B)</span>: <span class="m">f<sub>A</sub> = cos B sin(2A+B) = 0</span> and <span class="m">f<sub>B</sub> = cos A sin(A+2B) = 0</span> ⇒ interior acute solution <span class="m">2A+B = π</span> and <span class="m">A+2B = π ⇒ A = B = C = π/3 = 60°</span> ⇒ Maximum = <span class="m">(1/2)<sup>3</sup> = <strong>1/8</strong></span>!<br><br>
+                <strong>Q21 (Sphere x²+y²+z²=4 &amp; point (3,1,−1)):</strong> Ray from origin <span class="m">(0,0,0)</span> to <span class="m">(3,1,−1)</span> has length <span class="m">√(3<sup>2</sup>+1<sup>2</sup>+(−1)<sup>2</sup>) = √(9+1+1) = √11</span>. Scaling unit ray <span class="m">(3,1,−1)/√11</span> by radius <span class="m">±2</span> lands right on sphere: Closest = <strong><span class="m">(<span class="frac"><span class="n">6</span><span class="d">√11</span></span>, <span class="frac"><span class="n">2</span><span class="d">√11</span></span>, −<span class="frac"><span class="n">2</span><span class="d">√11</span></span>)</span></strong>; Farthest = negative of it!
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q22 – Q25</div>
+              <div class="calc-note">
+                <strong>Q22:</strong> Proven step-by-step in Unit 3 Lesson 3.2: <span class="m">u<sub>xx</sub>+u<sub>yy</sub>+u<sub>zz</sub> = f''(r) + <span class="frac"><span class="n">2</span><span class="d">r</span></span> f'(r)</span>.<br>
+                <strong>Q23:</strong> Proven in Q4: <span class="m">grad(ln r) = <span class="frac"><span class="n"><span class="vec">r̄</span></span><span class="d">r<sup>2</sup></span></span></span>.<br>
+                <strong>Q24 (<span class="m">u = ln(tan x+tan y+tan z)</span>):</strong> Let <span class="m">T = tan x+tan y+tan z</span>. Then <span class="m">u<sub>x</sub> = (sec<sup>2</sup>x)/T</span>. Remember <span class="m">sin 2x = 2 sin x cos x</span> and <span class="m">sec<sup>2</sup>x = 1/cos<sup>2</sup>x</span>, so <span class="m">sin 2x · sec<sup>2</sup>x = <span class="frac"><span class="n">2 sin x</span><span class="d">cos x</span></span> = 2 tan x</span>! Adding all 3 gives <span class="m"><span class="frac"><span class="n">2(tan x+tan y+tan z)</span><span class="d">T</span></span> = <strong>2</strong></span>!<br>
+                <strong>Q25 (<span class="m">x<sup>2</sup>yz<sup>2</sup></span> s.t. <span class="m">x+y+2z=5</span>):</strong> <span class="m">L = x<sup>2</sup>yz<sup>2</sup> − λ(x+y+2z−5)</span>. Partials: <span class="m">2xyz<sup>2</sup> = λ</span>, <span class="m">x<sup>2</sup>z<sup>2</sup> = λ</span>, <span class="m">2x<sup>2</sup>yz = 2λ ⇒ x<sup>2</sup>yz = λ</span>. Equate 1st &amp; 2nd (<span class="m">2xyz<sup>2</sup> = x<sup>2</sup>z<sup>2</sup> ⇒ x = 2y</span>) and 2nd &amp; 3rd (<span class="m">x<sup>2</sup>z<sup>2</sup> = x<sup>2</sup>yz ⇒ z = y</span>). Plug into <span class="m">x+y+2z=5</span>: <span class="m">2y+y+2y = 5 ⇒ 5y = 5 ⇒ y = 1, x = 2, z = 1</span>. Value = <span class="m">2<sup>2</sup>(1)(1<sup>2</sup>) = <strong>4</strong></span> <em>(note: for positive variables this interior point is actually the maximum by AM-GM, whereas setting x=0 or z=0 gives 0)</em>.
+              </div>
+            </div>
+            <div class="final-ans">All 25 Tutorial-3 solutions Q1–Q25 completed with every step verified!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QB Q1 - Q13 -->
+      <section class="lesson-section" id="tut3-qb">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Question Bank · Part 1</span>
+            <h2>Unit 3 Question Bank: QB Q1 – QB Q13</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t3-s3" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">QB Q1 – QB Q13 Complete Step-by-Step Walkthroughs</span><span class="tag tag-pdf">Question Bank Q1 – Q13</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">QB Q1 – QB Q7</div>
+              <div class="calc-note">
+                <strong>QB Q1 (x²+2y²+3z²=12 at (1,2,−1)):</strong> <span class="m">∇F = ⟨2x, 4y, 6z⟩ = ⟨2, 8, −6⟩</span>. Tangent plane: <span class="m">2(x−1)+8(y−2)−6(z+1)=0 ⇒ <strong>x+4y−3z=12</strong></span>. Normal: <span class="m">(x−1)/1 = (y−2)/4 = (z+1)/(−3)</span>.<br>
+                <strong>QB Q2 (x³+y³−3xy):</strong> <span class="m">f<sub>x</sub>=3x<sup>2</sup>−3y=0 ⇒ y=x<sup>2</sup></span>; plug into <span class="m">f<sub>y</sub>=3x<sup>4</sup>−3x=0 ⇒ (0,0)</span> (Saddle <span class="m">D=−9</span>) and <span class="m">(1,1)</span> (Min = <span class="m">−1</span>, <span class="m">D=27&gt;0, r=6</span>).<br>
+                <strong>QB Q3 (xyz at (−1,1,3) along ⟨1,−2,2⟩):</strong> <span class="m">∇f = ⟨yz,xz,xy⟩ = ⟨3,−3,−1⟩</span>, length of <span class="m">a = √(1+4+4)=3</span> ⇒ <span class="m">D<sub>u</sub>f = (3(1)−3(−2)−1(2))/3 = <strong>7/3</strong></span>.<br>
+                <strong>QB Q4 (z = e<sup>y</sup> cos y at P(0,0,0) — note z(0,0)=1!):</strong> <span class="m">z<sub>x</sub>=0</span>, <span class="m">z<sub>y</sub> = e<sup>y</sup>(cos y − sin y) = 1</span> at <span class="m">(0,0)</span> ⇒ tangent at <span class="m">(0,0,1)</span> is <span class="m">z − 1 = 0(x) + 1(y) ⇒ <strong>z − y = 1</strong></span>.<br>
+                <strong>QB Q5 (xy−x²−y²−x):</strong> <span class="m">y−2x−1=0</span> and <span class="m">x−2y=0 ⇒ x=2y</span> ⇒ <span class="m">−3y=1 ⇒ y=−1/3, x=−2/3</span>; <span class="m">r=−2, s=1, t=−2, D=3&gt;0</span> ⇒ <strong>Local Max = 1/3</strong>.<br>
+                <strong>QB Q6:</strong> Second Derivative Test (<span class="m">D = rt−s<sup>2</sup></span>: <span class="m">D&gt;0, r&gt;0</span> min; <span class="m">D&gt;0, r&lt;0</span> max; <span class="m">D&lt;0</span> saddle; <span class="m">D=0</span> test fails).<br>
+                <strong>QB Q7 (x²+xy+y² at (1,1) along i+j):</strong> <span class="m">∇f = ⟨3,3⟩</span>, <span class="m">|i+j|=√2 ⇒ D<sub>u</sub>f = 6/√2 = <strong>3√2</strong></span>.
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">QB Q8 – QB Q13</div>
+              <div class="calc-note">
+                <strong>QB Q8 (u = f(x−y, y−z, z−x)):</strong> <span class="m">u<sub>x</sub> = f<sub>1</sub>−f<sub>3</sub></span>, <span class="m">u<sub>y</sub> = −f<sub>1</sub>+f<sub>2</sub></span>, <span class="m">u<sub>z</sub> = −f<sub>2</sub>+f<sub>3</sub></span> ⇒ sum = <strong>0</strong>.<br>
+                <strong>QB Q9:</strong> Identical to Q21: <span class="m">±(2/√11)(3, 1, −1)</span>.<br>
+                <strong>QB Q10 (x²+y²+z²=3 at (1,1,1)):</strong> Tangent <strong>x+y+z=3</strong>, Normal <strong>x=y=z</strong>.<br>
+                <strong>QB Q11 ((1,2,−1) to x²+y²+z²=24):</strong> Point distance from origin <span class="m">√(1+4+1) = √6</span>; sphere radius <span class="m">√24 = 2√6</span>. Shortest = <span class="m">2√6 − √6 = <strong>√6</strong></span>; Largest = <span class="m">2√6 + √6 = <strong>3√6</strong></span>.<br>
+                <strong>QB Q12 (Definition partials of f = x²y + xy² at (1,2)):</strong> <span class="m">f(1,2) = 2 + 4 = 6</span>.<br>
+                • <span class="m">f<sub>x</sub>(1,2) = lim<sub>h→0</sub> <span class="frac"><span class="n">2(1+h)<sup>2</sup> + 4(1+h) − 6</span><span class="d">h</span></span> = lim <span class="frac"><span class="n">8h + 2h<sup>2</sup></span><span class="d">h</span></span> = <strong>8</strong></span>.<br>
+                • <span class="m">f<sub>y</sub>(1,2) = lim<sub>k→0</sub> <span class="frac"><span class="n">(2+k) + (2+k)<sup>2</sup> − 6</span><span class="d">k</span></span> = lim <span class="frac"><span class="n">5k + k<sup>2</sup></span><span class="d">k</span></span> = <strong>5</strong></span>.<br>
+                <strong>QB Q13 (x²−3xy−1 at (1,2)):</strong> <span class="m">f<sub>x</sub> = 2x−3y</span> ⇒ <strong><span class="m">f<sub>xx</sub> = 2</span></strong>, <strong><span class="m">f<sub>xy</sub> = −3</span></strong>.
+              </div>
+            </div>
+            <div class="final-ans">All Question Bank Q1–Q13 solutions verified!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QB Q14 - Q25 -->
+      <section class="lesson-section" id="tut3-qb2">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Question Bank · Part 2</span>
+            <h2>Unit 3 Question Bank: QB Q14 – QB Q25</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t3-s4" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">QB Q14 – QB Q25 Complete Step-by-Step Walkthroughs</span><span class="tag tag-pdf">Question Bank Q14 – Q25</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">QB Q14 – QB Q19</div>
+              <div class="calc-note">
+                <strong>QB Q14 (u = cosec⁻¹((x+y)/(x²+y²))):</strong> <span class="m">z = cosec u</span> is homogeneous of degree <span class="m">n = 1 − 2 = −1</span>. Euler's corollary gives <strong><span class="m">x u<sub>x</sub> + y u<sub>y</sub> = (−1)<span class="frac"><span class="n">cosec u</span><span class="d">−cosec u cot u</span></span> = tan u</span></strong> (<em>note: QB prompt missed x, y in front of u<sub>x</sub>, u<sub>y</sub>!</em>).<br>
+                <strong>QB Q15 (x³+y³−3x−12y+20):</strong> <span class="m">3x<sup>2</sup>−3=0 ⇒ x=±1</span>, <span class="m">3y<sup>2</sup>−12=0 ⇒ y=±2</span>. Gives <strong>Max = 38</strong> at <span class="m">(−1,−2)</span>, <strong>Min = 2</strong> at <span class="m">(1,2)</span>, and <strong>Saddles</strong> at <span class="m">(−1,2), (1,−2)</span>.<br>
+                <strong>QB Q16 (xy²+yz² at (2,−1,1) along ⟨1,2,2⟩):</strong> <span class="m">∇f = ⟨1, −3, −2⟩</span>, length <span class="m">3 ⇒ D<sub>u</sub>f = (1−6−4)/3 = <strong>−3</strong></span>.<br>
+                <strong>QB Q17 (x³−3xy+4y², θ = π/6, at (1,2)):</strong> <span class="m"><span class="hat">u</span> = ⟨cos(π/6), sin(π/6)⟩ = ⟨√3/2, 1/2⟩</span>; <span class="m">∇f(1,2) = ⟨3−6, −3+16⟩ = ⟨−3, 13⟩</span> ⇒ <span class="m">D<sub>u</sub>f = <strong>(13 − 3√3)/2</strong></span>.<br>
+                <strong>QB Q18 (3x²−y²+x³):</strong> <span class="m">y=0</span>, <span class="m">x(6+3x)=0 ⇒ (0,0)</span> (Saddle <span class="m">D=−12</span>) and <span class="m">(−2,0)</span> (Max = <span class="m">4</span>, <span class="m">r=−6, t=−2, D=+12</span>).<br>
+                <strong>QB Q19 ((1,2,2) to sphere radius 6):</strong> Distance from origin = <span class="m">√(1+4+4) = 3</span> ⇒ Min = <span class="m">6−3 = <strong>3</strong></span>, Max = <span class="m">6+3 = <strong>9</strong></span>.
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">QB Q20 – QB Q25</div>
+              <div class="calc-note">
+                <strong>QB Q20:</strong> Same as QB Q1: Tangent <strong>x+4y−3z=12</strong>, Normal <strong>(x−1)/1=(y−2)/4=(z+1)/(−3)</strong>.<br>
+                <strong>QB Q21 (Continuity at (0,0)):</strong> In (1) <span class="m">xy/(x<sup>2</sup>+y<sup>2</sup>)</span>, path <span class="m">y=x</span> gives <span class="m">1/2 ≠ 0</span>. In (2) <span class="m">(x<sup>2</sup>−y<sup>2</sup>)/(x<sup>2</sup>+y<sup>2</sup>)</span>, <span class="m">y=0</span> gives <span class="m">+1</span> while <span class="m">x=0</span> gives <span class="m">−1</span>. Both are <strong>discontinuous at (0,0)</strong>.<br>
+                <strong>QB Q22 (z² = 4(x²+y²) at (1,0,2)):</strong> <span class="m">F = 4x<sup>2</sup>+4y<sup>2</sup>−z<sup>2</sup> ⇒ ∇F = ⟨8, 0, −4⟩</span>, length <span class="m">√(64+16) = 4√5</span> ⇒ Unit normal = <strong><span class="m">±(2<span class="hat">i</span> − <span class="hat">k</span>)/√5</span></strong>.<br>
+                <strong>QB Q23 (grad ln(x²+y²+z²) at (1,0,−2)):</strong> <span class="m">2⟨1,0,−2⟩/(1+0+4) = <strong>(2<span class="hat">i</span> − 4<span class="hat">k</span>)/5</strong></span>.<br>
+                <strong>QB Q24 ((x⁴−y²)/(x⁴+y²)):</strong> Path <span class="m">y=0</span> gives <span class="m">+1</span>; path <span class="m">x=0</span> gives <span class="m">−1</span> ⇒ <strong>No limit!</strong><br>
+                <strong>QB Q25 (xy/(x⁴+y²)):</strong> Path <span class="m">y=0</span> gives <span class="m">0</span>; path <span class="m">y=x<sup>2</sup></span> gives <span class="m">x<sup>3</sup>/(2x<sup>4</sup>) = 1/(2x) → ±∞</span> ⇒ <strong>No limit!</strong>
+              </div>
+            </div>
+            <div class="final-ans">All 50 Unit 3 Tutorial &amp; Question Bank problems verified completely!</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="unit-footer-nav">
+        <a href="tut-unit2.html" class="btn">← Previous: Unit 2 Tutorial</a>
+        <a href="tut-unit4.html" class="btn btn-primary">Next: Unit 4 ODE Tutorials (59 Qs) →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    IC Notes 2.0 · Unit 3 Official Tutorial-3 &amp; Question Bank Solutions (50 Questions)
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

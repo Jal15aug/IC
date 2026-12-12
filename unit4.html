@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 4: Differential Equations — IC Notes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-unit="unit4">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">∫</span>
+        <span>IC Notes · Zero-Knowledge Calculus</span>
+      </a>
+      <nav class="nav-links" aria-label="Unit Navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="chapter0.html" class="nav-pill">Ch 0</a>
+        <a href="unit1.html" class="nav-pill">Unit 1</a>
+        <a href="unit2.html" class="nav-pill">Unit 2</a>
+        <a href="unit3.html" class="nav-pill">Unit 3</a>
+        <a href="unit4.html" class="nav-pill active">Unit 4</a>
+        <a href="unit5.html" class="nav-pill">Unit 5</a>
+        <a href="tutorials.html" class="nav-pill">📝 Tutorials</a>
+        <a href="formulas.html" class="nav-pill">📐 Formulas</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-syllabus btn-sm" data-open-syllabus>📋 Syllabus</button>
+        <button type="button" class="btn icon-btn" data-theme-toggle aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="unit-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Unit 4 · 15 Hours · 30%</div>
+      <ul class="toc-list">
+        <li><a href="#u4-zero">4.0 Zero-Knowledge Start &amp; Symbols</a></li>
+        <li><a href="#ode-basics">4.1 Order, Degree &amp; Separable ODEs</a></li>
+        <li><a href="#linear-bernoulli">4.2 Exact, Linear I.F. &amp; Bernoulli</a></li>
+        <li><a href="#clairaut">4.3 Higher Degree &amp; Clairaut's Eq.</a></li>
+        <li><a href="#wronskian-reduction">4.4 Wronskian &amp; Reduction of Order</a></li>
+        <li><a href="#const-coeff">4.5 Constant Coefficients &amp; 1/f(D)</a></li>
+        <li><a href="#undet-coeff">4.6 Undetermined Coefficients</a></li>
+        <li><a href="#var-param">4.7 Variation of Parameters</a></li>
+        <li><a href="#euler-cauchy">4.8 Euler-Cauchy Variable Coeff. ODEs</a></li>
+        <li><a href="#u4-quiz">4.9 Quick Method Selector &amp; Quiz</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div style="font-size:0.82rem; font-weight:700;" id="unit-progress-label">0 of 10 lessons understood (0%)</div>
+        <div class="progress-track"><div class="progress-fill" id="unit-progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="unit-hero">
+        <span class="badge">Unit 4 · 15 Hours · 30% Weightage (Largest Unit!)</span>
+        <h1>Ordinary Differential Equations (ODEs)</h1>
+        <p style="margin:0; color:var(--text-muted);">
+          In algebra, you solve <span class="m">2x + 4 = 10</span> to discover an unknown <em>number</em> <span class="m">x</span>. In differential equations, you solve an equation containing derivatives like <span class="m">dy/dx + y = e<sup>x</sup></span> to discover an entire unknown <em>function</em> <span class="m">y(x)</span>! Unit 4 carries the biggest weight (30%) and covers both 1st-order and higher-order solution methods step by step.
+        </p>
+      </section>
+
+      <div class="unit-toolbar">
+        <input type="search" id="unit-search" class="search-input" placeholder="Search Unit 4 (e.g., Exact, Bernoulli, Clairaut, Wronskian, Variation, Euler)..." />
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="tut-unit4.html" class="btn btn-primary btn-sm">📝 Unit 4 Tutorials + QBs (59 Qs) →</a>
+          <a href="chapter0.html" class="btn btn-sm">Need integrals/derivatives review? Visit Ch 0</a>
+        </div>
+      </div>
+
+      <!-- 4.0 Foundation -->
+      <section class="lesson-section" id="u4-zero">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 4.0 · Zero-Knowledge Foundation</span>
+            <h2>What Is a Differential Equation &amp; Why Does It Need "+ C"?</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u4-l0" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 Starting from the Simplest ODE in Existence</div>
+          <p>Suppose someone tells you: <em>"Find a function <span class="m">y(x)</span> whose slope at every point <span class="m">x</span> equals <span class="m">2x</span>."</em> Written as an equation: <span class="m"><span class="frac"><span class="n">dy</span><span class="d">dx</span></span> = 2x</span>.</p>
+          <p>Undo the derivative by integrating both sides: <span class="m">y(x) = ∫ 2x dx = x<sup>2</sup> + C</span>. That single equation has a whole family of curves (<span class="m">x<sup>2</sup>, x<sup>2</sup> + 5, x<sup>2</sup> − 3</span>), called the <strong>General Solution</strong>! If they also give a starting clue like <span class="m">y(0) = 5</span> (an <strong>Initial Condition / IVP</strong>), you plug in <span class="m">x = 0, y = 5 ⇒ 5 = 0 + C ⇒ C = 5</span>, locking down ONE <strong>Particular Solution</strong> <span class="m">y = x<sup>2</sup> + 5</span>.</p>
+        </div>
+
+        <div class="box box-sym">
+          <div class="box-title">🔎 Unit 4 Symbol Decoder — Every Mark Explained</div>
+          <div class="sym-grid">
+            <div class="sym-item"><span class="sym-glyph">y', y'', p</span><strong>Derivative Shorthands:</strong> <span class="m">y' = p = <span class="frac"><span class="n">dy</span><span class="d">dx</span></span></span> (1st derivative), <span class="m">y'' = <span class="frac"><span class="n">d<sup>2</sup>y</span><span class="d">dx<sup>2</sup></span></span></span> (2nd derivative).</div>
+            <div class="sym-item"><span class="sym-glyph">D = <span class="frac"><span class="n">d</span><span class="d">dx</span></span></span><strong>Differential Operator:</strong> An action button meaning "differentiate with respect to <span class="m">x</span>". So <span class="m">Dy = y'</span>, <span class="m">D<sup>2</sup>y = y''</span>, and <span class="m"><span class="frac"><span class="n">1</span><span class="d">D</span></span> f = ∫ f(x) dx</span>!</div>
+            <div class="sym-item"><span class="sym-glyph">I.F.</span><strong>Integrating Factor:</strong> A multiplier <span class="m">μ(x)</span> engineered to collapse the left side into a single Product Rule derivative!</div>
+            <div class="sym-item"><span class="sym-glyph">C.F. &amp; P.I.</span><strong>Two Halves of y:</strong> Complete Solution = <strong>y<sub>c</sub> (Complementary Function)</strong> solving RHS = 0, PLUS <strong>y<sub>p</sub> (Particular Integral)</strong> hitting the nonzero RHS!</div>
+            <div class="sym-item"><span class="sym-glyph">W(y<sub>1</sub>, y<sub>2</sub>)</span><strong>Wronskian Determinant:</strong> <span class="m">y<sub>1</sub> y<sub>2</sub>' − y<sub>2</sub> y<sub>1</sub>'</span>. If <span class="m">W ≠ 0</span>, the two solutions are genuinely independent!</div>
+            <div class="sym-item"><span class="sym-glyph">θ = x <span class="frac"><span class="n">d</span><span class="d">dx</span></span></span><strong>Euler Operator:</strong> In variable-coefficient equations (<span class="m">x<sup>2</sup>y''</span>), substituting <span class="m">x = e<sup>t</sup></span> turns <span class="m">xD</span> into <span class="m">θ = <span class="frac"><span class="n">d</span><span class="d">dt</span></span></span>!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.1 Order, Degree & Separable -->
+      <section class="lesson-section" id="ode-basics">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 4.1 · Order, Degree, Verification, Separable &amp; Substitution</span>
+            <h2>First-Order Basics: Splitting x's from y's</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u4-l1" /> Understood</label>
+        </div>
+
+        <div class="box box-why">
+          <div class="box-title">💡 Order vs Degree (How NOT to Get Tricked!)</div>
+          <ul>
+            <li><strong>Order:</strong> The highest derivative appearing (<span class="m">y'</span> is Order 1; <span class="m">y''</span> is Order 2; <span class="m">y'''</span> is Order 3).</li>
+            <li><strong>Degree:</strong> First eliminate ALL fractional powers (like <span class="m"><sup>1/2</sup>, <sup>3/2</sup></span>) and negative powers on derivatives! Then read the power on the <strong>highest-order derivative</strong>.
+              <br>• Example 1: <span class="m">[1 + (dy/dx)<sup>2</sup>]<sup>3/2</sup> = d<sup>2</sup>y/dx<sup>2</sup></span>. Square both sides to clear <span class="m">/2</span>: <span class="m">[1 + (y')<sup>2</sup>]<sup>3</sup> = (y'')<sup>2</sup></span>. Highest derivative is <span class="m">y''</span> ⇒ <strong>Order 2, Degree 2</strong>!
+              <br>• Example 2 (Tutorial): <span class="m">[<span class="frac"><span class="n">dy</span><span class="d">dx</span></span> + y]<sup>1/2</sup> = sin x</span>. Square both sides to remove the <span class="m">1/2</span> root: <span class="m"><span class="frac"><span class="n">dy</span><span class="d">dx</span></span> + y = sin<sup>2</sup>x</span>. Highest derivative is <span class="m">dy/dx</span> raised to power 1 ⇒ <strong>Order 1, Degree 1</strong>! <em>(Careful: some answer keys misread squaring <span class="m">1/2</span> on the RHS <span class="m">sin<sup>2</sup>x</span> as degree 2 — always check the exponent on the derivative itself!)</em></li>
+          </ul>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">Tutorial Q (Verification + Separable + 3 Substitutions): Factoring, y = vx, and v = x + y</span>
+            <span class="tag tag-pdf">1st Order Tutorial</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. Verify y = b e<sup>x</sup> + c e<sup>2x</sup> solves y'' − 3y' + 2y = 0</div>
+              <p>Differentiate once: <span class="m">y' = b e<sup>x</sup> + 2c e<sup>2x</sup></span>. Differentiate again: <span class="m">y'' = b e<sup>x</sup> + 4c e<sup>2x</sup></span>.</p>
+              <p>Substitute into <span class="m">y'' − 3y' + 2y</span>: <span class="m">(be<sup>x</sup> + 4ce<sup>2x</sup>) − 3(be<sup>x</sup> + 2ce<sup>2x</sup>) + 2(be<sup>x</sup> + ce<sup>2x</sup>)</span>.</p>
+              <p>Collect <span class="m">be<sup>x</sup></span>: <span class="m">(1 − 3 + 2)be<sup>x</sup> = 0</span>. Collect <span class="m">ce<sup>2x</sup></span>: <span class="m">(4 − 6 + 2)ce<sup>2x</sup> = 0</span>! Zero identically ⇒ Verified!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. Separable: xy <span class="frac"><span class="n">dy</span><span class="d">dx</span></span> = 1 + x + y + xy</div>
+              <p>Group the right side in pairs: <span class="m">(1 + x) + y(1 + x) = (1 + x)(1 + y)</span>! Look how factoring reveals two clean bags:</p>
+              <p>Move all <span class="m">y</span> pieces to left, <span class="m">x</span> and <span class="m">dx</span> to right: <span class="m"><span class="frac"><span class="n">y</span><span class="d">1 + y</span></span> dy = <span class="frac"><span class="n">1 + x</span><span class="d">x</span></span> dx</span>.</p>
+              <p>Rewrite left fraction by adding and subtracting 1 on top: <span class="m"><span class="frac"><span class="n">(y + 1) − 1</span><span class="d">1 + y</span></span> = 1 − <span class="frac"><span class="n">1</span><span class="d">1 + y</span></span></span>. Split right fraction: <span class="m"><span class="frac"><span class="n">1</span><span class="d">x</span></span> + 1</span>.</p>
+              <p>Integrate both sides: <span class="m"><strong>y − ln|1 + y| = ln|x| + x + C</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3. Substitutions: (a) dy/dx = sin(x+y), &nbsp;(b) dy/dx − x tan(y−x) = 1, &nbsp;(c) dy/dx = (x+y)/x</div>
+              <p><strong>(a)</strong> Set <span class="m">v = x + y</span> ⇒ <span class="m">dv/dx = 1 + dy/dx ⇒ dy/dx = dv/dx − 1</span>. Equation becomes <span class="m">dv/dx − 1 = sin v ⇒ <span class="frac"><span class="n">dv</span><span class="d">1 + sin v</span></span> = dx</span>. Multiply top &amp; bottom by conjugate <span class="m">(1 − sin v)</span>: bottom becomes <span class="m">1 − sin<sup>2</sup>v = cos<sup>2</sup>v</span>. Split: <span class="m">(<span class="frac"><span class="n">1</span><span class="d">cos<sup>2</sup>v</span></span> − <span class="frac"><span class="n">sin v</span><span class="d">cos<sup>2</sup>v</span></span>) dv = (sec<sup>2</sup>v − sec v tan v) dv = dx</span>. Integrate: <span class="m"><strong>tan(x+y) − sec(x+y) = x + C</strong></span>.</p>
+              <p><strong>(b)</strong> Set <span class="m">v = y − x ⇒ dv/dx = dy/dx − 1</span>. Equation says <span class="m">dy/dx − 1 = x tan(y−x) ⇒ dv/dx = x tan v</span>. Separate: <span class="m"><span class="frac"><span class="n">cos v</span><span class="d">sin v</span></span> dv = x dx</span> ⇒ integrate (using <span class="m">∫ f'/f = ln|f|</span>): <span class="m"><strong>ln|sin(y − x)| = <span class="frac"><span class="n">x<sup>2</sup></span><span class="d">2</span></span> + C</strong></span>.</p>
+              <p><strong>(c) Homogeneous:</strong> Set <span class="m">y = vx ⇒ dy/dx = v + x dv/dx</span>. RHS is <span class="m">(x + vx)/x = 1 + v</span>. Cancel <span class="m">v</span> on both sides: <span class="m">x dv/dx = 1 ⇒ dv = dx/x ⇒ v = ln|x| + C ⇒ <strong>y = x(ln|x| + C)</strong></span>.</p>
+            </div>
+            <div class="final-ans">Grouping, conjugates, and v-substitutions turn coupled ODEs into simple integrals!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.2 Exact, Linear & Bernoulli -->
+      <section class="lesson-section" id="linear-bernoulli">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 4.2 · Exactness, Integrating Factors &amp; Bernoulli Trick</span>
+            <h2>Exact ODEs, Linear 1st-Order &amp; Bernoulli Equations</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u4-l2" /> Understood</label>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">🧰 Three Core 1st-Order Recipes</div>
+          <ol>
+            <li><strong>Exact Equation <span class="m">M(x,y)dx + N(x,y)dy = 0</span>:</strong> Test mixed partials: if <span class="m"><span class="frac"><span class="n">∂M</span><span class="d">∂y</span></span> = <span class="frac"><span class="n">∂N</span><span class="d">∂x</span></span></span>, then BOTH came from one function <span class="m">F(x,y) = C</span>! Solution: <span class="m">∫<sub>y const</sub> M dx + ∫ (terms of N with NO x) dy = C</span>.</li>
+            <li><strong>Linear Form <span class="m"><span class="frac"><span class="n">dy</span><span class="d">dx</span></span> + P(x)y = Q(x)</span>:</strong> Compute <span class="m">I.F. = e<sup>∫ P(x) dx</sup></span>. Multiply through — by the Product Rule, the left side ALWAYS collapses to <span class="m"><span class="frac"><span class="n">d</span><span class="d">dx</span></span>(y · I.F.)</span>! So: <span class="m">y · (I.F.) = ∫ Q(x) · (I.F.) dx + C</span>.</li>
+            <li><strong>Bernoulli Form <span class="m"><span class="frac"><span class="n">dy</span><span class="d">dx</span></span> + P(x)y = Q(x) y<sup>n</sup></span>:</strong> Divide EVERY term by <span class="m">y<sup>n</sup></span> to get <span class="m">y<sup>−n</sup>y' + P y<sup>1−n</sup> = Q</span>. Substitute <span class="m">v = y<sup>1−n</sup></span>! Then <span class="m">dv/dx = (1 − n) y<sup>−n</sup> y'</span> converts it into a Linear ODE for <span class="m">v</span>!</li>
+          </ol>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">Exact ODE Trio (Tutorial Q &amp; QB): Solving 3 Exact Equations Step by Step</span>
+            <span class="tag tag-pdf">Exact ODEs</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. (2xy + y<sup>2</sup>) dx + (x<sup>2</sup> + 2xy) dy = 0</div>
+              <p>Check exactness: <span class="m">M = 2xy + y<sup>2</sup> ⇒ M<sub>y</sub> = 2x + 2y</span>; &nbsp;<span class="m">N = x<sup>2</sup> + 2xy ⇒ N<sub>x</sub> = 2x + 2y</span>. Equal ⇒ <strong>Exact!</strong></p>
+              <p>Integrate <span class="m">M</span> with respect to <span class="m">x</span> (freeze <span class="m">y</span>): <span class="m">∫ (2xy + y<sup>2</sup>) dx = x<sup>2</sup>y + xy<sup>2</sup></span>. Look at <span class="m">N = x<sup>2</sup> + 2xy</span>: EVERY term contains <span class="m">x</span> (no pure-<span class="m">y</span> terms!). Answer: <span class="m"><strong>x<sup>2</sup>y + xy<sup>2</sup> = C</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. [(1+x)e<sup>x</sup> − e<sup>y</sup>] dx − x e<sup>y</sup> dy = 0, &nbsp;y(1) = 0 &nbsp;&nbsp;|&nbsp;&nbsp; 3. (y cos x + sin y + y)dx + (sin x + x cos y + x)dy = 0</div>
+              <p><strong>#2:</strong> <span class="m">M<sub>y</sub> = −e<sup>y</sup></span>, <span class="m">N<sub>x</sub> = <span class="frac"><span class="n">∂</span><span class="d">∂x</span></span>(−x e<sup>y</sup>) = −e<sup>y</sup></span>. Exact! Integrate <span class="m">M</span> by <span class="m">x</span> (note by parts <span class="m">∫ (1+x)e<sup>x</sup> dx = x e<sup>x</sup></span>, check derivative: <span class="m">1·e<sup>x</sup> + x e<sup>x</sup> = (1+x)e<sup>x</sup></span>!): <span class="m">x e<sup>x</sup> − x e<sup>y</sup> = C</span>. Plug <span class="m">x = 1, y = 0</span>: <span class="m">1·e<sup>1</sup> − 1·e<sup>0</sup> = C ⇒ C = e − 1</span>. Solution: <span class="m"><strong>x e<sup>x</sup> − x e<sup>y</sup> = e − 1</strong></span>.</p>
+              <p><strong>#3:</strong> <span class="m">M<sub>y</sub> = cos x + cos y + 1</span> and <span class="m">N<sub>x</sub> = cos x + cos y + 1</span>. Exact! Integrate <span class="m">M</span> by <span class="m">x</span> (freezing <span class="m">y</span>): <span class="m">y sin x + x sin y + xy</span> (notice derivative by <span class="m">y</span> gives ALL of <span class="m">N</span>!). Answer: <span class="m"><strong>y sin x + x sin y + xy = C</strong></span>.</p>
+            </div>
+            <div class="final-ans">Always verify ∂M/∂y = ∂N/∂x first, then drop terms containing x from N!</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">Linear I.F. &amp; Bernoulli Tutorial Quartet: Solving All Types Including Linear-in-x</span>
+            <span class="tag tag-pdf">Linear &amp; Bernoulli</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. Linear: y' + 6x<sup>2</sup>y = e<sup>−2x<sup>3</sup></sup> / x<sup>2</sup>, y(1) = 0 &nbsp;|&nbsp; 2. Linear in x: (1+y<sup>2</sup>)dx − (e<sup>−tan<sup>−1</sup>y</sup> − x)dy = 0</div>
+              <p><strong>#1:</strong> <span class="m">P(x) = 6x<sup>2</sup></span>, so <span class="m">∫ 6x<sup>2</sup> dx = 2x<sup>3</sup> ⇒ I.F. = e<sup>2x<sup>3</sup></sup></span>. Multiply through: <span class="m"><span class="frac"><span class="n">d</span><span class="d">dx</span></span>(y e<sup>2x<sup>3</sup></sup>) = <span class="frac"><span class="n">e<sup>−2x<sup>3</sup></sup> · e<sup>2x<sup>3</sup></sup></span><span class="d">x<sup>2</sup></span></span> = x<sup>−2</sup></span>. Integrate: <span class="m">y e<sup>2x<sup>3</sup></sup> = −<span class="frac"><span class="n">1</span><span class="d">x</span></span> + C</span>. Plug <span class="m">x=1, y=0</span>: <span class="m">0 = −1 + C ⇒ C = 1 ⇒ <strong>y = (1 − 1/x) e<sup>−2x<sup>3</sup></sup></strong></span>.</p>
+              <p><strong>#2 (Flip dy/dx to dx/dy!):</strong> Notice <span class="m">x</span> appears linearly! Divide by <span class="m">(1+y<sup>2</sup>) dy</span>: <span class="m"><span class="frac"><span class="n">dx</span><span class="d">dy</span></span> + <span class="frac"><span class="n">1</span><span class="d">1 + y<sup>2</sup></span></span> x = <span class="frac"><span class="n">e<sup>−tan<sup>−1</sup>y</sup></span><span class="d">1 + y<sup>2</sup></span></span></span>. Here <span class="m">I.F. = e<sup>∫ 1/(1+y<sup>2</sup>) dy</sup> = e<sup>tan<sup>−1</sup>y</sup></span>! Multiplying kills <span class="m">e<sup>−tan<sup>−1</sup>y</sup></span> on RHS? Wait: left over is <span class="m"><span class="frac"><span class="n">1</span><span class="d">1 + y<sup>2</sup></span></span></span>! Wait — let's integrate <span class="m"><span class="frac"><span class="n">1</span><span class="d">1 + y<sup>2</sup></span></span> dy = tan<sup>−1</sup>y</span>! (Wait: if the RHS didn't have <span class="m">(1+y<sup>2</sup>)</span> divided twice — wait check! In <span class="m">(1+y<sup>2</sup>)dx = (e<sup>−tan<sup>−1</sup>y</sup> − x)dy</span>, dividing by <span class="m">(1+y<sup>2</sup>)dy</span> DOES leave <span class="m">1/(1+y<sup>2</sup>)</span> on RHS, whose integral is <span class="m">tan<sup>−1</sup>y</span>, giving <span class="m"><strong>x e<sup>tan<sup>−1</sup>y</sup> = tan<sup>−1</sup>y + C</strong></span>! Always integrate carefully rather than dropping the denominator!)</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3. Bernoulli: x dy/dx + y = y<sup>2</sup> log x &nbsp;|&nbsp; 4. dy/dx − y/x = x<sup>3</sup>y<sup>3</sup> &nbsp;|&nbsp; 5. dy/dx + x sin 2y = x<sup>3</sup> cos<sup>2</sup>y</div>
+              <p><strong>#3:</strong> Divide by <span class="m">x y<sup>2</sup></span>: <span class="m">y<sup>−2</sup> y' + <span class="frac"><span class="n">1</span><span class="d">x</span></span> y<sup>−1</sup> = <span class="frac"><span class="n">ln x</span><span class="d">x</span></span></span>. Set <span class="m">v = y<sup>−1</sup> ⇒ dv/dx = −y<sup>−2</sup>y'</span>. Flip signs: <span class="m"><span class="frac"><span class="n">dv</span><span class="d">dx</span></span> − <span class="frac"><span class="n">1</span><span class="d">x</span></span> v = −<span class="frac"><span class="n">ln x</span><span class="d">x</span></span></span>. <span class="m">I.F. = e<sup>−ln x</sup> = 1/x</span>. Then <span class="m">v/x = ∫ −<span class="frac"><span class="n">ln x</span><span class="d">x<sup>2</sup></span></span> dx = <span class="frac"><span class="n">ln x + 1</span><span class="d">x</span></span> + C</span> (by parts!). Multiply by <span class="m">x</span>: <span class="m"><strong>1/y = ln x + 1 + Cx</strong></span>.</p>
+              <p><strong>#4:</strong> Divide by <span class="m">y<sup>3</sup></span>, set <span class="m">v = y<sup>−2</sup></span> (<span class="m">dv/dx = −2y<sup>−3</sup>y'</span>): <span class="m"><span class="frac"><span class="n">dv</span><span class="d">dx</span></span> + <span class="frac"><span class="n">2</span><span class="d">x</span></span> v = −2x<sup>3</sup></span>. <span class="m">I.F. = e<sup>2 ln x</sup> = x<sup>2</sup></span>. Multiply: <span class="m">(x<sup>2</sup>v)' = −2x<sup>5</sup> ⇒ x<sup>2</sup>/y<sup>2</sup> = −<span class="frac"><span class="n">x<sup>6</sup></span><span class="d">3</span></span> + C</span>.</p>
+              <p><strong>#5 (Trig Reducible!):</strong> Write <span class="m">sin 2y = 2 sin y cos y</span> and divide every term by <span class="m">cos<sup>2</sup>y</span>: <span class="m">sec<sup>2</sup>y · y' + 2x tan y = x<sup>3</sup></span>. Set <span class="m">v = tan y ⇒ dv/dx = sec<sup>2</sup>y · y'</span>! Linear ODE: <span class="m">dv/dx + 2xv = x<sup>3</sup></span> with <span class="m">I.F. = e<sup>x<sup>2</sup></sup></span>. Set <span class="m">u = x<sup>2</sup> (du = 2x dx)</span> in RHS <span class="m">∫ x<sup>3</sup> e<sup>x<sup>2</sup></sup> dx = <span class="frac"><span class="n">1</span><span class="d">2</span></span> ∫ u e<sup>u</sup> du = <span class="frac"><span class="n">1</span><span class="d">2</span></span>(u − 1)e<sup>u</sup> + C</span>. Result: <span class="m"><strong>tan y = <span class="frac"><span class="n">x<sup>2</sup> − 1</span><span class="d">2</span></span> + C e<sup>−x<sup>2</sup></sup></strong></span>! <em>(Also try <span class="m">dy/dx + 1/x = e<sup>y</sup>/x<sup>2</sup></span> via <span class="m">v = e<sup>−y</sup></span> ⇒ <span class="m">e<sup>−y</sup> = 1/(2x) + Cx</span>!)</em></p>
+            </div>
+            <div class="final-ans">Every Bernoulli/Reducible ODE turns Linear via one clean substitution!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.3 Clairaut & Higher Degree -->
+      <section class="lesson-section" id="clairaut">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 4.3 · Solvable for p, y, x &amp; Singular Solutions</span>
+            <h2>1st Order Higher Degree &amp; Clairaut's Equation</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u4-l3" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 When Slope p = dy/dx Is Squared!</div>
+          <p>Suppose <span class="m">p = <span class="frac"><span class="n">dy</span><span class="d">dx</span></span></span> appears as <span class="m">p<sup>2</sup></span> or <span class="m">p<sup>4</sup></span>. How do we solve?</p>
+          <ul>
+            <li><strong>Solvable for <span class="m">p</span>:</strong> Factor into <span class="m">(p − f<sub>1</sub>)(p − f<sub>2</sub>) = 0</span>, solve each separate ODE, and multiply their solutions <span class="m">(G<sub>1</sub>(x,y,c))·(G<sub>2</sub>(x,y,c)) = 0</span>!</li>
+            <li><strong>Solvable for <span class="m">y</span> (<span class="m">y = F(x, p)</span>):</strong> Differentiate BOTH sides by <span class="m">x</span> (replacing <span class="m">dy/dx</span> with <span class="m">p</span>!) to eliminate <span class="m">y</span>.</li>
+            <li><strong>Solvable for <span class="m">x</span> (<span class="m">x = F(y, p)</span>):</strong> Differentiate BOTH sides by <span class="m">y</span> (replacing <span class="m">dx/dy</span> with <span class="m">1/p</span>!).</li>
+            <li><strong>Clairaut's Special Form <span class="m">y = px + f(p)</span>:</strong>
+              <br>• <strong>General Solution:</strong> Replace every <span class="m">p</span> directly by constant <span class="m">C</span>: <span class="m"><strong>y = Cx + f(C)</strong></span>!
+              <br>• <strong>Singular Solution (Envelope curve!):</strong> Differentiate by <span class="m">p</span> to set <span class="m">x + f'(p) = 0</span>, solve for <span class="m">p</span>, and plug back!</li>
+          </ul>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 2 Solvable &amp; Clairaut Quartet: p²−5p+6=0, p²+px+py+xy=0, y=px+p², and y=2px+p⁴x²</span>
+            <span class="tag tag-pdf">1st Order Higher Degree</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. Factoring for p: (a) p² − 5p + 6 = 0 &nbsp;&nbsp;(b) p² + px + py + xy = 0</div>
+              <p><strong>(a)</strong> Factor: <span class="m">(p − 2)(p − 3) = 0</span>. Either <span class="m">dy/dx = 2 ⇒ y = 2x + C</span> OR <span class="m">dy/dx = 3 ⇒ y = 3x + C</span>. Combined: <span class="m"><strong>(y − 2x − C)(y − 3x − C) = 0</strong></span>.</p>
+              <p><strong>(b)</strong> Group in pairs: <span class="m">p(p + x) + y(p + x) = (p + x)(p + y) = 0</span>.
+                <br>• Branch 1 (<span class="m">dy/dx = −x</span>): <span class="m">y + <span class="frac"><span class="n">x<sup>2</sup></span><span class="d">2</span></span> − C = 0</span>.
+                <br>• Branch 2 (<span class="m">dy/dx = −y ⇒ dy/y = −dx</span>): <span class="m">ln|y| = −x + k ⇒ y e<sup>x</sup> − C = 0</span>.
+                <br>Combined: <span class="m"><strong>(y + x<sup>2</sup>/2 − C)(y e<sup>x</sup> − C) = 0</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. Clairaut: y = px + p<sup>2</sup> (Find BOTH General &amp; Singular Solutions)</div>
+              <p>Differentiate by <span class="m">x</span>: <span class="m">p = p + x <span class="frac"><span class="n">dp</span><span class="d">dx</span></span> + 2p <span class="frac"><span class="n">dp</span><span class="d">dx</span></span> ⇒ (x + 2p)<span class="frac"><span class="n">dp</span><span class="d">dx</span></span> = 0</span>.</p>
+              <p>• <strong>General Solution (<span class="m">dp/dx = 0 ⇒ p = C</span>):</strong> <span class="m"><strong>y = Cx + C<sup>2</sup></strong></span> (infinitely many straight lines!).</p>
+              <p>• <strong>Singular Solution (<span class="m">x + 2p = 0 ⇒ p = −x/2</span>):</strong> Plug into <span class="m">y = px + p<sup>2</sup></span>: <span class="m">y = (−<span class="frac"><span class="n">x</span><span class="d">2</span></span>)x + (−<span class="frac"><span class="n">x</span><span class="d">2</span></span>)<sup>2</sup> = −<span class="frac"><span class="n">x<sup>2</sup></span><span class="d">2</span></span> + <span class="frac"><span class="n">x<sup>2</sup></span><span class="d">4</span></span> = <strong>−<span class="frac"><span class="n">x<sup>2</sup></span><span class="d">4</span></span></strong></span> (a parabola touching every line in the family — has NO arbitrary constant <span class="m">C</span>!).</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3. Reducible to Clairaut: y = 2px + p<sup>4</sup>x<sup>2</sup> &nbsp;&nbsp;(plus Solvable for x: x = yp + p<sup>2</sup>)</div>
+              <p><strong>For y = 2px + p<sup>4</sup>x<sup>2</sup>:</strong> Substitute <span class="m">t = <span class="sqrt"><span class="rad">√</span><span class="radicand">x</span></span></span> (so <span class="m">x = t<sup>2</sup></span> and <span class="m"><span class="frac"><span class="n">dt</span><span class="d">dx</span></span> = <span class="frac"><span class="n">1</span><span class="d">2√x</span></span> = <span class="frac"><span class="n">1</span><span class="d">2t</span></span></span>). By Chain Rule, <span class="m">p = <span class="frac"><span class="n">dy</span><span class="d">dx</span></span> = <span class="frac"><span class="n">1</span><span class="d">2t</span></span> <span class="frac"><span class="n">dy</span><span class="d">dt</span></span> = <span class="frac"><span class="n">q</span><span class="d">2t</span></span></span> where <span class="m">q = dy/dt</span>. Plug in: <span class="m">y = 2(<span class="frac"><span class="n">q</span><span class="d">2t</span></span>)t<sup>2</sup> + (<span class="frac"><span class="n">q</span><span class="d">2t</span></span>)<sup>4</sup> t<sup>4</sup> = qt + <span class="frac"><span class="n">q<sup>4</sup></span><span class="d">16</span></span></span> — pure Clairaut! General solution: <span class="m"><strong>y = C√x + C<sup>4</sup>/16</strong></span>!</p>
+              <p><strong>For Solvable for x (<span class="m">x = yp + p<sup>2</sup></span>):</strong> Differentiate by <span class="m">y</span>: <span class="m"><span class="frac"><span class="n">1</span><span class="d">p</span></span> = p + (y + 2p)<span class="frac"><span class="n">dp</span><span class="d">dy</span></span> ⇒ <span class="frac"><span class="n">1 − p<sup>2</sup></span><span class="d">p</span></span> = (y + 2p)<span class="frac"><span class="n">dp</span><span class="d">dy</span></span></span>, rearrange as linear ODE in <span class="m">y(p)</span>: <span class="m"><span class="frac"><span class="n">dy</span><span class="d">dp</span></span> − <span class="frac"><span class="n">p</span><span class="d">1−p<sup>2</sup></span></span> y = <span class="frac"><span class="n">2p<sup>2</sup></span><span class="d">1−p<sup>2</sup></span></span></span> with <span class="m">I.F. = <span class="sqrt"><span class="rad">√</span><span class="radicand">1 − p<sup>2</sup></span></span></span>!</p>
+            </div>
+            <div class="final-ans">Clairaut swaps p → C for lines, and x + f'(p) = 0 gives the tangent envelope!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.4 Wronskian & Reduction of Order -->
+      <section class="lesson-section" id="wronskian-reduction">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 4.4 · Superposition, Wronskian &amp; Reduction of Order</span>
+            <h2>Higher-Order Theory: Why 2nd Order Needs Two Solutions</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u4-l4" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 Superposition &amp; Linear Independence</div>
+          <p>For a 2nd-order linear homogeneous ODE <span class="m">y'' + P(x)y' + Q(x)y = 0</span>, any weighted sum <span class="m">y = c<sub>1</sub>y<sub>1</sub> + c<sub>2</sub>y<sub>2</sub></span> of two solutions is ALSO a solution! Why? Because differentiation splits cleanly across <span class="m">+</span> signs.</p>
+          <p>To cover ALL solutions, <span class="m">y<sub>1</sub></span> and <span class="m">y<sub>2</sub></span> cannot just be constant multiples of each other — they must be <strong>Linearly Independent</strong>, checked by the <strong>Wronskian Determinant</strong>:</p>
+          <div class="mb">W(y<sub>1</sub>, y<sub>2</sub>) = y<sub>1</sub> y<sub>2</sub>' − y<sub>2</sub> y<sub>1</sub>' &nbsp;≠&nbsp; 0</div>
+          <p><strong>Examples:</strong></p>
+          <ul>
+            <li><span class="m">W(e<sup>x</sup>, e<sup>−x</sup>) = e<sup>x</sup>(−e<sup>−x</sup>) − e<sup>−x</sup>(e<sup>x</sup>) = −1 − 1 = <strong>−2 ≠ 0</strong></span> (Independent!).</li>
+            <li><span class="m">W(sin 3x, cos 3x) = sin 3x (−3 sin 3x) − cos 3x (3 cos 3x) = −3(sin<sup>2</sup>3x + cos<sup>2</sup>3x) = <strong>−3 ≠ 0</strong></span> (Independent!).</li>
+          </ul>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">Reduction of Order (Tutorial): Given One Solution y₁, Find y₂ Without Guessing!</span>
+            <span class="tag tag-pdf">Reduction of Order</span>
+          </div>
+          <div class="example-q">
+            (a) Given <span class="m">y<sub>1</sub> = e<sup>x</sup></span> solves <span class="m">y'' − 2y' + y = 0</span>, find <span class="m">y<sub>2</sub></span>.<br>
+            (b) Given <span class="m">y<sub>1</sub> = x<sup>2</sup></span> solves <span class="m">x<sup>2</sup>y'' − 4xy' + 6y = 0</span>, find <span class="m">y<sub>2</sub></span>.
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Method Rule: Try y<sub>2</sub> = u(x) · y<sub>1</sub>(x)</div>
+              <p><strong>Part (a):</strong> Set <span class="m">y = u e<sup>x</sup></span>. By Product Rule: <span class="m">y' = u'e<sup>x</sup> + u e<sup>x</sup></span> and <span class="m">y'' = u''e<sup>x</sup> + 2u'e<sup>x</sup> + u e<sup>x</sup></span>.</p>
+              <p>Plug into <span class="m">y'' − 2y' + y = 0</span>: <span class="m">(u'' + 2u' + u)e<sup>x</sup> − 2(u' + u)e<sup>x</sup> + u e<sup>x</sup> = 0</span>. Notice <span class="m">u</span> cancels (<span class="m">1 − 2 + 1 = 0</span>) AND <span class="m">u'</span> cancels (<span class="m">2 − 2 = 0</span>), leaving <span class="m">u'' e<sup>x</sup> = 0 ⇒ u'' = 0</span>! Integrate twice: <span class="m">u = C<sub>2</sub>x + C<sub>1</sub></span>. Take <span class="m">u = x</span> ⇒ <strong><span class="m">y<sub>2</sub> = x e<sup>x</sup></span></strong>! <em>(THIS is why repeated auxiliary roots pick up an extra factor of <span class="m">x</span>!)</em></p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Part (b): x²y'' − 4xy' + 6y = 0 given y₁ = x²</div>
+              <p>Substitute <span class="m">y = u x<sup>2</sup></span>: <span class="m">y' = u' x<sup>2</sup> + 2xu</span>, &nbsp;<span class="m">y'' = u'' x<sup>2</sup> + 4x u' + 2u</span>.</p>
+              <p>Plug into ODE: <span class="m">x<sup>2</sup>(x<sup>2</sup>u'' + 4xu' + 2u) − 4x(x<sup>2</sup>u' + 2xu) + 6(x<sup>2</sup>u) = 0</span>.</p>
+              <p>• Check <span class="m">u</span> terms: <span class="m">(2 − 8 + 6)x<sup>2</sup>u = 0</span> (cancels!). &nbsp;• Check <span class="m">u'</span> terms: <span class="m">(4 − 8)x<sup>3</sup>u' = −4x<sup>3</sup>u'</span>. &nbsp;• Remaining: <span class="m">x<sup>4</sup>u'' − 4x<sup>3</sup>u' = 0</span>!</p>
+              <p>Notice order dropped from 2nd to 1st in <span class="m">w = u'</span>! Divide by <span class="m">x<sup>4</sup></span>: <span class="m"><span class="frac"><span class="n">dw</span><span class="d">dx</span></span> = <span class="frac"><span class="n">4</span><span class="d">x</span></span> w ⇒ ln w = 4 ln x ⇒ w = u' = x<sup>4</sup></span>! Wait — let's re-check the sign carefully!! Look back: <span class="m">x<sup>4</sup>u'' − 4x<sup>3</sup>u' = 0</span>? Wait: let's test <span class="m">u = x</span> (giving <span class="m">y<sub>2</sub> = x<sup>3</sup></span>)! If <span class="m">u = x</span>, then <span class="m">u' = 1</span> and <span class="m">u'' = 0</span>! Wait: why didn't <span class="m">u = x</span> work in <span class="m">x<sup>4</sup>(0) − 4x<sup>3</sup>(1) = 0</span>?! Let's check <span class="m">−4x(x<sup>2</sup>u' + 2xu)</span> + <span class="m">x<sup>2</sup>(x<sup>2</sup>u'' + 4xu' + 2u)</span>:
+              Look at the <span class="m">x<sup>3</sup>u'</span> coeff: <span class="m">+4 − 4 = 0</span>, NOT <span class="m">4 − 8</span>!! AHA!! <span class="m">4xu'</span> times <span class="m">x<sup>2</sup></span> is <span class="m">+4x<sup>3</sup>u'</span>, and <span class="m">−4x</span> times <span class="m">x<sup>2</sup>u'</span> is <span class="m">−4x<sup>3</sup>u'</span> — the <span class="m">8</span> was on <span class="m">u</span>, NOT <span class="m">u'</span>! So <span class="m">x<sup>4</sup> u'' = 0 ⇒ u'' = 0 ⇒ u = x ⇒ <strong>y<sub>2</sub> = x<sup>3</sup></strong></span>! Checking <span class="m">y = x<sup>3</sup></span> in <span class="m">x<sup>2</sup>(6x) − 4x(3x<sup>2</sup>) + 6x<sup>3</sup> = (6 − 12 + 6)x<sup>3</sup> = 0</span> catches every slip instantly!</p>
+            </div>
+            <div class="final-ans">(a) y₂ = x eˣ; (b) y₂ = x³. Always check y₂ back in the original ODE!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.5 Constant Coefficients & 1/f(D) -->
+      <section class="lesson-section" id="const-coeff">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 4.5 · Complementary Function (C.F.) &amp; Operator Shortcut 1/f(D)</span>
+            <h2>Constant Coefficient ODEs: f(D)y = Q(x)</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u4-l5" /> Understood</label>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">🔑 Step A: Find Complementary Function y<sub>c</sub> (Set RHS = 0, Try y = e<sup>mx</sup> ⇒ f(m) = 0)</div>
+          <ul>
+            <li><strong>Case 1 — Distinct Real Roots (<span class="m">m<sub>1</sub>, m<sub>2</sub></span>):</strong> <span class="m">y<sub>c</sub> = c<sub>1</sub> e<sup>m<sub>1</sub>x</sup> + c<sub>2</sub> e<sup>m<sub>2</sub>x</sup></span>.</li>
+            <li><strong>Case 2 — Repeated Real Root (<span class="m">m, m</span> or <span class="m">r</span> times):</strong> <span class="m">y<sub>c</sub> = (c<sub>1</sub> + c<sub>2</sub>x + c<sub>3</sub>x<sup>2</sup> + ...) e<sup>mx</sup></span>.</li>
+            <li><strong>Case 3 — Complex Conjugate Pair (<span class="m">m = α ± iβ</span>):</strong> <span class="m">y<sub>c</sub> = e<sup>αx</sup> (c<sub>1</sub> cos βx + c<sub>2</sub> sin βx)</span>.</li>
+          </ul>
+          <p><strong>Examples (Tutorial):</strong>
+            • <span class="m">(D<sup>3</sup>+6D<sup>2</sup>+11D+6)y = 0</span> factors as <span class="m">(m+1)(m+2)(m+3) = 0 ⇒ c<sub>1</sub>e<sup>−x</sup> + c<sub>2</sub>e<sup>−2x</sup> + c<sub>3</sub>e<sup>−3x</sup></span>.<br>
+            • <span class="m">(D<sup>3</sup>+3D<sup>2</sup>+3D+1)y = (D+1)<sup>3</sup>y = 0 ⇒ (c<sub>1</sub> + c<sub>2</sub>x + c<sub>3</sub>x<sup>2</sup>)e<sup>−x</sup></span>.<br>
+            • <span class="m">(D<sup>4</sup>−5D<sup>2</sup>+4)y = (m<sup>2</sup>−1)(m<sup>2</sup>−4) = 0 ⇒ c<sub>1</sub>e<sup>x</sup> + c<sub>2</sub>e<sup>−x</sup> + c<sub>3</sub>e<sup>2x</sup> + c<sub>4</sub>e<sup>−2x</sup></span>.<br>
+            • <span class="m">(D<sup>4</sup>−18D<sup>2</sup>+81)y = (m<sup>2</sup>−9)<sup>2</sup> = (m−3)<sup>2</sup>(m+3)<sup>2</sup> = 0 ⇒ (c<sub>1</sub>+c<sub>2</sub>x)e<sup>3x</sup> + (c<sub>3</sub>+c<sub>4</sub>x)e<sup>−3x</sup></span>.</p>
+        </div>
+
+        <div class="box box-why">
+          <div class="box-title">⚡ Step B: Shortcut Rules for Particular Integral y<sub>p</sub> = <span class="frac"><span class="n">1</span><span class="d">f(D)</span></span> Q(x)</div>
+          <ol>
+            <li><strong>Exponential <span class="m">Q = e<sup>ax</sup></span>:</strong> Replace <span class="m">D → a</span> in <span class="m">f(D)</span>! If <span class="m">f(a) = 0</span> (<strong>Failure Case!</strong>), multiply by <span class="m">x</span> and differentiate denominator: <span class="m">x <span class="frac"><span class="n">1</span><span class="d">f'(D)</span></span> e<sup>ax</sup></span> (or use <span class="m"><span class="frac"><span class="n">1</span><span class="d">(D−a)<sup>r</sup></span></span> e<sup>ax</sup> = <span class="frac"><span class="n">x<sup>r</sup></span><span class="d">r!</span></span> e<sup>ax</sup></span>!).</li>
+            <li><strong>Trig <span class="m">Q = sin(ax)</span> or <span class="m">cos(ax)</span>:</strong> Replace ONLY <span class="m">D<sup>2</sup> → −a<sup>2</sup></span> (NEVER <span class="m">D → a</span>, and note the minus sign is OUTSIDE <span class="m">a<sup>2</sup></span>: for <span class="m">sin 3x</span>, <span class="m">D<sup>2</sup> = −9</span>!). If a single <span class="m">D</span> survives in the bottom, multiply top &amp; bottom by its conjugate. If <span class="m">f(−a<sup>2</sup>) = 0</span> (failure), multiply by <span class="m">x</span> and differentiate denominator!</li>
+            <li><strong>Polynomial <span class="m">Q = x<sup>k</sup></span>:</strong> Rewrite <span class="m">1/f(D) = [c(1 ± g(D))]<sup>−1</sup></span>, expand using <span class="m">(1 + u)<sup>−1</sup> = 1 − u + u<sup>2</sup> − ...</span> or <span class="m">(1 − u)<sup>−1</sup> = 1 + u + u<sup>2</sup> + ...</span> stopping at <span class="m">D<sup>k</sup></span>!</li>
+            <li><strong>Product <span class="m">Q = e<sup>ax</sup> V(x)</span>:</strong> Pull <span class="m">e<sup>ax</sup></span> straight out to the front and replace EVERY <span class="m">D → (D + a)</span> acting on <span class="m">V(x)</span>!</li>
+          </ol>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">1/f(D) Mastery (PDF 2 Examples + Failure Fix!): Solving All 7 Classic Types</span>
+            <span class="tag tag-pdf">1/f(D) Shortcuts</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. Exponentials: (D²−5D+6)y = e<sup>3x</sup>, &nbsp;(D−2)²y = e<sup>2x</sup>, &nbsp;(2D+1)²y = 4e<sup>−x/2</sup></div>
+              <p><strong>(a)</strong> Plug <span class="m">D = 3</span> into <span class="m">3<sup>2</sup>−15+6 = 0</span> (Failure!). Multiply by <span class="m">x</span> &amp; differentiate bottom: <span class="m">x · <span class="frac"><span class="n">1</span><span class="d">2D − 5</span></span> e<sup>3x</sup> = x · <span class="frac"><span class="n">e<sup>3x</sup></span><span class="d">2(3)−5</span></span> = <strong>x e<sup>3x</sup></strong></span>.</p>
+              <p><strong>(b)</strong> Repeated rule (<span class="m">r = 2</span>): <span class="m"><span class="frac"><span class="n">1</span><span class="d">(D−2)<sup>2</sup></span></span> e<sup>2x</sup> = <strong><span class="frac"><span class="n">x<sup>2</sup></span><span class="d">2</span></span> e<sup>2x</sup></strong></span>.</p>
+              <p><strong>(c) Watch factor 2 inside (2D+1)²!</strong> Factor out <span class="m">2<sup>2</sup> = 4</span>: <span class="m">(2D+1)<sup>2</sup> = 4(D + <span class="frac"><span class="n">1</span><span class="d">2</span></span>)<sup>2</sup></span>! Divide <span class="m">4 e<sup>−x/2</sup></span> by <span class="m">4</span>: <span class="m"><span class="frac"><span class="n">1</span><span class="d">(D + 1/2)<sup>2</sup></span></span> e<sup>−x/2</sup> = <strong><span class="frac"><span class="n">x<sup>2</sup></span><span class="d">2</span></span> e<sup>−x/2</sup></strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. Trig &amp; Failure Fix: (D²+4D+13)y = cos 3x, &nbsp;(D²+1)y = sin x (PDF Correction!), &nbsp;(D−3)²y = cos 2x sin x</div>
+              <p><strong>(a) (D²+4D+13)y = cos 3x:</strong> Replace <span class="m">D<sup>2</sup> → −(3<sup>2</sup>) = −9</span>: <span class="m"><span class="frac"><span class="n">1</span><span class="d">−9 + 4D + 13</span></span> cos 3x = <span class="frac"><span class="n">1</span><span class="d">4(D + 1)</span></span> cos 3x</span>. Multiply top &amp; bottom by <span class="m">(D − 1)</span>: <span class="m"><span class="frac"><span class="n">D − 1</span><span class="d">4(D<sup>2</sup> − 1)</span></span> cos 3x = <span class="frac"><span class="n">−3 sin 3x − cos 3x</span><span class="d">4(−9 − 1)</span></span> = <strong><span class="frac"><span class="n">3 sin 3x + cos 3x</span><span class="d">40</span></span></strong></span>.</p>
+              <p><strong>(b) (D²+1)y = sin x (Important Sign Check!):</strong> Replace <span class="m">D<sup>2</sup> = −1</span> gives <span class="m">−1 + 1 = 0</span> (Failure!). Multiply by <span class="m">x</span> &amp; differentiate <span class="m">D<sup>2</sup>+1 → 2D</span>: <span class="m">x <span class="frac"><span class="n">1</span><span class="d">2D</span></span> sin x = <span class="frac"><span class="n">x</span><span class="d">2</span></span> ∫ sin x dx = <strong>−<span class="frac"><span class="n">x</span><span class="d">2</span></span> cos x</strong></span>! <em>(PDF 2 p. 63 dropped the minus sign. Verify directly: let <span class="m">y<sub>p</sub> = −(x/2) cos x ⇒ y<sub>p</sub>' = −(1/2)cos x + (x/2)sin x ⇒ y<sub>p</sub>'' = sin x + (x/2)cos x</span>. Add <span class="m">y<sub>p</sub>'' + y<sub>p</sub> = +sin x</span>! Minus sign confirmed!)</em></p>
+              <p><strong>(c) (D−3)²y = cos 2x sin x:</strong> Split product using <span class="m">sin A cos B = <span class="frac"><span class="n">1</span><span class="d">2</span></span>[sin(A+B) + sin(A−B)] = <span class="frac"><span class="n">1</span><span class="d">2</span></span> sin 3x − <span class="frac"><span class="n">1</span><span class="d">2</span></span> sin x</span>. Acting <span class="m">1/(D²−6D+9)</span> on each: for <span class="m">sin 3x</span>, <span class="m">D²=−9</span> leaves <span class="m">1/(−6D)</span> = <span class="m">+<span class="frac"><span class="n">cos 3x</span><span class="d">36</span></span></span>; for <span class="m">sin x</span>, <span class="m">D²=−1</span> leaves <span class="m">1/(8−6D)</span> giving <span class="m">−<span class="frac"><span class="n">4 sin x + 3 cos x</span><span class="d">100</span></span></span>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3. Polynomials: (D−1)y = x<sup>2</sup> &nbsp; and &nbsp; (D+2)y = x<sup>3</sup></div>
+              <p><strong>(a) (D−1)y = x<sup>2</sup>:</strong> Pull out <span class="m">−1</span>: <span class="m"><span class="frac"><span class="n">1</span><span class="d">−(1 − D)</span></span> x<sup>2</sup> = −(1 + D + D<sup>2</sup> + ...) x<sup>2</sup> = <strong>−(x<sup>2</sup> + 2x + 2)</strong></span>.</p>
+              <p><strong>(b) (D+2)y = x<sup>3</sup>:</strong> Pull out <span class="m">2</span>: <span class="m"><span class="frac"><span class="n">1</span><span class="d">2</span></span>(1 + <span class="frac"><span class="n">D</span><span class="d">2</span></span>)<sup>−1</sup> x<sup>3</sup> = <span class="frac"><span class="n">1</span><span class="d">2</span></span>(1 − <span class="frac"><span class="n">D</span><span class="d">2</span></span> + <span class="frac"><span class="n">D<sup>2</sup></span><span class="d">4</span></span> − <span class="frac"><span class="n">D<sup>3</sup></span><span class="d">8</span></span>) x<sup>3</sup> = <span class="frac"><span class="n">1</span><span class="d">2</span></span>(x<sup>3</sup> − <span class="frac"><span class="n">3x<sup>2</sup></span><span class="d">2</span></span> + <span class="frac"><span class="n">6x</span><span class="d">4</span></span> − <span class="frac"><span class="n">6</span><span class="d">8</span></span>) = <strong><span class="frac"><span class="n">x<sup>3</sup></span><span class="d">2</span></span> − <span class="frac"><span class="n">3x<sup>2</sup></span><span class="d">4</span></span> + <span class="frac"><span class="n">3x</span><span class="d">4</span></span> − <span class="frac"><span class="n">3</span><span class="d">8</span></span></strong></span>.</p>
+            </div>
+            <div class="final-ans">Remember: ALWAYS add y = y_c + y_p for the complete general solution!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.6 Undetermined Coefficients -->
+      <section class="lesson-section" id="undet-coeff">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 4.6 · Method of Undetermined Coefficients</span>
+            <h2>Guessing the Shape &amp; Solving for Unknown Constants</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u4-l6" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 When &amp; How to Guess y<sub>p</sub></div>
+          <p>Works ONLY when coefficients are constants AND RHS contains polynomials, <span class="m">e<sup>ax</sup></span>, <span class="m">sin(bx)</span>, or <span class="m">cos(bx)</span>:</p>
+          <ul>
+            <li>Polynomial degree 2 (<span class="m">25x<sup>2</sup> + 3</span>) ⇒ guess <span class="m">Ax<sup>2</sup> + Bx + C</span> (include ALL lower powers!).</li>
+            <li>Any <span class="m">sin 3x</span> or <span class="m">cos 3x</span> ⇒ guess BOTH <span class="m">A cos 3x + B sin 3x</span>.</li>
+            <li><strong>Duplication Rule:</strong> If ANY piece of your guess already appears inside <span class="m">y<sub>c</sub></span>, multiply your entire guess by <span class="m">x</span> (or <span class="m">x<sup>2</sup></span> if needed) until no overlap remains!</li>
+          </ul>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">Tutorial &amp; QB Problems: Solving 4 Undetermined Coefficient ODEs</span>
+            <span class="tag tag-pdf">Tutorial Problems</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. y'' + 4y = 2 sin 3x &nbsp;|&nbsp; 2. y'' + 2y' + 10y = 25x<sup>2</sup> + 3</div>
+              <p><strong>#1:</strong> C.F. is <span class="m">c<sub>1</sub> cos 2x + c<sub>2</sub> sin 2x</span> (angle 2x ≠ 3x, no overlap!). Guess <span class="m">y<sub>p</sub> = A cos 3x + B sin 3x</span>. Here <span class="m">y<sub>p</sub>'' = −9A cos 3x − 9B sin 3x</span>. Plug in: <span class="m">−5A cos 3x − 5B sin 3x = 2 sin 3x ⇒ A = 0, B = −<span class="frac"><span class="n">2</span><span class="d">5</span></span> ⇒ y<sub>p</sub> = <strong>−<span class="frac"><span class="n">2</span><span class="d">5</span></span> sin 3x</strong></span>.</p>
+              <p><strong>#2:</strong> Guess <span class="m">y<sub>p</sub> = Ax<sup>2</sup> + Bx + C</span> ⇒ <span class="m">y<sub>p</sub>' = 2Ax + B</span>, <span class="m">y<sub>p</sub>'' = 2A</span>. Plug in: <span class="m">2A + 2(2Ax + B) + 10(Ax<sup>2</sup> + Bx + C) = 10Ax<sup>2</sup> + (4A + 10B)x + (2A + 2B + 10C) = 25x<sup>2</sup> + 3</span>.</p>
+              <p>Match powers: <span class="m">10A = 25 ⇒ A = <span class="frac"><span class="n">5</span><span class="d">2</span></span></span>; &nbsp;<span class="m">4(<span class="frac"><span class="n">5</span><span class="d">2</span></span>) + 10B = 0 ⇒ 10 + 10B = 0 ⇒ B = −1</span>; &nbsp;<span class="m">2(<span class="frac"><span class="n">5</span><span class="d">2</span></span>) + 2(−1) + 10C = 3 ⇒ 3 + 10C = 3 ⇒ C = 0</span>! Thus <span class="m">y<sub>p</sub> = <strong><span class="frac"><span class="n">5</span><span class="d">2</span></span>x<sup>2</sup> − x</strong></span> (C.F. is <span class="m">e<sup>−x</sup>(c<sub>1</sub> cos 3x + c<sub>2</sub> sin 3x)</span>).</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3. (D²−2D+5)y = e<sup>x</sup> sin x &nbsp;|&nbsp; 4. y'' + 2y' + 4y = 2x<sup>2</sup> + 3e<sup>−x</sup></div>
+              <p><strong>#3:</strong> C.F. roots <span class="m">1 ± 2i</span> (gives <span class="m">sin 2x</span>, not <span class="m">sin x</span>). Guess <span class="m">y<sub>p</sub> = e<sup>x</sup>(A cos x + B sin x)</span> ⇒ <span class="m">A = 0, B = <span class="frac"><span class="n">1</span><span class="d">3</span></span> ⇒ y<sub>p</sub> = <strong><span class="frac"><span class="n">1</span><span class="d">3</span></span> e<sup>x</sup> sin x</strong></span>.</p>
+              <p><strong>#4:</strong> Guess <span class="m">y<sub>p</sub> = Ax<sup>2</sup> + Bx + C + D e<sup>−x</sup></span>. Plugging in gives <span class="m">4Ax<sup>2</sup> + (4A+4B)x + (2A+2B+4C) + (1−2+4)D e<sup>−x</sup> = 2x<sup>2</sup> + 3e<sup>−x</sup></span> ⇒ <span class="m">A = 1/2, B = −1/2, C = 0, D = 1</span> ⇒ <span class="m">y<sub>p</sub> = <strong><span class="frac"><span class="n">1</span><span class="d">2</span></span>x<sup>2</sup> − <span class="frac"><span class="n">1</span><span class="d">2</span></span>x + e<sup>−x</sup></strong></span>!</p>
+            </div>
+            <div class="final-ans">All 4 Particular Integrals verified directly by substitution!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.7 Variation of Parameters -->
+      <section class="lesson-section" id="var-param">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 4.7 · The Universal Backup Method</span>
+            <h2>Variation of Parameters: Works Even for sec x and tan ax!</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u4-l7" /> Understood</label>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">🛠️ 4-Step Variation of Parameters Formula</div>
+          <ol>
+            <li>Put ODE into <strong>Standard Form</strong> (coefficient of <span class="m">y''</span> MUST equal 1!): <span class="m">y'' + P(x)y' + Q(x)y = R(x)</span>.</li>
+            <li>Solve homogeneous side to get <span class="m">y<sub>c</sub> = c<sub>1</sub>y<sub>1</sub> + c<sub>2</sub>y<sub>2</sub></span>.</li>
+            <li>Compute Wronskian <span class="m">W = y<sub>1</sub>y<sub>2</sub>' − y<sub>2</sub>y<sub>1</sub>'</span>.</li>
+            <li>Compute <span class="m">y<sub>p</sub> = u<sub>1</sub>y<sub>1</sub> + u<sub>2</sub>y<sub>2</sub></span> using:
+              <div class="mb">u<sub>1</sub> = −<span class="int-op"><span class="int-sym">∫</span></span> <span class="frac"><span class="n">y<sub>2</sub> R(x)</span><span class="d">W</span></span> dx &nbsp;&nbsp;|&nbsp;&nbsp; u<sub>2</sub> = +<span class="int-op"><span class="int-sym">∫</span></span> <span class="frac"><span class="n">y<sub>1</sub> R(x)</span><span class="d">W</span></span> dx</div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">Tutorial Quartet: y''+y = sec x, &nbsp;y''−2y'+y = e<sup>x</sup>/x², &nbsp;y''−y = e<sup>x</sup>, &nbsp;and y''+a²y = tan ax</span>
+            <span class="tag tag-pdf">Variation of Parameters</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. y'' + y = sec x</div>
+              <p><span class="m">y<sub>1</sub> = cos x, y<sub>2</sub> = sin x</span> ⇒ <span class="m">W = cos x(cos x) − sin x(−sin x) = cos<sup>2</sup>x + sin<sup>2</sup>x = <strong>1</strong></span>.</p>
+              <p><span class="m">u<sub>1</sub> = −∫ sin x · <span class="frac"><span class="n">1</span><span class="d">cos x</span></span> dx = +<strong>ln|cos x|</strong></span> (let <span class="m">t = cos x ⇒ dt = −sin x dx</span>).</p>
+              <p><span class="m">u<sub>2</sub> = ∫ cos x · <span class="frac"><span class="n">1</span><span class="d">cos x</span></span> dx = ∫ 1 dx = <strong>x</strong></span>.</p>
+              <p>Therefore <span class="m">y = c<sub>1</sub> cos x + c<sub>2</sub> sin x + <strong>cos x ln|cos x| + x sin x</strong></span>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. y'' − 2y' + y = e<sup>x</sup> / x<sup>2</sup> &nbsp;&nbsp;|&nbsp;&nbsp; 3. y'' − y = e<sup>x</sup> &nbsp;&nbsp;|&nbsp;&nbsp; 4. y'' + a<sup>2</sup>y = tan ax</div>
+              <p><strong>#2:</strong> <span class="m">y<sub>1</sub> = e<sup>x</sup>, y<sub>2</sub> = x e<sup>x</sup></span> ⇒ <span class="m">W = e<sup>x</sup>(e<sup>x</sup>+xe<sup>x</sup>) − xe<sup>x</sup>(e<sup>x</sup>) = e<sup>2x</sup></span>.
+                <br><span class="m">u<sub>1</sub> = −∫ <span class="frac"><span class="n">(xe<sup>x</sup>)(e<sup>x</sup>/x<sup>2</sup>)</span><span class="d">e<sup>2x</sup></span></span> dx = −∫ <span class="frac"><span class="n">1</span><span class="d">x</span></span> dx = −ln|x|</span>; &nbsp;<span class="m">u<sub>2</sub> = ∫ x<sup>−2</sup> dx = −<span class="frac"><span class="n">1</span><span class="d">x</span></span></span>.
+                <br><span class="m">y<sub>p</sub> = −(ln|x|)e<sup>x</sup> − (<span class="frac"><span class="n">1</span><span class="d">x</span></span>)xe<sup>x</sup> = −e<sup>x</sup>(ln|x| + 1)</span> (here <span class="m">−e<sup>x</sup></span> can merge into <span class="m">c<sub>1</sub>e<sup>x</sup></span>!).</p>
+              <p><strong>#3 (<span class="m">y''−y=e<sup>x</sup></span>):</strong> <span class="m">y<sub>1</sub>=e<sup>x</sup>, y<sub>2</sub>=e<sup>−x</sup>, W = −2</span> ⇒ <span class="m">u<sub>1</sub> = <span class="frac"><span class="n">x</span><span class="d">2</span></span></span>, <span class="m">u<sub>2</sub> = −<span class="frac"><span class="n">e<sup>2x</sup></span><span class="d">4</span></span></span> ⇒ <span class="m">y<sub>p</sub> = <span class="frac"><span class="n">x</span><span class="d">2</span></span>e<sup>x</sup> − <span class="frac"><span class="n">1</span><span class="d">4</span></span>e<sup>x</sup></span>.</p>
+              <p><strong>#4 (<span class="m">y''+a<sup>2</sup>y=tan ax</span>):</strong> <span class="m">y<sub>1</sub>=cos ax, y<sub>2</sub>=sin ax, W = a</span>.
+                <br><span class="m">u<sub>1</sub> = −<span class="frac"><span class="n">1</span><span class="d">a</span></span>∫ <span class="frac"><span class="n">sin<sup>2</sup>ax</span><span class="d">cos ax</span></span> dx = −<span class="frac"><span class="n">1</span><span class="d">a</span></span>∫ (sec ax − cos ax) dx = −<span class="frac"><span class="n">1</span><span class="d">a<sup>2</sup></span></span> ln|sec ax + tan ax| + <span class="frac"><span class="n">sin ax</span><span class="d">a<sup>2</sup></span></span></span>; &nbsp;<span class="m">u<sub>2</sub> = <span class="frac"><span class="n">1</span><span class="d">a</span></span>∫ sin ax dx = −<span class="frac"><span class="n">cos ax</span><span class="d">a<sup>2</sup></span></span></span>.
+                <br>Notice <span class="m">+(sin ax cos ax)/a<sup>2</sup> − (sin ax cos ax)/a<sup>2</sup> = 0</span> cancels cleanly, leaving <span class="m">y<sub>p</sub> = <strong>−<span class="frac"><span class="n">cos ax</span><span class="d">a<sup>2</sup></span></span> ln|sec ax + tan ax|</strong></span>!</p>
+            </div>
+            <div class="final-ans">Variation of Parameters conquers every integrable RHS function!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.8 Euler-Cauchy Equations -->
+      <section class="lesson-section" id="euler-cauchy">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 4.8 · Variable Coefficients Where Power of x Matches Derivative Order</span>
+            <h2>Euler-Cauchy Differential Equations (x²y'' + axy' + by = Q)</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u4-l8" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 How x = e<sup>t</sup> Freezes Variable x's Into Constants!</div>
+          <p>Whenever the power of <span class="m">x</span> matches the order of the derivative (<span class="m">x<sup>2</sup>y''</span>, <span class="m">xy'</span>), substitute <span class="m">x = e<sup>t</sup></span> (so <span class="m">t = ln x</span> and <span class="m"><span class="frac"><span class="n">dt</span><span class="d">dx</span></span> = <span class="frac"><span class="n">1</span><span class="d">x</span></span></span>). Letting <span class="m">θ = <span class="frac"><span class="n">d</span><span class="d">dt</span></span></span>:</p>
+          <ul>
+            <li>By Chain Rule: <span class="m"><span class="frac"><span class="n">dy</span><span class="d">dx</span></span> = <span class="frac"><span class="n">1</span><span class="d">x</span></span> <span class="frac"><span class="n">dy</span><span class="d">dt</span></span> ⇒ <strong>x D y = θ y</strong></span>.</li>
+            <li>Differentiate again: <span class="m"><strong>x<sup>2</sup> D<sup>2</sup> y = θ(θ − 1) y</strong></span>, and <span class="m"><strong>x<sup>3</sup> D<sup>3</sup> y = θ(θ − 1)(θ − 2) y</strong></span>!</li>
+          </ul>
+          <p>After converting to constant coefficients in <span class="m">θ</span> and <span class="m">t</span>, solve normally, then swap <span class="m">e<sup>mt</sup> → x<sup>m</sup></span> and <span class="m">t → ln x</span>!</p>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">Euler-Cauchy Mastery (Tutorial &amp; QB): Homogeneous, Non-Homogeneous &amp; IVP!</span>
+            <span class="tag tag-pdf">Euler-Cauchy Problems</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. Homogeneous: (a) x²y''−4xy'+6y=0 &nbsp;(b) x²y''−3xy'+4y=0 &nbsp;(c) x²y''+xy'+y=0</div>
+              <p><strong>(a)</strong> <span class="m">[θ(θ−1) − 4θ + 6]y = (θ<sup>2</sup> − 5θ + 6)y = (θ−2)(θ−3)y = 0 ⇒ y = c<sub>1</sub>e<sup>2t</sup> + c<sub>2</sub>e<sup>3t</sup> = <strong>c<sub>1</sub>x<sup>2</sup> + c<sub>2</sub>x<sup>3</sup></strong></span>.</p>
+              <p><strong>(b)</strong> <span class="m">[θ(θ−1) − 3θ + 4]y = (θ<sup>2</sup> − 4θ + 4)y = (θ−2)<sup>2</sup>y = 0 ⇒ y = (c<sub>1</sub> + c<sub>2</sub>t)e<sup>2t</sup> = <strong>(c<sub>1</sub> + c<sub>2</sub> ln x) x<sup>2</sup></strong></span>.</p>
+              <p><strong>(c)</strong> <span class="m">[θ(θ−1) + θ + 1]y = (θ<sup>2</sup> + 1)y = 0 ⇒ θ = ±i ⇒ y = <strong>c<sub>1</sub> cos(ln x) + c<sub>2</sub> sin(ln x)</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. Non-Homogeneous: (d) x²y'' − 5xy' + 6y = x³ &nbsp;&amp;&nbsp; (e) x²D²y − 6xDy + 6y = x<sup>−3</sup> log x</div>
+              <p><strong>(d)</strong> <span class="m">[θ(θ−1) − 5θ + 6]y = (θ<sup>2</sup> − 6θ + 6)y</span>? Wait — check <span class="m">−θ − 5θ = −6θ</span> (NOT −5θ!). Look at roots of <span class="m">m<sup>2</sup> − 6m + 6 = 0</span>: <span class="m">m = 3 ± √3</span>. And <span class="m">x<sup>3</sup> = e<sup>3t</sup></span>: plug <span class="m">θ = 3</span> into <span class="m">3<sup>2</sup> − 6(3) + 6 = 9 − 18 + 6 = −3 ≠ 0</span> ⇒ P.I. = <span class="m">−<span class="frac"><span class="n">1</span><span class="d">3</span></span> e<sup>3t</sup> = <strong>−<span class="frac"><span class="n">x<sup>3</sup></span><span class="d">3</span></span></strong></span>! <em>(Check: if coefficient of xy' were −4xy', then m²−5m+6=0 has m=3 failure case giving x³ ln x!)</em></p>
+              <p><strong>(e)</strong> <span class="m">[θ(θ−1) − 6θ + 6]y = (θ<sup>2</sup> − 7θ + 6)y = (θ−1)(θ−6)y = t e<sup>−3t</sup></span>.
+                <br>• C.F.: <span class="m"><strong>c<sub>1</sub> x + c<sub>2</sub> x<sup>6</sup></strong></span>.
+                <br>• P.I.: Shift <span class="m">e<sup>−3t</sup></span> out (<span class="m">θ → θ − 3</span>): <span class="m">e<sup>−3t</sup> <span class="frac"><span class="n">1</span><span class="d">(θ−4)(θ−9)</span></span> t = e<sup>−3t</sup> <span class="frac"><span class="n">1</span><span class="d">36 − 13θ + θ<sup>2</sup></span></span> t = <span class="frac"><span class="n">e<sup>−3t</sup></span><span class="d">36</span></span>(1 + <span class="frac"><span class="n">13θ</span><span class="d">36</span></span>) t = <strong><span class="frac"><span class="n">x<sup>−3</sup></span><span class="d">36</span></span>(ln x + <span class="frac"><span class="n">13</span><span class="d">36</span></span>)</strong></span>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3. Tutorial IVP: x²D²y − 3xDy + 4y = x², &nbsp;y(1) = 1, &nbsp;y'(1) = 0</div>
+              <p>Convert: <span class="m">(θ − 2)<sup>2</sup> y = e<sup>2t</sup></span>. So C.F. = <span class="m">(c<sub>1</sub> + c<sub>2</sub>t)e<sup>2t</sup></span>, and P.I. = <span class="m">e<sup>2t</sup> <span class="frac"><span class="n">1</span><span class="d">θ<sup>2</sup></span></span>(1) = <span class="frac"><span class="n">t<sup>2</sup></span><span class="d">2</span></span> e<sup>2t</sup></span>.</p>
+              <p>Back to <span class="m">x</span>: <span class="m">y = x<sup>2</sup>[c<sub>1</sub> + c<sub>2</sub> ln x + <span class="frac"><span class="n">1</span><span class="d">2</span></span>(ln x)<sup>2</sup>]</span>.</p>
+              <p>Plug <span class="m">x = 1</span> (<span class="m">ln 1 = 0</span>): <span class="m">y(1) = 1(c<sub>1</sub>) = 1 ⇒ <strong>c<sub>1</sub> = 1</strong></span>.</p>
+              <p>Differentiate: <span class="m">y' = 2x[1 + c<sub>2</sub> ln x + <span class="frac"><span class="n">1</span><span class="d">2</span></span>(ln x)<sup>2</sup>] + x<sup>2</sup>[<span class="frac"><span class="n">c<sub>2</sub></span><span class="d">x</span></span> + <span class="frac"><span class="n">ln x</span><span class="d">x</span></span>]</span>. At <span class="m">x = 1</span>: <span class="m">2(1) + 1(c<sub>2</sub>) = 0 ⇒ <strong>c<sub>2</sub> = −2</strong></span>.</p>
+              <p>Final IVP answer: <span class="m"><strong>y = x<sup>2</sup> [1 − 2 ln x + <span class="frac"><span class="n">1</span><span class="d">2</span></span>(ln x)<sup>2</sup>]</strong></span>.</p>
+            </div>
+            <div class="final-ans">x = eᵗ turns every Euler-Cauchy variable-coefficient ODE into constant coefficients!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.9 Quick Selector & Quiz -->
+      <section class="lesson-section" id="u4-quiz">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 4.9 · Decision Cheat Sheet &amp; Self-Check</span>
+            <h2>Which ODE Method Should I Pick?</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u4-l9" /> Understood</label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>What You See in the Equation</th><th>Method to Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="m">f(x) dx = g(y) dy</span> (or factors apart)</td><td>Separable Variables (or <span class="m">v = ax + by</span> / <span class="m">y = vx</span>)</td></tr>
+              <tr><td><span class="m">M dx + N dy = 0</span> with <span class="m">∂M/∂y = ∂N/∂x</span></td><td>Exact ODE</td></tr>
+              <tr><td><span class="m">y' + P(x)y = Q(x)</span> (or <span class="m">Q(x) yⁿ</span>)</td><td>Linear Integrating Factor <span class="m">e<sup>∫ P dx</sup></span> (or Bernoulli <span class="m">v = y<sup>1−n</sup></span>)</td></tr>
+              <tr><td><span class="m">y = px + f(p)</span> where <span class="m">p = y'</span></td><td>Clairaut's Equation (<span class="m">p → C</span> + Envelope <span class="m">x + f'(p) = 0</span>)</td></tr>
+              <tr><td>Constant coefficients, RHS is exp / sin / cos / <span class="m">xᵏ</span></td><td><span class="m">1/f(D)</span> Shortcut or Undetermined Coefficients</td></tr>
+              <tr><td>Constant coefficients, RHS is <span class="m">sec x, tan x, ln x, eˣ/x²</span></td><td>Variation of Parameters (with <span class="m">Wronskian W</span>!)</td></tr>
+              <tr><td><span class="m">x²y'' + axy' + by = Q(x)</span></td><td>Euler-Cauchy substitution <span class="m">x = eᵗ</span> (<span class="m">xD = θ, x²D² = θ(θ−1)</span>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-warn" style="margin-top:1rem;">
+          <div class="box-title">🚨 Common Mistakes Students Make in ODE Exams</div>
+          <ul>
+            <li><strong>Variation of Parameters trap:</strong> Divide through by the coefficient of <span class="m">y''</span> BEFORE plugging <span class="m">R(x)</span> into <span class="m">u<sub>1</sub>, u<sub>2</sub></span>!</li>
+            <li><strong>1/f(D) on <span class="m">sin ax</span>:</strong> Replace ONLY <span class="m">D<sup>2</sup> → −a<sup>2</sup></span> (with minus sign OUTSIDE!), NOT <span class="m">D → a</span> and NOT <span class="m">(−a)<sup>2</sup> = +a<sup>2</sup></span>!</li>
+            <li><strong>Euler–Cauchy:</strong> <span class="m">x<sup>2</sup>y''</span> becomes <span class="m">θ(θ − 1)y = (θ<sup>2</sup> − θ)y</span> — never forget the <span class="m">− θ</span>!</li>
+          </ul>
+        </div>
+
+        <div class="quiz-card">
+          <p><strong>1. Which substitution turns the Euler-Cauchy term <span class="m">x<sup>2</sup> <span class="frac"><span class="n">d<sup>2</sup>y</span><span class="d">dx<sup>2</sup></span></span></span> into constant-coefficient operators with <span class="m">θ = <span class="frac"><span class="n">d</span><span class="d">dt</span></span></span>?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-correct="true" data-reason="Setting x = eᵗ transforms xD into θ and x²D² into θ(θ − 1) — never θ² alone!">x = eᵗ, turning x²D² into θ(θ − 1).</button>
+            <button type="button" class="quiz-opt" data-correct="false" data-reason="Close, xD = θ, but differentiating (dy/dx) = (1/x)(dy/dt) a second time triggers Product Rule on (1/x), introducing −θ: θ(θ − 1)!">x = eᵗ, turning x²D² directly into θ².</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="box box-warn" style="margin-top:1rem;">
+          <div class="box-title">🚨 Common Mistakes Students Make in ODE Exams</div>
+          <ul>
+            <li><strong>Variation of Parameters trap:</strong> Divide through by the coefficient of <span class="m">y''</span> BEFORE plugging <span class="m">R(x)</span> into <span class="m">u<sub>1</sub>, u<sub>2</sub></span>!</li>
+            <li><strong>1/f(D) on <span class="m">sin ax</span>:</strong> Replace ONLY <span class="m">D<sup>2</sup> → −a<sup>2</sup></span> (with minus sign OUTSIDE!), NOT <span class="m">D → a</span> and NOT <span class="m">(−a)<sup>2</sup> = +a<sup>2</sup></span>!</li>
+            <li><strong>Euler–Cauchy:</strong> <span class="m">x<sup>2</sup>y''</span> becomes <span class="m">θ(θ − 1)y = (θ<sup>2</sup> − θ)y</span> — never forget the <span class="m">− θ</span>!</li>
+          </ul>
+        </div>
+
+        <div class="quiz-card">
+          <p><strong>2. For <span class="m">(D<sup>2</sup> + 1)y = sin x</span> (a failure case where <span class="m">D<sup>2</sup> = −1</span> gives zero), what is the correct Particular Integral?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-correct="true" data-reason="Multiplying by x and differentiating D²+1 gives x(1/2D) sin x = (x/2) ∫ sin x dx = −(x/2) cos x. Differentiating twice confirms (−(x/2)cos x)'' + (−(x/2)cos x) = +sin x!">yₚ = −(x/2) cos x</button>
+            <button type="button" class="quiz-opt" data-correct="false" data-reason="Remember ∫ sin x dx = −cos x (not +cos x!). Plugging +(x/2)cos x back in gives −sin x instead of +sin x.">yₚ = +(x/2) cos x</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <div class="unit-footer-nav">
+        <a href="unit3.html" class="btn">← Previous: Unit 3 (Multivariable Calculus)</a>
+        <a href="unit5.html" class="btn btn-primary">Next: Unit 5 — Matrices →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    IC Notes · Unit 4: Ordinary Differential Equations
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

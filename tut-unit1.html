@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 Tutorial Solutions (Q1–Q26): Integral Calculus — IC Notes 2.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-unit="tut1">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">∫</span>
+        <span>IC Notes 2.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Unit Navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="chapter0.html" class="nav-pill">Ch 0</a>
+        <a href="unit1.html" class="nav-pill">Unit 1</a>
+        <a href="unit2.html" class="nav-pill">Unit 2</a>
+        <a href="unit3.html" class="nav-pill">Unit 3</a>
+        <a href="unit4.html" class="nav-pill">Unit 4</a>
+        <a href="unit5.html" class="nav-pill">Unit 5</a>
+        <a href="tutorials.html" class="nav-pill active">📝 Tutorials</a>
+        <a href="formulas.html" class="nav-pill">📐 Formulas</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-syllabus btn-sm" data-open-syllabus>📋 Syllabus</button>
+        <button type="button" class="btn icon-btn" data-theme-toggle aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="unit-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Unit 1 Tutorial · Q1–Q26</div>
+      <ul class="toc-list">
+        <li><a href="#tut1-ftc">Q1, Q4, Q10, Q13, Q22: FTC I &amp; II</a></li>
+        <li><a href="#tut1-type1">Q2, Q5, Q7, Q11, Q14, Q15, Q20, Q24, Q25: Infinite Limits</a></li>
+        <li><a href="#tut1-type2">Q8, Q17, Q19: Division by Zero at Endpoints</a></li>
+        <li><a href="#tut1-bg">Q3, Q6, Q9, Q12, Q16, Q18, Q21, Q23, Q26: Gamma &amp; Beta</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div style="font-size:0.82rem; font-weight:700;" id="unit-progress-label">0 of 4 sections mastered (0%)</div>
+        <div class="progress-track"><div class="progress-fill" id="unit-progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="unit-hero">
+        <span class="badge">Official Tutorial Sheet &amp; Solution Sheet · 26 Questions · Zero Skipped Steps</span>
+        <h1>Unit 1 Tutorial: Integral Calculus (Q1 – Q26)</h1>
+        <p style="margin:0; color:var(--text-muted);">
+          Every question Q1 through Q26 is solved in full beginner-teacher detail: what the question is asking, why the rule applies, every tiny fraction or sign flip, and the exact verified final answer.
+        </p>
+      </section>
+
+      <div class="unit-toolbar">
+        <input type="search" id="unit-search" class="search-input" placeholder="Search Q1..Q26 (e.g., Q16, Q23, reflection, ln x, arctan)..." />
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="unit1.html" class="btn btn-sm">📘 Back to Unit 1 Notes</a>
+          <a href="tut-unit2.html" class="btn btn-primary btn-sm">Next: Unit 2 Tutorial →</a>
+        </div>
+      </div>
+
+      <!-- SECTION 1: FTC -->
+      <section class="lesson-section" id="tut1-ftc">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Tutorial Section 1 · Fundamental Theorem of Calculus</span>
+            <h2>Q1, Q4, Q10, Q13 &amp; Q22 — Step-by-Step Solutions</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t1-s1" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q1: State the Fundamental Theorem of Calculus (Part I and Part II)</span><span class="tag tag-pdf">Q1 · Theory</span></div>
+          <div class="example-q">State the Fundamental Theorem of Calculus (Part I and Part II), and explain briefly the role each part plays in connecting differentiation and integration.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Step 1: What the question is asking in plain words</div>
+              <p>It asks for the two core rules of calculus that show why finding slopes (differentiation) and finding areas (integration) are exact opposites—just like adding 5 and subtracting 5 undo each other.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Step 2: FTC Part I (Differentiating an area gives back the height)</div>
+              <p>Suppose <span class="m">f(t)</span> is a continuous curve (no sudden jumps) on <span class="m">[a, b]</span>. Define a running-area function <span class="m">F(x) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>x</span><span>a</span></span></span> f(t) dt</span> starting at fixed left wall <span class="m">a</span> and stopping at moving right wall <span class="m">x</span>.</p>
+              <p>Then <span class="m">F(x)</span> is differentiable and its derivative equals <span class="m">f(x)</span>: <span class="m"><strong>F′(x) = f(x)</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Step 3: FTC Part II (Reverse derivative computes exact area)</div>
+              <p>Suppose <span class="m">F(x)</span> is ANY reverse derivative of <span class="m">f(x)</span> (meaning <span class="m">F′(x) = f(x)</span>). Then the area under <span class="m">f(x)</span> from <span class="m">a</span> to <span class="m">b</span> equals top value minus bottom value: <span class="m"><strong><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>a</span></span></span> f(x) dx = F(b) − F(a)</strong></span>.</p>
+            </div>
+            <div class="final-ans">Part I proves differentiation undoes integration; Part II lets us evaluate definite areas without drawing rectangles!</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q4: Differentiate F(x) = ∫₀ˣ sin(t²) dt</span><span class="tag tag-pdf">Q4 · FTC Part I</span></div>
+          <div class="example-q">If <span class="m">F(x) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>x</span><span>0</span></span></span> sin(t<sup>2</sup>) dt</span>, find <span class="m">F′(x)</span>.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Step 1: Identify method &amp; why we do NOT integrate sin(t²)</div>
+              <p>Here the variable <span class="m">x</span> sits at the TOP limit of an integral, and we want the derivative <span class="m">F′(x)</span>. Remember FTC Part I: the derivative of an integral cancels out the <span class="m">∫</span> sign! Notice <span class="m">f(t) = sin(t<sup>2</sup>)</span> is smooth and continuous everywhere.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Step 2: Apply FTC Part I directly</div>
+              <p>Replace the dummy variable <span class="m">t</span> inside <span class="m">f(t) = sin(t<sup>2</sup>)</span> with the top limit <span class="m">x</span>.</p>
+            </div>
+            <div class="final-ans">F′(x) = sin(x²).</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q10: Evaluate ∫₁⁴ (2x − 3) dx Using FTC Part II</span><span class="tag tag-pdf">Q10 · FTC Part II</span></div>
+          <div class="example-q">Evaluate <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>4</span><span>1</span></span></span> (2x − 3) dx</span> using the Fundamental Theorem of Calculus.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Step 1: Find a reverse derivative F(x) term by term</div>
+              <p>Use Power Rule backwards: <span class="m">∫ x<sup>n</sup> dx = <span class="frac"><span class="n">x<sup>n+1</sup></span><span class="d">n + 1</span></span></span>.</p>
+              <div class="calc-note">Term 1: <span class="m">2x = 2x<sup>1</sup></span>. Add 1 to power (<span class="m">1 + 1 = 2</span>) and divide by 2: <span class="m">2 · <span class="frac"><span class="n">x<sup>2</sup></span><span class="d">2</span></span> = x<sup>2</sup></span>.<br>Term 2: Constant <span class="m">−3</span> becomes <span class="m">−3x</span> (check: derivative of <span class="m">x<sup>2</sup> − 3x</span> is <span class="m">2x − 3</span>!).</div>
+              <p>So <span class="m">F(x) = x<sup>2</sup> − 3x</span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Step 2: Plug in upper limit 4, lower limit 1, and subtract</div>
+              <div class="calc-note">
+                Top <span class="m">x = 4</span>: <span class="m">F(4) = 4<sup>2</sup> − 3(4) = 16 − 12 = 4</span>.<br>
+                Bottom <span class="m">x = 1</span>: <span class="m">F(1) = 1<sup>2</sup> − 3(1) = 1 − 3 = −2</span>.<br>
+                Subtract carefully (two minus signs turn into plus!): <span class="m">4 − (−2) = 4 + 2 = 6</span>.
+              </div>
+            </div>
+            <div class="final-ans">∫₁⁴ (2x − 3) dx = 6.</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q13: Given F(x) = ∫₂ˣ (t³ − 4t) dt, Find F′(3)</span><span class="tag tag-pdf">Q13 · FTC Part I</span></div>
+          <div class="example-q">Let <span class="m">F(x) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>x</span><span>2</span></span></span> (t<sup>3</sup> − 4t) dt</span>. Find <span class="m">F′(3)</span>.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Step 1: Find F′(x) using FTC Part I</div>
+              <p>Because <span class="m">2</span> is just a constant bottom wall and <span class="m">t<sup>3</sup> − 4t</span> is continuous, FTC Part I says <span class="m">F′(x)</span> just plugs <span class="m">x</span> in place of <span class="m">t</span>: <span class="m">F′(x) = x<sup>3</sup> − 4x</span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Step 2: Substitute x = 3 and calculate every power</div>
+              <div class="calc-note"><span class="m">3<sup>3</sup> = 3 × 3 × 3 = 27</span>. &nbsp; <span class="m">4 × 3 = 12</span>. &nbsp; Subtract: <span class="m">27 − 12 = 15</span>.</div>
+            </div>
+            <div class="final-ans">F′(3) = 15.</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q22: Evaluate ∫₀^π sin x dx and Explain Geometrically</span><span class="tag tag-pdf">Q22 · FTC Part II</span></div>
+          <div class="example-q">Use the Fundamental Theorem of Calculus to evaluate <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>π</span><span>0</span></span></span> sin x dx</span>, and give a brief geometric interpretation of the result.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Step 1: Find the reverse derivative of sin x</div>
+              <p>Remember the derivative of <span class="m">cos x</span> is <span class="m">−sin x</span>. So to get <span class="m">+sin x</span>, put a minus sign in front: derivative of <span class="m">−cos x</span> is <span class="m">−(−sin x) = +sin x</span>. Thus <span class="m">F(x) = −cos x</span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Step 2: Plug in x = π and x = 0, and interpret the picture</div>
+              <div class="calc-note">
+                At <span class="m">x = π</span>: <span class="m">cos π = −1</span>, so <span class="m">−cos π = −(−1) = +1</span>.<br>
+                At <span class="m">x = 0</span>: <span class="m">cos 0 = +1</span>, so <span class="m">−cos 0 = −(+1) = −1</span>.<br>
+                Subtract: <span class="m">(+1) − (−1) = 1 + 1 = 2</span>.
+              </div>
+              <p><strong>Geometric meaning:</strong> Between <span class="m">x = 0</span> and <span class="m">x = π</span>, the wave <span class="m">y = sin x</span> forms one smooth positive arch above the x-axis. The exact area trapped inside that arch is <strong>2 square units</strong>!</p>
+            </div>
+            <div class="final-ans">∫₀^π sin x dx = 2 (the area under one full arch of sin x).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: TYPE I & COMPARISON -->
+      <section class="lesson-section" id="tut1-type1">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Tutorial Section 2 · Infinite Limits &amp; Comparison Tests</span>
+            <h2>Q2, Q5, Q7, Q11, Q14, Q15, Q20, Q24 &amp; Q25</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t1-s2" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q2: Test ∫₁^∞ 1/x² dx &nbsp;|&nbsp; Q5: Test ∫₁^∞ 1/x dx</span><span class="tag tag-pdf">Q2 &amp; Q5 · Type I</span></div>
+          <div class="example-q">Determine whether <strong>Q2:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x<sup>2</sup></span></span> dx</span> and <strong>Q5:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x</span></span> dx</span> converge or diverge.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Why we replace ∞ by a finite number N first</div>
+              <p>You cannot plug <span class="m">∞</span> into arithmetic directly. Instead, stop at a finite wall <span class="m">N</span>, evaluate the integral from <span class="m">1</span> to <span class="m">N</span>, and then watch what happens as <span class="m">N → ∞</span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q2 Step-by-Step: Rewrite 1/x² as x⁻²</div>
+              <div class="calc-note">
+                Power rule (<span class="m">n = −2</span>): add 1 to exponent: <span class="m">−2 + 1 = −1</span>. Divide by <span class="m">−1</span>: <span class="m"><span class="frac"><span class="n">x<sup>−1</sup></span><span class="d">−1</span></span> = −<span class="frac"><span class="n">1</span><span class="d">x</span></span></span>.<br>
+                Evaluate from 1 to <span class="m">N</span>: <span class="m">(−<span class="frac"><span class="n">1</span><span class="d">N</span></span>) − (−<span class="frac"><span class="n">1</span><span class="d">1</span></span>) = −<span class="frac"><span class="n">1</span><span class="d">N</span></span> + 1 = 1 − <span class="frac"><span class="n">1</span><span class="d">N</span></span></span>.
+              </div>
+              <p>Send <span class="m">N → ∞</span>: <span class="m">1/N → 0</span>, leaving <span class="m">1 − 0 = <strong>1</strong></span> (finite ⇒ <strong>Converges to 1</strong>!).</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q5 Step-by-Step: Why Power Rule does NOT work for 1/x</div>
+              <p>Since <span class="m">1/x = x<sup>−1</sup></span>, adding 1 would give 0 in the denominator! Remember instead: derivative of <span class="m">ln x</span> is <span class="m">1/x</span>.</p>
+              <div class="calc-note">Evaluate from 1 to <span class="m">N</span>: <span class="m">ln N − ln 1</span>. Since <span class="m">ln 1 = 0</span>, we get <span class="m">ln N</span>.</div>
+              <p>As <span class="m">N → ∞</span>, <span class="m">ln N</span> grows without any ceiling toward <span class="m">∞</span> ⇒ <strong>Diverges</strong>!</p>
+            </div>
+            <div class="final-ans">Q2: Converges to 1 &nbsp;|&nbsp; Q5: Diverges to ∞.</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q7: ∫₀^∞ e⁻ˣ dx &nbsp;|&nbsp; Q15: ∫₁^∞ 1/(x² + 1) dx</span><span class="tag tag-pdf">Q7 &amp; Q15 · Type I</span></div>
+          <div class="example-q">Test convergence and evaluate <strong>Q7:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> e<sup>−x</sup> dx</span> and <strong>Q15:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x<sup>2</sup> + 1</span></span> dx</span>.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q7 Step-by-Step: Integrating e⁻ˣ from 0 to N</div>
+              <p>Derivative of <span class="m">e<sup>−x</sup></span> is <span class="m">−e<sup>−x</sup></span> (by Chain Rule, multiplying by derivative of <span class="m">−x</span> which is <span class="m">−1</span>). So to cancel that <span class="m">−1</span>, the reverse derivative of <span class="m">e<sup>−x</sup></span> is <span class="m">−e<sup>−x</sup></span>.</p>
+              <div class="calc-note">Plug <span class="m">N</span> and <span class="m">0</span>: <span class="m">(−e<sup>−N</sup>) − (−e<sup>0</sup>)</span>. Since <span class="m">e<sup>0</sup> = 1</span>, double negative gives <span class="m">1 − e<sup>−N</sup> = 1 − <span class="frac"><span class="n">1</span><span class="d">e<sup>N</sup></span></span></span>.</div>
+              <p>As <span class="m">N → ∞</span>, <span class="m">e<sup>N</sup> → ∞</span>, so <span class="m">1/e<sup>N</sup> → 0</span> ⇒ <span class="m">1 − 0 = <strong>1</strong></span> (<strong>Converges to 1</strong>!).</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q15 Step-by-Step: Integrating 1/(x² + 1) from 1 to N</div>
+              <p>Standard formula: derivative of <span class="m">arctan x</span> is <span class="m"><span class="frac"><span class="n">1</span><span class="d">x<sup>2</sup> + 1</span></span></span>. Evaluate from 1 to <span class="m">N</span>: <span class="m">arctan N − arctan 1</span>.</p>
+              <div class="calc-note">As <span class="m">N → ∞</span>, <span class="m">arctan N → <span class="frac"><span class="n">π</span><span class="d">2</span></span></span> (because <span class="m">tan θ → ∞</span> as <span class="m">θ → π/2</span>). And <span class="m">arctan 1 = <span class="frac"><span class="n">π</span><span class="d">4</span></span></span> (because <span class="m">tan(45°) = 1</span>).<br>Subtract fractions (common denominator 4): <span class="m"><span class="frac"><span class="n">π</span><span class="d">2</span></span> − <span class="frac"><span class="n">π</span><span class="d">4</span></span> = <span class="frac"><span class="n">2π</span><span class="d">4</span></span> − <span class="frac"><span class="n">π</span><span class="d">4</span></span> = <span class="frac"><span class="n">π</span><span class="d">4</span></span></span>.</div>
+            </div>
+            <div class="final-ans">Q7: Converges to 1 &nbsp;|&nbsp; Q15: Converges to π/4.</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q11 &amp; Q14: Direct Comparison and Limit Comparison Tests</span><span class="tag tag-pdf">Q11 &amp; Q14 · Comparison</span></div>
+          <div class="example-q"><strong>Q11:</strong> Show that <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> e<sup>−x<sup>2</sup></sup> dx</span> converges using Direct Comparison.<br><strong>Q14:</strong> Test convergence of <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">x</span><span class="d">x<sup>3</sup> + 1</span></span> dx</span> using Limit Comparison.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q11: Why Direct Comparison works (no antiderivative exists for e^(−x²)!)</div>
+              <p>We CANNOT write an elementary formula for <span class="m">∫ e<sup>−x<sup>2</sup></sup> dx</span>! So we trap it under an easier curve whose area is finite.</p>
+              <div class="calc-note">On <span class="m">[1, ∞)</span>, we know <span class="m">x ≥ 1</span>. Multiply both sides by positive <span class="m">x</span>: <span class="m">x<sup>2</sup> ≥ x</span>.<br>Put minus signs (reverses inequality!): <span class="m">−x<sup>2</sup> ≤ −x</span> ⇒ <span class="m">0 &lt; e<sup>−x<sup>2</sup></sup> ≤ e<sup>−x</sup></span>.</div>
+              <p>Now integrate the bigger roof function <span class="m">e<sup>−x</sup></span> from <span class="m">1</span> to <span class="m">∞</span>: <span class="m">lim<sub>N→∞</sub> (−e<sup>−N</sup> + e<sup>−1</sup>) = 0 + <span class="frac"><span class="n">1</span><span class="d">e</span></span></span> (finite!). Since our positive curve sits underneath a curve with finite area <span class="m">1/e</span>, <span class="m">∫<sub>1</sub><sup>∞</sup> e<sup>−x<sup>2</sup></sup> dx</span> MUST converge too!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q14 Step 1: Pick the helper function g(x)</div>
+              <p>Look at highest powers in <span class="m">f(x) = <span class="frac"><span class="n">x</span><span class="d">x<sup>3</sup> + 1</span></span></span>: top is <span class="m">x</span>, bottom highest power is <span class="m">x<sup>3</sup></span>. Cancel <span class="m">x</span>: <span class="m"><span class="frac"><span class="n">x</span><span class="d">x<sup>3</sup></span></span> = <span class="frac"><span class="n">1</span><span class="d">x<sup>2</sup></span></span></span>. So pick <span class="m">g(x) = <span class="frac"><span class="n">1</span><span class="d">x<sup>2</sup></span></span></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q14 Step 2: Take limit of f(x) / g(x) as x → ∞</div>
+              <div class="calc-note">Dividing by <span class="m">1/x<sup>2</sup></span> multiplies by <span class="m">x<sup>2</sup></span>: <span class="m"><span class="frac"><span class="n">x</span><span class="d">x<sup>3</sup> + 1</span></span> · x<sup>2</sup> = <span class="frac"><span class="n">x<sup>3</sup></span><span class="d">x<sup>3</sup> + 1</span></span></span>.<br>Divide top and bottom by <span class="m">x<sup>3</sup></span>: <span class="m"><span class="frac"><span class="n">1</span><span class="d">1 + 1/x<sup>3</sup></span></span> → <span class="frac"><span class="n">1</span><span class="d">1 + 0</span></span> = 1</span>.</div>
+              <p>Because the limit equals <strong>1</strong> (finite and strictly positive!), <span class="m">f</span> and <span class="m">g</span> behave identically. From <strong>Q2</strong> we already proved <span class="m">∫<sub>1</sub><sup>∞</sup> 1/x<sup>2</sup> dx</span> converges to 1 ⇒ Q14 <strong>Converges</strong>!</p>
+            </div>
+            <div class="final-ans">Q11: Converges (by comparison with e⁻ˣ) &nbsp;|&nbsp; Q14: Converges (by limit comparison with 1/x²).</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q20, Q24 &amp; Q25: Log Substitution (Divergent vs Convergent) and (−∞, ∞)</span><span class="tag tag-pdf">Q20, Q24, Q25</span></div>
+          <div class="example-q">Test: <strong>Q20:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>2</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x ln x</span></span> dx</span>, &nbsp;<strong>Q25:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>2</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x(ln x)<sup>2</sup></span></span> dx</span>, and <strong>Q24:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>−∞</span></span></span> <span class="frac"><span class="n">1</span><span class="d">1 + x<sup>2</sup></span></span> dx</span>.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q20 &amp; Q25: u = ln x Substitution with New Bounds</div>
+              <p>Notice <span class="m">1/x dx</span> sits right next to <span class="m">ln x</span>! Put <span class="m">u = ln x</span>, so <span class="m">du = <span class="frac"><span class="n">1</span><span class="d">x</span></span> dx</span>. Change walls: when <span class="m">x = 2</span>, <span class="m">u = ln 2</span>; when <span class="m">x = N</span>, <span class="m">u = ln N</span>.</p>
+              <div class="calc-note">
+                <strong>Q20:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>ln N</span><span>ln 2</span></span></span> <span class="frac"><span class="n">1</span><span class="d">u</span></span> du = [ln u]<sub>ln 2</sub><sup>ln N</sup> = ln(ln N) − ln(ln 2)</span>. As <span class="m">N → ∞</span>, <span class="m">ln(ln N) → ∞</span> ⇒ <strong>Diverges</strong>!<br>
+                <strong>Q25:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>ln N</span><span>ln 2</span></span></span> u<sup>−2</sup> du = [−<span class="frac"><span class="n">1</span><span class="d">u</span></span>]<sub>ln 2</sub><sup>ln N</sup> = (−<span class="frac"><span class="n">1</span><span class="d">ln N</span></span>) − (−<span class="frac"><span class="n">1</span><span class="d">ln 2</span></span>) = <span class="frac"><span class="n">1</span><span class="d">ln 2</span></span> − <span class="frac"><span class="n">1</span><span class="d">ln N</span></span></span>. As <span class="m">N → ∞</span>, <span class="m">1/(ln N) → 0</span> ⇒ <strong>Converges to 1/(ln 2)</strong>!
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q24: Splitting at 0 for (−∞, ∞)</div>
+              <p>You CANNOT write just one limit <span class="m">N → ∞</span> for both sides at once! Always split at an interior number like <span class="m">0</span>: <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>−∞</span></span></span> = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>0</span><span>−∞</span></span></span> + <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span></span>.</p>
+              <div class="calc-note">
+                Left half: <span class="m">lim<sub>a→−∞</sub> (arctan 0 − arctan a) = 0 − (−<span class="frac"><span class="n">π</span><span class="d">2</span></span>) = +<span class="frac"><span class="n">π</span><span class="d">2</span></span></span>.<br>
+                Right half: <span class="m">lim<sub>b→∞</sub> (arctan b − arctan 0) = <span class="frac"><span class="n">π</span><span class="d">2</span></span> − 0 = <span class="frac"><span class="n">π</span><span class="d">2</span></span></span>.<br>
+                Add both halves: <span class="m"><span class="frac"><span class="n">π</span><span class="d">2</span></span> + <span class="frac"><span class="n">π</span><span class="d">2</span></span> = π</span>.
+              </div>
+            </div>
+            <div class="final-ans">Q20: Diverges | Q24: Converges to π | Q25: Converges to 1/(ln 2).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: TYPE II -->
+      <section class="lesson-section" id="tut1-type2">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Tutorial Section 3 · Type II Infinite Spikes at Endpoints</span>
+            <h2>Q8, Q17 &amp; Q19 — Division by Zero / Vertical Asymptotes</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t1-s3" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q8: ∫₀¹ (1/√x) dx &nbsp;|&nbsp; Q17: ∫₀¹ 1/(1 − x) dx &nbsp;|&nbsp; Q19: ∫₀¹ ln x dx</span><span class="tag tag-pdf">Q8, Q17, Q19 · Type II</span></div>
+          <div class="example-q">Evaluate/test: <strong>Q8:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">√x</span></span> dx</span>, &nbsp;<strong>Q17:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">1 − x</span></span> dx</span>, &nbsp;<strong>Q19:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> ln x dx</span>.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q8: Spike at x = 0</div>
+              <p>Replace bottom wall <span class="m">0</span> with <span class="m">ε &gt; 0</span> (<span class="m">ε → 0⁺</span>). Write <span class="m">1/√x = x<sup>−1/2</sup></span>.</p>
+              <div class="calc-note">Add 1 to power: <span class="m">−<span class="frac"><span class="n">1</span><span class="d">2</span></span> + 1 = +<span class="frac"><span class="n">1</span><span class="d">2</span></span></span>. Dividing by <span class="m">1/2</span> multiplies by <span class="m">2</span>, giving <span class="m">2x<sup>1/2</sup> = 2√x</span>.<br>Evaluate <span class="m">[2√x]<sub>ε</sub><sup>1</sup> = 2√1 − 2√ε = 2 − 2√ε → 2 − 0 = 2</span>.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q17: Spike at x = 1</div>
+              <p>At <span class="m">x = 1</span>, denominator <span class="m">1 − 1 = 0</span>! Replace top wall <span class="m">1</span> with <span class="m">1 − ε</span> (<span class="m">ε → 0⁺</span>).</p>
+              <div class="calc-note">Derivative of <span class="m">−ln|1 − x|</span> is <span class="m">−(<span class="frac"><span class="n">−1</span><span class="d">1 − x</span></span>) = <span class="frac"><span class="n">1</span><span class="d">1 − x</span></span></span>.<br>Evaluate from 0 to <span class="m">1 − ε</span>: <span class="m">−ln|1 − (1 − ε)| − (−ln|1 − 0|) = −ln ε + ln 1 = −ln ε</span>.<br>As <span class="m">ε → 0⁺</span>, <span class="m">ln ε → −∞</span>, so <span class="m">−(−∞) = +∞</span>! <strong>Diverges!</strong></div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q19: ln x blows down to −∞ at x = 0</div>
+              <p>Replace <span class="m">0</span> by <span class="m">ε → 0⁺</span>. Remember integration by parts for <span class="m">∫ ln x · 1 dx</span> (<span class="m">u = ln x, dv = dx ⇒ v = x, du = (1/x)dx</span>): <span class="m">x ln x − ∫ x(1/x)dx = x ln x − x</span>.</p>
+              <div class="calc-note">At 1: <span class="m">1·ln(1) − 1 = 0 − 1 = −1</span>. At <span class="m">ε</span>: <span class="m">ε ln ε − ε</span>. Subtract: <span class="m">−1 − ε ln ε + ε</span>.<br>Check middle term via L'Hospital on <span class="m"><span class="frac"><span class="n">ln ε</span><span class="d">1/ε</span></span></span> (<span class="m">−∞/∞</span>): top deriv <span class="m">1/ε</span>, bottom deriv <span class="m">−1/ε<sup>2</sup></span> ⇒ simplifies to <span class="m">−ε → 0</span>! Leaving <span class="m">−1 − 0 + 0 = −1</span>.</div>
+            </div>
+            <div class="final-ans">Q8: Converges to 2 &nbsp;|&nbsp; Q17: Diverges | Q19: Converges to −1.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: BETA & GAMMA -->
+      <section class="lesson-section" id="tut1-bg">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Tutorial Section 4 · Gamma Γ(n) &amp; Beta B(m, n)</span>
+            <h2>Q3, Q6, Q9, Q12, Q16, Q18, Q21, Q23 &amp; Q26</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t1-s4" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q3 (Gamma Reduction Proof), Q6 (Γ(5/2)) &amp; Q18 (∫₀^∞ x³ e⁻ˣ dx)</span><span class="tag tag-pdf">Q3, Q6, Q18 · Gamma</span></div>
+          <div class="example-q"><strong>Q3:</strong> Define <span class="m">Γ(n)</span> for <span class="m">n &gt; 0</span> and prove <span class="m">Γ(n + 1) = n Γ(n)</span>.<br><strong>Q6:</strong> Evaluate <span class="m">Γ(5/2)</span>. &nbsp;<strong>Q18:</strong> Evaluate <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> x<sup>3</sup> e<sup>−x</sup> dx</span>.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q3 Proof by Integration by Parts</div>
+              <p>Definition: <span class="m">Γ(n) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> t<sup>n−1</sup> e<sup>−t</sup> dt</span> (<span class="m">n &gt; 0</span>). Replace <span class="m">n</span> by <span class="m">n + 1</span>: exponent <span class="m">(n+1) − 1 = n</span>, so <span class="m">Γ(n+1) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> t<sup>n</sup> e<sup>−t</sup> dt</span>.</p>
+              <div class="calc-note">Pick <span class="m">u = t<sup>n</sup> ⇒ du = n t<sup>n−1</sup> dt</span> and <span class="m">dv = e<sup>−t</sup> dt ⇒ v = −e<sup>−t</sup></span>.<br>Formula <span class="m">uv − ∫ v du</span>: <span class="m">[−t<sup>n</sup> e<sup>−t</sup>]<sub>0</sub><sup>∞</sup> − ∫<sub>0</sub><sup>∞</sup> (−e<sup>−t</sup>) n t<sup>n−1</sup> dt</span>. Double minus on second piece gives <span class="m">+ n ∫<sub>0</sub><sup>∞</sup> t<sup>n−1</sup> e<sup>−t</sup> dt = n Γ(n)</span>.<br>Boundary <span class="m">−t<sup>n</sup>/e<sup>t</sup></span>: at <span class="m">t=0</span>, <span class="m">0<sup>n</sup> = 0</span> (<span class="m">n&gt;0</span>); as <span class="m">t→∞</span>, exponential <span class="m">e<sup>t</sup></span> beats any power <span class="m">t<sup>n</sup></span> to 0!</div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q6 &amp; Q18 Direct Arithmetic</div>
+              <div class="calc-note">
+                <strong>Q6:</strong> Use <span class="m">Γ(k+1) = k Γ(k)</span> twice (<span class="m">5/2 = 3/2 + 1</span>, <span class="m">3/2 = 1/2 + 1</span>) and <span class="m">Γ(1/2) = √π</span>:<br>
+                <span class="m">Γ(5/2) = <span class="frac"><span class="n">3</span><span class="d">2</span></span> Γ(3/2) = <span class="frac"><span class="n">3</span><span class="d">2</span></span> · <span class="frac"><span class="n">1</span><span class="d">2</span></span> Γ(1/2) = <span class="frac"><span class="n">3</span><span class="d">4</span></span> √π</span>.<br><br>
+                <strong>Q18:</strong> Match <span class="m">x<sup>3</sup></span> to <span class="m">x<sup>n−1</sup></span>: solve <span class="m">n − 1 = 3 ⇒ n = 4</span>!<br>
+                Value = <span class="m">Γ(4) = 3! = 3 × 2 × 1 = 6</span>.
+              </div>
+            </div>
+            <div class="final-ans">Q3: Γ(n+1) = nΓ(n) | Q6: (3√π)/4 | Q18: 6.</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q9, Q12 (B(3,4)), Q16 (∫₀¹ x⁴(1−x)³ dx), Q21 (Symmetry) &amp; Q26 (Trig Beta)</span><span class="tag tag-pdf">Q9, Q12, Q16, Q21, Q26</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q9 &amp; Q21: Definition, Gamma Relation &amp; Symmetry Proof</div>
+              <p><strong>Q9:</strong> <span class="m">B(m, n) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> t<sup>m−1</sup>(1 − t)<sup>n−1</sup> dt</span> (<span class="m">m, n &gt; 0</span>), and <span class="m">B(m, n) = <span class="frac"><span class="n">Γ(m) Γ(n)</span><span class="d">Γ(m + n)</span></span></span>.</p>
+              <p><strong>Q21 (Symmetry B(m,n) = B(n,m)):</strong> Substitute <span class="m">t = 1 − u</span>, so <span class="m">1 − t = u</span> and <span class="m">dt = −du</span>. When <span class="m">t = 0, u = 1</span>; when <span class="m">t = 1, u = 0</span>: <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>0</span><span>1</span></span></span> (1−u)<sup>m−1</sup> u<sup>n−1</sup> (−du)</span>. Use the minus sign to flip integration bounds back from <span class="m">1→0</span> to <span class="m">0→1</span>, giving <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> u<sup>n−1</sup>(1−u)<sup>m−1</sup> du = B(n, m)</span>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q12 &amp; Q16 Arithmetic Breakdown</div>
+              <div class="calc-note">
+                <strong>Q12 — B(3, 4):</strong> <span class="m"><span class="frac"><span class="n">Γ(3)Γ(4)</span><span class="d">Γ(3+4)</span></span> = <span class="frac"><span class="n">2! · 3!</span><span class="d">6!</span></span></span>. Expand factorials: <span class="m">2! = 2</span>, <span class="m">3! = 3×2×1 = 6</span>, <span class="m">6! = 6×5×4×3×2×1 = 720</span>. Multiply top: <span class="m">2 × 6 = 12</span>. Divide top &amp; bottom by 12: <span class="m"><span class="frac"><span class="n">12 ÷ 12</span><span class="d">720 ÷ 12</span></span> = <strong><span class="frac"><span class="n">1</span><span class="d">60</span></span></strong></span>.<br><br>
+                <strong>Q16 — ∫₀¹ x⁴(1−x)³ dx:</strong> Set <span class="m">m − 1 = 4 ⇒ m = 5</span> and <span class="m">n − 1 = 3 ⇒ n = 4</span>. So integral = <span class="m">B(5, 4) = <span class="frac"><span class="n">Γ(5)Γ(4)</span><span class="d">Γ(9)</span></span> = <span class="frac"><span class="n">4! · 3!</span><span class="d">8!</span></span> = <span class="frac"><span class="n">24 · 6</span><span class="d">40320</span></span> = <span class="frac"><span class="n">144</span><span class="d">40320</span></span></span>. Check <span class="m">40320 ÷ 144 = 280</span> ⇒ <strong><span class="frac"><span class="n">1</span><span class="d">280</span></span></strong>!
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q26: ∫₀^(π/2) sin⁴θ cos⁶θ dθ Using Trig Beta Formula</div>
+              <p>Use <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>π/2</span><span>0</span></span></span> sin<sup>2p−1</sup>θ cos<sup>2q−1</sup>θ dθ = <span class="frac"><span class="n">1</span><span class="d">2</span></span> B(p, q)</span>.</p>
+              <div class="calc-note">
+                1) Solve for <span class="m">p, q</span>: <span class="m">2p − 1 = 4 ⇒ 2p = 5 ⇒ p = 5/2</span>; &nbsp;<span class="m">2q − 1 = 6 ⇒ 2q = 7 ⇒ q = 7/2</span>.<br>
+                2) Sum <span class="m">p + q = <span class="frac"><span class="n">5</span><span class="d">2</span></span> + <span class="frac"><span class="n">7</span><span class="d">2</span></span> = <span class="frac"><span class="n">12</span><span class="d">2</span></span> = 6</span>, so bottom <span class="m">Γ(6) = 5! = 120</span>.<br>
+                3) From Q6, <span class="m">Γ(5/2) = <span class="frac"><span class="n">3√π</span><span class="d">4</span></span></span>; next step <span class="m">Γ(7/2) = <span class="frac"><span class="n">5</span><span class="d">2</span></span> Γ(5/2) = <span class="frac"><span class="n">5</span><span class="d">2</span></span> · <span class="frac"><span class="n">3√π</span><span class="d">4</span></span> = <span class="frac"><span class="n">15√π</span><span class="d">8</span></span></span>.<br>
+                4) Combine (<span class="m">√π · √π = π</span>): <span class="m"><span class="frac"><span class="n">1</span><span class="d">2</span></span> · <span class="frac"><span class="n">(3√π/4)(15√π/8)</span><span class="d">120</span></span> = <span class="frac"><span class="n">45π</span><span class="d">2 · 32 · 120</span></span></span>. Divide 45 and 120 by 15 (<span class="m">45÷15 = 3, 120÷15 = 8</span>): <span class="m"><span class="frac"><span class="n">3π</span><span class="d">2 · 32 · 8</span></span> = <strong><span class="frac"><span class="n">3π</span><span class="d">512</span></span></strong></span>!
+              </div>
+            </div>
+            <div class="final-ans">Q12: 1/60 &nbsp;|&nbsp; Q16: 1/280 &nbsp;|&nbsp; Q26: 3π/512.</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q23: Prove the Reflection Formula Γ(n) Γ(1 − n) = π / sin(nπ) (0 &lt; n &lt; 1)</span><span class="tag tag-pdf">Q23 · Proof</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Step 1: Connect Γ(n)Γ(1−n) to Beta B(n, 1−n)</div>
+              <p>Because <span class="m">Γ(1) = 0! = 1</span> and <span class="m">n + (1 − n) = 1</span>, dividing by <span class="m">Γ(1) = 1</span> changes nothing:</p>
+              <div class="mb">Γ(n) Γ(1 − n) = <span class="frac"><span class="n">Γ(n) Γ(1 − n)</span><span class="d">Γ(1)</span></span> = B(n, 1 − n) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> t<sup>n−1</sup> (1 − t)<sup>−n</sup> dt</div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Step 2: Stretch interval [0, 1] to [0, ∞) using t = x/(1 + x)</div>
+              <div class="calc-note">
+                1) Compute <span class="m">1 − t</span>: common denominator <span class="m">1 + x</span> gives <span class="m">1 − <span class="frac"><span class="n">x</span><span class="d">1 + x</span></span> = <span class="frac"><span class="n">1 + x − x</span><span class="d">1 + x</span></span> = <span class="frac"><span class="n">1</span><span class="d">1 + x</span></span></span>.<br>
+                2) Differentiate <span class="m">t = <span class="frac"><span class="n">x</span><span class="d">1 + x</span></span></span> by Quotient Rule: <span class="m">dt = <span class="frac"><span class="n">1·(1+x) − x·1</span><span class="d">(1 + x)<sup>2</sup></span></span> dx = <span class="frac"><span class="n">dx</span><span class="d">(1 + x)<sup>2</sup></span></span></span>.<br>
+                3) Bounds: at <span class="m">t = 0 ⇒ x = 0</span>; as <span class="m">t → 1 ⇒ 1 − t → 0 ⇒ x → ∞</span>.<br>
+                4) Plug into integral: <span class="m">(<span class="frac"><span class="n">x</span><span class="d">1+x</span></span>)<sup>n−1</sup> (<span class="frac"><span class="n">1</span><span class="d">1+x</span></span>)<sup>−n</sup> <span class="frac"><span class="n">dx</span><span class="d">(1+x)<sup>2</sup></span></span> = x<sup>n−1</sup> · (1+x)<sup>−(n−1) + n − 2</sup> dx = <span class="frac"><span class="n">x<sup>n−1</sup></span><span class="d">1 + x</span></span> dx</span>!
+              </div>
+              <p>Wait — notice <span class="m">−(n−1) + n − 2 = −n + 1 + n − 2 = −1</span>, placing exactly one power of <span class="m">(1 + x)</span> in the denominator! That gives Euler's standard contour integral <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> <span class="frac"><span class="n">x<sup>n−1</sup></span><span class="d">1 + x</span></span> dx = <span class="frac"><span class="n">π</span><span class="d">sin(nπ)</span></span></span> (<span class="m">0 &lt; n &lt; 1</span>).</p>
+            </div>
+            <div class="final-ans">Q23: Proven — Γ(n) Γ(1 − n) = π / sin(nπ).</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="unit-footer-nav">
+        <a href="tutorials.html" class="btn">← Back to Tutorials Hub</a>
+        <a href="tut-unit2.html" class="btn btn-primary">Next: Unit 2 Tutorial (Q1–23) →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    IC Notes 2.0 · Unit 1 Official Tutorial Solutions (Q1–Q26)
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

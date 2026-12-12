@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1: Improper Integrals, Beta &amp; Gamma Functions — IC Notes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-unit="unit1">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">∫</span>
+        <span>IC Notes · Zero-Knowledge Calculus</span>
+      </a>
+      <nav class="nav-links" aria-label="Unit Navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="chapter0.html" class="nav-pill">Ch 0</a>
+        <a href="unit1.html" class="nav-pill active">Unit 1</a>
+        <a href="unit2.html" class="nav-pill">Unit 2</a>
+        <a href="unit3.html" class="nav-pill">Unit 3</a>
+        <a href="unit4.html" class="nav-pill">Unit 4</a>
+        <a href="unit5.html" class="nav-pill">Unit 5</a>
+        <a href="tutorials.html" class="nav-pill">📝 Tutorials</a>
+        <a href="formulas.html" class="nav-pill">📐 Formulas</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-syllabus btn-sm" data-open-syllabus>📋 Syllabus</button>
+        <button type="button" class="btn icon-btn" data-theme-toggle aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="unit-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Unit 1 · 2 Hours · 5%</div>
+      <ul class="toc-list">
+        <li><a href="#u1-zero">1.0 Zero-Knowledge Start &amp; Symbols</a></li>
+        <li><a href="#type1">1.1 Type I: Infinite Limits</a></li>
+        <li><a href="#type2">1.2 Type II: Discontinuous Integrand</a></li>
+        <li><a href="#type3">1.3 Type III: Both Combined</a></li>
+        <li><a href="#comparison">1.4 Comparison Tests</a></li>
+        <li><a href="#gamma">1.5 Gamma Function Γ(n)</a></li>
+        <li><a href="#beta">1.6 Beta Function B(m, n)</a></li>
+        <li><a href="#u1-lab">1.7 Interactive Explorer &amp; Quiz</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div style="font-size:0.82rem; font-weight:700;" id="unit-progress-label">0 of 8 lessons understood (0%)</div>
+        <div class="progress-track"><div class="progress-fill" id="unit-progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="unit-hero">
+        <span class="badge">Unit 1 · 2 Hours · 5% Weightage</span>
+        <h1>Improper Integrals, Beta &amp; Gamma Functions</h1>
+        <p style="margin:0; color:var(--text-muted);">
+          What happens when the area under a curve stretches out forever to infinity, or shoots straight up toward a vertical wall? We learn how limits tame infinite areas (Types I, II, and III), how Comparison Tests decide convergence without solving hard integrals, and how Euler’s Gamma and Beta functions evaluate tough integrals effortlessly.
+        </p>
+      </section>
+
+      <div class="unit-toolbar">
+        <input type="search" id="unit-search" class="search-input" placeholder="Search Unit 1 (e.g., Gamma, Beta, Type II, comparison)..." />
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="tut-unit1.html" class="btn btn-primary btn-sm">📝 Unit 1 Tutorial Sheet (Q1–26) →</a>
+          <a href="chapter0.html" class="btn btn-sm">Need fraction/derivative help? Visit Ch 0</a>
+        </div>
+      </div>
+
+      <!-- 1.0 Foundation -->
+      <section class="lesson-section" id="u1-zero">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 1.0 · Foundation</span>
+            <h2>What Makes an Integral "Proper" vs "Improper"?</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u1-l0" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 Starting from Absolute Zero</div>
+          <p>Suppose we draw a curve <span class="m">y = f(x)</span> above the x-axis and want the area under it from a starting wall <span class="m">x = a</span> to an ending wall <span class="m">x = b</span>, written <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>a</span></span></span> f(x) dx</span>.</p>
+          <p>An <strong>ordinary (proper) definite integral</strong> only works when BOTH of these rules are satisfied:</p>
+          <ol>
+            <li><strong>Rule 1 (Finite Width):</strong> The interval <span class="m">[a, b]</span> has finite starting and ending walls (neither <span class="m">a</span> nor <span class="m">b</span> is <span class="m">∞</span> or <span class="m">−∞</span>).</li>
+            <li><strong>Rule 2 (Finite Height):</strong> The curve height <span class="m">f(x)</span> stays finite everywhere between <span class="m">a</span> and <span class="m">b</span> (no division by zero creating a vertical spike to <span class="m">∞</span>).</li>
+          </ol>
+          <p>If <strong>either</strong> Rule 1 or Rule 2 is broken (or both!), the integral is called an <strong>Improper Integral</strong>.</p>
+        </div>
+
+        <div class="box box-sym">
+          <div class="box-title">🔎 Unit 1 Symbol Decoder</div>
+          <div class="sym-grid">
+            <div class="sym-item"><span class="sym-glyph"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>a</span></span></span></span><strong>Improper Integral to ∞:</strong> Area starting at <span class="m">a</span> and extending right forever.</div>
+            <div class="sym-item"><span class="sym-glyph">b → ∞</span><strong>b tends to infinity:</strong> We temporarily stop at a finite wall <span class="m">b</span>, compute the area, then push <span class="m">b</span> out forever.</div>
+            <div class="sym-item"><span class="sym-glyph">c → a⁺</span><strong>Approach from the right:</strong> <span class="m">c</span> gets closer to <span class="m">a</span> using numbers slightly larger than <span class="m">a</span> (inside <span class="m">(a, b]</span>).</div>
+            <div class="sym-item"><span class="sym-glyph">c → b⁻</span><strong>Approach from the left:</strong> <span class="m">c</span> gets closer to <span class="m">b</span> using numbers slightly smaller than <span class="m">b</span> (inside <span class="m">[a, b)</span>).</div>
+            <div class="sym-item"><span class="sym-glyph">Γ(n)</span><strong>Gamma function:</strong> Generalizes factorial <span class="m">(n−1)!</span> to positive fractions and decimals.</div>
+            <div class="sym-item"><span class="sym-glyph">B(m, n)</span><strong>Beta function:</strong> Euler’s integral of the first kind: <span class="m">∫₀¹ xᵐ⁻¹(1−x)ⁿ⁻¹ dx</span>.</div>
+          </div>
+        </div>
+
+        <div class="box box-why">
+          <div class="box-title">💡 Three Kinds of Improper Integrals + What "Converges" Means</div>
+          <ul>
+            <li><strong>Type I (Infinite Limits):</strong> Width is infinite (e.g., <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x²</span></span> dx</span>).</li>
+            <li><strong>Type II (Discontinuous / Unbounded Integrand):</strong> Width is finite, but height explodes to <span class="m">±∞</span> at an endpoint or inside the interval (e.g., <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>−1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x²</span></span> dx</span> explodes at <span class="m">x = 0</span>!).</li>
+            <li><strong>Type III (Combined):</strong> BOTH infinite interval AND unbounded integrand (e.g., <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">√x</span></span> dx</span>).</li>
+            <li><strong>Convergent vs Divergent:</strong> We NEVER plug in <span class="m">∞</span> directly! We replace the dangerous point with a letter (like <span class="m">N</span> or <span class="m">t</span> or <span class="m">ε</span>), integrate normally, and take the limit. If the limit gives a <strong>single finite number</strong>, the integral <strong>Converges</strong>. If the limit is <span class="m">∞</span>, <span class="m">−∞</span>, or does not exist, it <strong>Diverges</strong>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 1.1 Type I -->
+      <section class="lesson-section" id="type1">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 1.1</span>
+            <h2>Improper Integrals of Type I (Infinite Limits)</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u1-l1" /> Understood</label>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">📜 Working Rules for Type I</div>
+          <ol>
+            <li><strong>Infinite Upper Limit:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>a</span></span></span> f(x) dx = <span class="op"><span class="op-main">lim</span><span class="op-sub">N→∞</span></span> <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>N</span><span>a</span></span></span> f(x) dx</span></li>
+            <li><strong>Infinite Lower Limit:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>−∞</span></span></span> f(x) dx = <span class="op"><span class="op-main">lim</span><span class="op-sub">t→−∞</span></span> <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>t</span></span></span> f(x) dx</span></li>
+            <li><strong>Both Limits Infinite:</strong> Pick any convenient splitting number <span class="m">c</span> (usually <span class="m">c = 0</span>):
+              <div class="mb"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>−∞</span></span></span> f(x) dx = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>c</span><span>−∞</span></span></span> f(x) dx + <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>c</span></span></span> f(x) dx</div>
+              <strong>Critical Rule:</strong> BOTH halves must converge separately to finite numbers! If even ONE half diverges, the whole integral diverges.
+            </li>
+          </ol>
+        </div>
+
+        <!-- Warmup Type I -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-warmup">Warm-Up + University Q2</span><strong>Determine whether <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x²</span></span> dx</span> converges or diverges</strong></div>
+          </div>
+          <div class="example-problem">First see what happens from <span class="m">1</span> to a finite wall <span class="m">N</span> (say <span class="m">N = 10</span>), then push <span class="m">N → ∞</span>.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Step 1: Replace ∞ with a temporary finite wall N</div>
+              <div class="step-why">Why: ∞ is not a number we can plug into arithmetic, so we compute the finite area from x = 1 to x = N first.</div>
+              <p><span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x²</span></span> dx = <span class="op"><span class="op-main">lim</span><span class="op-sub">N→∞</span></span> <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>N</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x²</span></span> dx</span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 2: Rewrite 1/x² as x⁻² and find its antiderivative</div>
+              <div class="step-why">Why: To use the power rule ∫ xᵖ dx = xᵖ⁺¹ / (p + 1) (when p ≠ −1), we write 1/x² with a negative exponent: x⁻².</div>
+              <p>Here <span class="m">p = −2</span>. Add 1 to the exponent: <span class="m">−2 + 1 = −1</span>.</p>
+              <p>Divide by that new exponent <span class="m">−1</span>: <span class="m"><span class="frac"><span class="n">x⁻¹</span><span class="d">−1</span></span> = −x⁻¹ = −<span class="frac"><span class="n">1</span><span class="d">x</span></span></span>.</p>
+              <p>(Check by differentiating <span class="m">−x⁻¹</span>: <span class="m">−(−1)x⁻² = +x⁻² = 1/x²</span>. Exact match!)</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 3: Plug in the upper wall N and lower wall 1 (FTC Part II)</div>
+              <p><span class="m"><span class="eval-bar"><span class="eval-inner">−<span class="frac"><span class="n">1</span><span class="d">x</span></span></span><span class="eval-lim"><span>N</span><span>1</span></span></span> = (value at x = N) − (value at x = 1)</span></p>
+              <p><span class="m">= (−<span class="frac"><span class="n">1</span><span class="d">N</span></span>) − (−<span class="frac"><span class="n">1</span><span class="d">1</span></span>) = −<span class="frac"><span class="n">1</span><span class="d">N</span></span> + 1 = 1 − <span class="frac"><span class="n">1</span><span class="d">N</span></span></span>.</p>
+              <p><em>Warm-up pause:</em> If <span class="m">N = 10</span>, the area is <span class="m">1 − 1/10 = 0.9</span>. If <span class="m">N = 1000</span>, area is <span class="m">1 − 1/1000 = 0.999</span>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 4: Take the limit as N → ∞</div>
+              <p>As <span class="m">N</span> grows endlessly large, <span class="m"><span class="frac"><span class="n">1</span><span class="d">N</span></span> → 0</span>.</p>
+              <p>So <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">N→∞</span></span> (1 − <span class="frac"><span class="n">1</span><span class="d">N</span></span>) = 1 − 0 = 1</span>.</p>
+              <div class="final-ans">Since 1 is a single finite number, the integral <strong>converges to 1</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q5 & 1/sqrt(x) -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">Tutorial Q5 &amp; PDF Ex</span><strong>Compare <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x</span></span> dx</span> and <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">√x</span></span> dx</span></strong></div>
+          </div>
+          <div class="example-problem">Why do <span class="m">1/x</span> and <span class="m">1/√x</span> diverge even though their height goes to 0?</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Part (a): Evaluate ∫₁^∞ (1/x) dx</div>
+              <div class="step-why">Why: The antiderivative of 1/x is ln(x) (NOT power rule, because −1 + 1 = 0 would divide by zero!).</div>
+              <p>Replace <span class="m">∞</span> with <span class="m">N</span>: <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">N→∞</span></span> <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>N</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x</span></span> dx = <span class="op"><span class="op-main">lim</span><span class="op-sub">N→∞</span></span> [ln x]₁ᴺ</span>.</p>
+              <p>Plug in <span class="m">N</span> and <span class="m">1</span>: <span class="m">ln(N) − ln(1)</span>. Remember <span class="m">ln(1) = 0</span>, so we get <span class="m">ln(N) − 0 = ln(N)</span>.</p>
+              <p>As <span class="m">N → ∞</span>, <span class="m">ln(N) → ∞</span> (it grows slowly, yet passes every ceiling!). Therefore, <strong>diverges</strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Part (b): Evaluate ∫₁^∞ (1/√x) dx</div>
+              <div class="step-why">Why: √x = x¹/², so 1/√x = x⁻¹/². Use the power rule carefully with fractions!</div>
+              <p>New exponent: <span class="m">−<span class="frac"><span class="n">1</span><span class="d">2</span></span> + 1 = −<span class="frac"><span class="n">1</span><span class="d">2</span></span> + <span class="frac"><span class="n">2</span><span class="d">2</span></span> = +<span class="frac"><span class="n">1</span><span class="d">2</span></span></span>.</p>
+              <p>Divide by <span class="m">1/2</span> (which means multiply by its reciprocal <span class="m">2/1 = 2</span>): antiderivative is <span class="m"><span class="frac"><span class="n">x¹/²</span><span class="d">1/2</span></span> = 2x¹/² = 2√x</span>.</p>
+              <p>Evaluate from <span class="m">1</span> to <span class="m">b</span>: <span class="m">2√b − 2√1 = 2(b¹/² − 1)</span>.</p>
+              <p>Take <span class="m">b → ∞</span>: <span class="m">√b → ∞</span>, so <span class="m">2(∞ − 1) = ∞</span>. Therefore, <strong>diverges</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- x e^x from -inf to 0 -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">PDF 1 p.114 (Infinite Lower Limit)</span><strong>Evaluate <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>0</span><span>−∞</span></span></span> x eˣ dx</span></strong></div>
+          </div>
+          <div class="example-problem">Solve this Type I integral using Integration by Parts and L’Hospital’s Rule, showing every tiny step.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Step 1: Replace −∞ with a finite letter t</div>
+              <p><span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>0</span><span>−∞</span></span></span> x eˣ dx = <span class="op"><span class="op-main">lim</span><span class="op-sub">t→−∞</span></span> <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>0</span><span>t</span></span></span> x eˣ dx</span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 2: Integrate x eˣ by parts (∫ u dv = uv − ∫ v du)</div>
+              <div class="step-why">Why: x eˣ is a product of an algebraic term (x) and an exponential term (eˣ). Choosing u = x makes du = 1 dx, which removes x!</div>
+              <p>Let <span class="m">u = x ⇒ du = 1 dx</span>, and let <span class="m">dv = eˣ dx ⇒ v = ∫ eˣ dx = eˣ</span>.</p>
+              <p>Formula: <span class="m">∫ x eˣ dx = u·v − ∫ v·du = x eˣ − ∫ eˣ · 1 dx = x eˣ − eˣ = eˣ(x − 1)</span>.</p>
+              <p>(Check by product rule: <span class="m">[eˣ(x−1)]′ = eˣ(x−1) + eˣ(1) = x eˣ − eˣ + eˣ = x eˣ</span>. Verified!)</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 3: Plug in limits 0 and t</div>
+              <p>At <span class="m">x = 0</span>: <span class="m">e⁰(0 − 1) = 1 × (−1) = −1</span>.</p>
+              <p>At <span class="m">x = t</span>: <span class="m">eᵗ(t − 1)</span>.</p>
+              <p>Subtract: <span class="m">−1 − eᵗ(t − 1)</span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 4: Take the limit as t → −∞ using L’Hospital’s Rule</div>
+              <div class="step-why">Why: As t → −∞, eᵗ → 0 while (t − 1) → −∞. That is 0 · (−∞), an indeterminate form!</div>
+              <p>Rewrite <span class="m">eᵗ(t − 1)</span> as a fraction by moving <span class="m">eᵗ</span> to the denominator as <span class="m">e⁻ᵗ</span> (since <span class="m">eᵗ = 1 / e⁻ᵗ</span>): <span class="m"><span class="frac"><span class="n">t − 1</span><span class="d">e⁻ᵗ</span></span></span>.</p>
+              <p>As <span class="m">t → −∞</span>, <span class="m">−t → +∞</span>, so top <span class="m">→ −∞</span> and bottom <span class="m">e⁻ᵗ → +∞</span> (<span class="m">∞/∞</span> form).</p>
+              <p>Apply L’Hospital’s Rule: derivative of <span class="m">(t − 1)</span> is <span class="m">1</span>; derivative of <span class="m">e⁻ᵗ</span> is <span class="m">−e⁻ᵗ</span>.</p>
+              <p>So <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">t→−∞</span></span> <span class="frac"><span class="n">1</span><span class="d">−e⁻ᵗ</span></span> = <span class="frac"><span class="n">1</span><span class="d">−∞</span></span> = 0</span>.</p>
+              <div class="final-ans">Put it back: <span class="m">−1 − 0 = <strong>−1</strong></span>. The integral <strong>converges to −1</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1/(1+x^2) from -inf to +inf & Q15 -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">Tutorial Q15 &amp; Q24</span><strong>Evaluate <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>−∞</span></span></span> <span class="frac"><span class="n">1</span><span class="d">1 + x²</span></span> dx</span> and <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x² + 1</span></span> dx</span></strong></div>
+          </div>
+          <div class="example-problem">Both limits are infinite in Q24, so we MUST split at <span class="m">x = 0</span> first!</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Step 1: Recall the antiderivative of 1/(1 + x²)</div>
+              <p>Since <span class="m"><span class="frac"><span class="n">d</span><span class="d">dx</span></span>(arctan x) = <span class="frac"><span class="n">1</span><span class="d">1 + x²</span></span></span>, the antiderivative is <span class="m">arctan x</span> (also written <span class="m">tan⁻¹ x</span>).</p>
+              <p>Key values of <span class="m">arctan</span>: <span class="m">arctan(0) = 0</span>; <span class="m">arctan(1) = π/4</span> (because <span class="m">tan(π/4) = 1</span>); as <span class="m">b → +∞</span>, <span class="m">arctan(b) → +π/2</span>; as <span class="m">a → −∞</span>, <span class="m">arctan(a) → −π/2</span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 2: Split Q24 at 0 into two separate limits</div>
+              <p><span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>−∞</span></span></span> <span class="frac"><span class="n">dx</span><span class="d">1 + x²</span></span> = <span class="op"><span class="op-main">lim</span><span class="op-sub">a→−∞</span></span> <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>0</span><span>a</span></span></span> <span class="frac"><span class="n">dx</span><span class="d">1 + x²</span></span> + <span class="op"><span class="op-main">lim</span><span class="op-sub">b→∞</span></span> <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>0</span></span></span> <span class="frac"><span class="n">dx</span><span class="d">1 + x²</span></span></span>.</p>
+              <p>Left half: <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">a→−∞</span></span> (arctan 0 − arctan a) = 0 − (−<span class="frac"><span class="n">π</span><span class="d">2</span></span>) = +<span class="frac"><span class="n">π</span><span class="d">2</span></span></span>.</p>
+              <p>Right half: <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">b→∞</span></span> (arctan b − arctan 0) = <span class="frac"><span class="n">π</span><span class="d">2</span></span> − 0 = <span class="frac"><span class="n">π</span><span class="d">2</span></span></span>.</p>
+              <p>Both halves exist finitely! Add them: <span class="m"><span class="frac"><span class="n">π</span><span class="d">2</span></span> + <span class="frac"><span class="n">π</span><span class="d">2</span></span> = <span class="frac"><span class="n">2π</span><span class="d">2</span></span> = <strong>π</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 3: Solve Q15 from 1 to ∞</div>
+              <p><span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">N→∞</span></span> [arctan x]₁ᴺ = <span class="frac"><span class="n">π</span><span class="d">2</span></span> − <span class="frac"><span class="n">π</span><span class="d">4</span></span></span>. Common denominator 4: <span class="m"><span class="frac"><span class="n">2π</span><span class="d">4</span></span> − <span class="frac"><span class="n">π</span><span class="d">4</span></span> = <strong><span class="frac"><span class="n">π</span><span class="d">4</span></span></strong></span>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.2 Type II -->
+      <section class="lesson-section" id="type2">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 1.2</span>
+            <h2>Improper Integrals of Type II (Vertical Asymptotes / Discontinuity)</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u1-l2" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 Hidden Danger: Division by Zero Inside Finite Bounds</div>
+          <p>Look at <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">√x</span></span> dx</span>. The limits <span class="m">0</span> and <span class="m">1</span> look completely finite! So why is it improper?</p>
+          <p>Plug in <span class="m">x = 0</span>: <span class="m">1 / √0 = 1 / 0</span>, which shoots up to <span class="m">+∞</span>! Whenever the denominator becomes 0 at the left endpoint <span class="m">a</span>, at the right endpoint <span class="m">b</span>, or at ANY point <span class="m">c</span> <em>between</em> <span class="m">a</span> and <span class="m">b</span>, we have a <strong>Type II Improper Integral</strong>.</p>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">📜 Working Rules for Type II</div>
+          <ol>
+            <li><strong>Unbounded at lower limit <span class="m">x = a</span>:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>a</span></span></span> f(x) dx = <span class="op"><span class="op-main">lim</span><span class="op-sub">c→a⁺</span></span> <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>c</span></span></span> f(x) dx</span> (equivalently replace <span class="m">a</span> by <span class="m">a + ε</span> as <span class="m">ε → 0⁺</span>).</li>
+            <li><strong>Unbounded at upper limit <span class="m">x = b</span>:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>a</span></span></span> f(x) dx = <span class="op"><span class="op-main">lim</span><span class="op-sub">c→b⁻</span></span> <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>c</span><span>a</span></span></span> f(x) dx</span> (equivalently replace <span class="m">b</span> by <span class="m">b − ε</span> as <span class="m">ε → 0⁺</span>).</li>
+            <li><strong>Unbounded at an interior point <span class="m">x = c</span> where <span class="m">a &lt; c &lt; b</span>:</strong> Split at <span class="m">c</span> into TWO separate limits:
+              <div class="mb"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>a</span></span></span> f(x) dx = <span class="op"><span class="op-main">lim</span><span class="op-sub">u→c⁻</span></span> <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>u</span><span>a</span></span></span> f(x) dx + <span class="op"><span class="op-main">lim</span><span class="op-sub">v→c⁺</span></span> <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>v</span></span></span> f(x) dx</div>
+              BOTH parts must converge to finite numbers!
+            </li>
+          </ol>
+        </div>
+
+        <div class="box box-warn">
+          <div class="box-title">🚨 Classic Trap from Lecture Slides (PDF 1 p. 120–121): <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>3</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x − 1</span></span> dx</span></div>
+          <p>If a student ignores the discontinuity at <span class="m">x = 1</span> (because <span class="m">1</span> is between <span class="m">0</span> and <span class="m">3</span>, and <span class="m">1 − 1 = 0</span>!) and writes <span class="m">[ln|x−1|]₀³ = ln 2 − ln 1 = ln 2</span>, that answer is <strong>COMPLETELY WRONG!</strong></p>
+          <p>When we properly split at <span class="m">x = 1</span>: <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">u→1⁻</span></span> [ln|x−1|]₀ᵘ = <span class="op"><span class="op-main">lim</span><span class="op-sub">u→1⁻</span></span> ln|u−1| − 0 = −∞</span>. Because the first half diverges to <span class="m">−∞</span>, the integral <strong>DIVERGES</strong>!</p>
+        </div>
+
+        <!-- Tutorial Q8, Q17, Q19, PDF 1 p.128 & p.123 -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">Tutorial Q8, Q17, Q19 &amp; PDF Ex</span><strong>Four Key Type II Problems Solved Step-by-Step</strong></div>
+          </div>
+          <div class="example-problem">
+            Test convergence of:
+            <strong>(a)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">√x</span></span> dx</span> &nbsp;|&nbsp;
+            <strong>(b)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">1 − x</span></span> dx</span> &nbsp;|&nbsp;
+            <strong>(c)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">dx</span><span class="d">(x − 1)²/³</span></span></span> &nbsp;|&nbsp;
+            <strong>(d)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> ln x dx</span> &nbsp;|&nbsp;
+            <strong>(e)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>5</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">(x − 2)²</span></span> dx</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Part (a): ∫₀¹ (1/√x) dx — Unbounded at lower limit x = 0</div>
+              <p>Replace <span class="m">0</span> by <span class="m">ε &gt; 0</span>: <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>ε</span></span></span> x⁻¹/² dx = [2√x]ε¹ = 2√1 − 2√ε = 2 − 2√ε</span>.</p>
+              <p>Now let <span class="m">ε → 0⁺</span>: <span class="m">√ε → 0</span>, so <span class="m">2 − 2(0) = <strong>2</strong></span>. <strong>Converges to 2!</strong></p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Part (b): ∫₀¹ 1/(1 − x) dx — Unbounded at upper limit x = 1</div>
+              <p>Replace <span class="m">1</span> by <span class="m">1 − ε</span> (where <span class="m">ε → 0⁺</span>):</p>
+              <p>Since <span class="m"><span class="frac"><span class="n">d</span><span class="d">dx</span></span>(−ln|1 − x|) = <span class="frac"><span class="n">−(−1)</span><span class="d">1 − x</span></span> = <span class="frac"><span class="n">1</span><span class="d">1 − x</span></span></span>, the antiderivative is <span class="m">−ln|1 − x|</span>.</p>
+              <p>At upper limit <span class="m">1 − ε</span>: <span class="m">−ln|1 − (1 − ε)| = −ln(ε)</span>. At lower limit <span class="m">0</span>: <span class="m">−ln(1) = 0</span>.</p>
+              <p>Subtract: <span class="m">−ln(ε) − 0 = −ln(ε)</span>. As <span class="m">ε → 0⁺</span>, <span class="m">ln(ε) → −∞</span>, so <span class="m">−ln(ε) → +∞</span>. <strong>Diverges!</strong></p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Part (c): ∫₀¹ dx/(x − 1)²/³ — Unbounded at x = 1 (PDF 1 p. 128)</div>
+              <p>Write <span class="m">(x − 1)⁻²/³</span>. Replace <span class="m">1</span> by <span class="m">t → 1⁻</span>.</p>
+              <p>New power: <span class="m">−<span class="frac"><span class="n">2</span><span class="d">3</span></span> + 1 = −<span class="frac"><span class="n">2</span><span class="d">3</span></span> + <span class="frac"><span class="n">3</span><span class="d">3</span></span> = <span class="frac"><span class="n">1</span><span class="d">3</span></span></span>. Dividing by <span class="m">1/3</span> multiplies by <span class="m">3</span>: antiderivative is <span class="m">3(x − 1)¹/³</span>.</p>
+              <p>Evaluate from <span class="m">0</span> to <span class="m">t</span>: at <span class="m">t</span>, <span class="m">3(t − 1)¹/³</span>. At <span class="m">0</span>, <span class="m">3(−1)¹/³ = 3(−1) = −3</span>.</p>
+              <p>Subtract: <span class="m">3(t − 1)¹/³ − (−3) = 3(t − 1)¹/³ + 3</span>. As <span class="m">t → 1⁻</span>, <span class="m">t − 1 → 0</span>, so <span class="m">0 + 3 = <strong>3</strong></span>. <strong>Converges to 3!</strong></p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Part (d): ∫₀¹ ln x dx — Unbounded at x = 0 (Tutorial Q19)</div>
+              <p>Recall <span class="m">∫ ln x dx = x ln x − x</span> (by parts with <span class="m">u = ln x, dv = 1 dx</span>). Replace <span class="m">0</span> by <span class="m">ε → 0⁺</span>:</p>
+              <p>At <span class="m">1</span>: <span class="m">1·ln(1) − 1 = 0 − 1 = −1</span>. At <span class="m">ε</span>: <span class="m">ε ln ε − ε</span>.</p>
+              <p>Subtract: <span class="m">−1 − ε ln ε + ε</span>. By L’Hospital’s Rule, <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">ε→0⁺</span></span> ε ln ε = <span class="op"><span class="op-main">lim</span><span class="op-sub">ε→0⁺</span></span> <span class="frac"><span class="n">ln ε</span><span class="d">1/ε</span></span> = <span class="op"><span class="op-main">lim</span><span class="op-sub">ε→0⁺</span></span> <span class="frac"><span class="n">1/ε</span><span class="d">−1/ε²</span></span> = <span class="op"><span class="op-main">lim</span><span class="op-sub">ε→0⁺</span></span> (−ε) = 0</span>.</p>
+              <p>So <span class="m">−1 − 0 + 0 = <strong>−1</strong></span>. <strong>Converges to −1!</strong></p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Part (e): ∫₀⁵ 1/(x − 2)² dx — Interior discontinuity at x = 2 (PDF 1 p. 123 corrected!)</div>
+              <p>Since <span class="m">x = 2</span> lies inside <span class="m">[0, 5]</span> and makes the denominator <span class="m">(2 − 2)² = 0</span>, split at <span class="m">2</span>:</p>
+              <p><span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>2</span><span>0</span></span></span> (x−2)⁻² dx + <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>5</span><span>2</span></span></span> (x−2)⁻² dx</span>. Antiderivative is <span class="m">−<span class="frac"><span class="n">1</span><span class="d">x − 2</span></span></span>.</p>
+              <p>First part as <span class="m">c₁ → 2⁻</span>: <span class="m">−<span class="frac"><span class="n">1</span><span class="d">c₁ − 2</span></span> − (−<span class="frac"><span class="n">1</span><span class="d">0 − 2</span></span>) = −<span class="frac"><span class="n">1</span><span class="d">c₁ − 2</span></span> − <span class="frac"><span class="n">1</span><span class="d">2</span></span></span>. Since <span class="m">c₁ &lt; 2</span>, <span class="m">c₁ − 2</span> is tiny <em>negative</em> (e.g. <span class="m">−0.001</span>), so <span class="m">−<span class="frac"><span class="n">1</span><span class="d">−0.001</span></span> = +1000 → +∞</span>! (Notice both signs flip to give <strong>+∞</strong>, NOT −∞!)</p>
+              <p>Since the first part already diverges to <span class="m">+∞</span> (and the second part also goes to <span class="m">+∞</span>), the integral <strong>Diverges</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.3 Type III -->
+      <section class="lesson-section" id="type3">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 1.3</span>
+            <h2>Improper Integrals of Type III (Combined Type I + Type II)</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u1-l3" /> Understood</label>
+        </div>
+
+        <p>When an integral has <strong>both</strong> an infinite limit AND a point where the integrand blows up to <span class="m">∞</span>, split it at any convenient middle point (like <span class="m">x = 1</span>) so each piece has ONLY ONE improper point:</p>
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">PDF 2 p.307 (Type III)</span><strong>Investigate <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">√x</span></span> dx</span></strong></div>
+          </div>
+          <div class="example-problem">At <span class="m">x = 0</span>, <span class="m">1/√x → ∞</span> (Type II). At <span class="m">x = ∞</span>, upper limit is infinite (Type I).</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Step 1: Split at x = 1</div>
+              <p><span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">√x</span></span> dx = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">√x</span></span> dx + <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">√x</span></span> dx</span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 2: Check both parts separately</div>
+              <p>First part (Type II): we already solved in Lesson 1.2 that <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">√x</span></span> dx = 2</span> (converges).</p>
+              <p>Second part (Type I): we already solved in Lesson 1.1 that <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">√x</span></span> dx = ∞</span> (diverges).</p>
+              <div class="final-ans">Because one part diverges, the entire integral <strong>diverges</strong>!</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.4 Comparison Tests -->
+      <section class="lesson-section" id="comparison">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 1.4</span>
+            <h2>Convergence Tests: Direct &amp; Limit Comparison Tests</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u1-l4" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 Why Do We Need Comparison Tests?</div>
+          <p>Some integrals like <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> e⁻ˣ² dx</span> do NOT have any elementary formula for their antiderivative! So how can we still prove whether the area is finite or infinite? By comparing the unknown curve with a simpler benchmark curve we DO know!</p>
+          <p><strong>Golden Benchmark (<span class="m">p</span>-integral on <span class="m">[1, ∞)</span>):</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">xᵖ</span></span> dx</span> <strong>converges</strong> if <span class="m">p &gt; 1</span>, and <strong>diverges</strong> if <span class="m">p ≤ 1</span>.</p>
+          <p><strong>Opposite on <span class="m">(0, 1]</span>:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">xᵖ</span></span> dx</span> <strong>converges</strong> if <span class="m">p &lt; 1</span>, and <strong>diverges</strong> if <span class="m">p ≥ 1</span>!</p>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">📜 Theorem 2 (Direct Comparison Test) &amp; Theorem 3 (Limit Comparison Test)</div>
+          <p><strong>Direct Comparison Test:</strong> Suppose <span class="m">0 ≤ f(x) ≤ g(x)</span> for all <span class="m">x ≥ a</span> (meaning <span class="m">g</span> is always above <span class="m">f</span>):</p>
+          <ul>
+            <li>If the <strong>bigger</strong> area <span class="m">∫ₐ^∞ g(x) dx</span> <strong>converges</strong> (is finite), then the <strong>smaller</strong> area <span class="m">∫ₐ^∞ f(x) dx</span> underneath it MUST also <strong>converge</strong>!</li>
+            <li>If the <strong>smaller</strong> area <span class="m">∫ₐ^∞ f(x) dx</span> <strong>diverges</strong> (is infinite), then the <strong>bigger</strong> area <span class="m">∫ₐ^∞ g(x) dx</span> above it MUST also <strong>diverge</strong>!</li>
+          </ul>
+          <p><strong>Limit Comparison Test:</strong> If <span class="m">f(x), g(x) &gt; 0</span> are continuous on <span class="m">[a, ∞)</span> and <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→∞</span></span> <span class="frac"><span class="n">f(x)</span><span class="d">g(x)</span></span> = L</span> where <span class="m">0 &lt; L &lt; ∞</span> (positive finite number!), then <span class="m">∫ₐ^∞ f(x) dx</span> and <span class="m">∫ₐ^∞ g(x) dx</span> <strong>behave identically</strong> (either both converge or both diverge).</p>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">Direct Comparison: Q11, Ex 8.18 &amp; PDF 1</span><strong>Solve <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> e⁻ˣ² dx</span>, <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">|cos x|</span><span class="d">x³/²</span></span> dx</span>, and <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x² + √x</span></span> dx</span></strong></div>
+          </div>
+          <div class="example-problem">Use the Direct Comparison Test to decide convergence of all three.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Problem (a): ∫₁^∞ e⁻ˣ² dx (Tutorial Q11)</div>
+              <p>For <span class="m">x ≥ 1</span>, multiplying both sides by <span class="m">x</span> gives <span class="m">x² ≥ x</span>.</p>
+              <p>Multiplying by <span class="m">−1</span> reverses the inequality sign: <span class="m">−x² ≤ −x</span>.</p>
+              <p>Raise <span class="m">e</span> to both sides: <span class="m">0 ≤ e⁻ˣ² ≤ e⁻ˣ</span>.</p>
+              <p>Check the bigger integral: <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> e⁻ˣ dx = <span class="op"><span class="op-main">lim</span><span class="op-sub">N→∞</span></span> [−e⁻ˣ]₁ᴺ = <span class="op"><span class="op-main">lim</span><span class="op-sub">N→∞</span></span> (−e⁻ᴺ + e⁻¹) = 0 + e⁻¹ = e⁻¹</span> (finite!).</p>
+              <p>Since the bigger integral converges, <span class="m">∫₁^∞ e⁻ˣ² dx</span> <strong>converges</strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Problem (b): ∫₁^∞ |cos x| / x³/² dx (PDF 1 p. 125)</div>
+              <div class="step-why">Why: Remember cos(x) always stays trapped between −1 and +1, so |cos x| ≤ 1. (Note: using |cos x| keeps the integrand ≥ 0, which the Direct Comparison Test requires!)</div>
+              <p>Divide <span class="m">0 ≤ |cos x| ≤ 1</span> by <span class="m">x³/²</span>: <span class="m">0 ≤ <span class="frac"><span class="n">|cos x|</span><span class="d">x³/²</span></span> ≤ <span class="frac"><span class="n">1</span><span class="d">x³/²</span></span></span>.</p>
+              <p>Here <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x³/²</span></span> dx</span> is a <span class="m">p</span>-integral with <span class="m">p = 3/2 = 1.5 &gt; 1</span>, so it converges (to <span class="m">2</span>).</p>
+              <p>Therefore, by Direct Comparison, <span class="m">∫₁^∞ <span class="frac"><span class="n">|cos x|</span><span class="d">x³/²</span></span> dx</span> <strong>converges</strong>! (And because absolute convergence implies convergence, <span class="m">∫₁^∞ <span class="frac"><span class="n">cos x</span><span class="d">x²</span></span> dx</span> also converges via <span class="m">|cos x|/x² ≤ 1/x²</span>.)</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Problem (c): ∫₀¹ 1 / (x² + √x) dx (PDF 1 p. 131)</div>
+              <p>On <span class="m">(0, 1]</span>, <span class="m">x² &gt; 0</span>, so adding <span class="m">x²</span> makes the denominator BIGGER: <span class="m">x² + √x &gt; √x</span>.</p>
+              <p>When a denominator gets BIGGER, the fraction gets SMALLER: <span class="m">0 &lt; <span class="frac"><span class="n">1</span><span class="d">x² + √x</span></span> &lt; <span class="frac"><span class="n">1</span><span class="d">√x</span></span></span>.</p>
+              <p>We already proved <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">√x</span></span> dx = 2</span> converges. Since the bigger area converges, <span class="m">∫₀¹ <span class="frac"><span class="n">1</span><span class="d">x² + √x</span></span> dx</span> <strong>converges</strong>!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">Limit Comparison: Q14 &amp; PDF 1 p.126, 132–133</span><strong>Four Limit Comparison Problems Solved Step-by-Step</strong></div>
+          </div>
+          <div class="example-problem">
+            Test convergence of:
+            <strong>(a)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">x</span><span class="d">x³ + 1</span></span> dx</span> &nbsp;|&nbsp;
+            <strong>(b)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>4</span></span></span> <span class="frac"><span class="n">3x + 5</span><span class="d">x⁴ + 7</span></span> dx</span> &nbsp;|&nbsp;
+            <strong>(c)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>1</span></span></span> <span class="frac"><span class="n">1 − e⁻ˣ</span><span class="d">x</span></span> dx</span> &nbsp;|&nbsp;
+            <strong>(d)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">1 − e⁻ˣ</span><span class="d">x³</span></span> dx</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Problem (a): ∫₁^∞ x / (x³ + 1) dx (Tutorial Q14)</div>
+              <div class="step-why">Why: For huge x, "+1" in x³ + 1 barely matters. So x/(x³+1) behaves like x/x³ = 1/x². Choose g(x) = 1/x².</div>
+              <p>Take ratio: <span class="m"><span class="frac"><span class="n">f(x)</span><span class="d">g(x)</span></span> = <span class="frac"><span class="n">x/(x³+1)</span><span class="d">1/x²</span></span> = <span class="frac"><span class="n">x · x²</span><span class="d">x³ + 1</span></span> = <span class="frac"><span class="n">x³</span><span class="d">x³ + 1</span></span></span>.</p>
+              <p>Divide top &amp; bottom by <span class="m">x³</span>: <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→∞</span></span> <span class="frac"><span class="n">1</span><span class="d">1 + 1/x³</span></span> = <span class="frac"><span class="n">1</span><span class="d">1 + 0</span></span> = 1</span> (finite and &gt; 0!).</p>
+              <p>Since <span class="m">∫₁^∞ (1/x²) dx = 1</span> converges, <span class="m">∫₁^∞ <span class="frac"><span class="n">x</span><span class="d">x³ + 1</span></span> dx</span> <strong>converges</strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Problem (b): ∫₄^∞ (3x + 5)/(x⁴ + 7) dx (PDF 1 p. 132)</div>
+              <p>Dominant top power: <span class="m">x</span>. Dominant bottom power: <span class="m">x⁴</span>. Ratio <span class="m">x/x⁴ = 1/x³</span>, so choose <span class="m">g(x) = 1/x³</span>.</p>
+              <p><span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→∞</span></span> <span class="frac"><span class="n">x³(3x + 5)</span><span class="d">x⁴ + 7</span></span> = <span class="op"><span class="op-main">lim</span><span class="op-sub">x→∞</span></span> <span class="frac"><span class="n">3 + 5/x</span><span class="d">1 + 7/x⁴</span></span> = 3</span> (finite &amp; &gt; 0).</p>
+              <p>Check <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>4</span></span></span> x⁻³ dx = <span class="op"><span class="op-main">lim</span><span class="op-sub">b→∞</span></span> [−<span class="frac"><span class="n">1</span><span class="d">2x²</span></span>]₄ᵇ = 0 − (−<span class="frac"><span class="n">1</span><span class="d">2(4²)</span></span>) = <span class="frac"><span class="n">1</span><span class="d">32</span></span></span> (converges!). Hence our integral <strong>converges</strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Problem (c): ∫₁^∞ (1 − e⁻ˣ)/x dx (PDF 1 p. 126 Example 9)</div>
+              <p>As <span class="m">x → ∞</span>, <span class="m">e⁻ˣ → 0</span>, so the numerator <span class="m">1 − e⁻ˣ → 1</span>. Thus <span class="m">f(x)</span> behaves like <span class="m">g(x) = 1/x</span>.</p>
+              <p><span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→∞</span></span> <span class="frac"><span class="n">(1 − e⁻ˣ)/x</span><span class="d">1/x</span></span> = <span class="op"><span class="op-main">lim</span><span class="op-sub">x→∞</span></span> (1 − e⁻ˣ) = 1 − 0 = 1</span> (finite &amp; &gt; 0).</p>
+              <p>Since <span class="m">∫₁^∞ (1/x) dx</span> diverges, <span class="m">∫₁^∞ <span class="frac"><span class="n">1 − e⁻ˣ</span><span class="d">x</span></span> dx</span> <strong>diverges</strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Problem (d): ∫₀¹ (1 − e⁻ˣ)/x³ dx (PDF 1 p. 133 — proper limit at x → 0⁺!)</div>
+              <div class="step-why">Why: Here the interval is [0, 1], NOT [1, ∞)! The improper point is x = 0⁺. Near x = 0, 1 − e⁻ˣ ≈ x, so (1 − e⁻ˣ)/x³ ≈ x/x³ = 1/x².</div>
+              <p>Compare with <span class="m">g(x) = 1/x²</span> as <span class="m">x → 0⁺</span>: <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→0⁺</span></span> <span class="frac"><span class="n">(1−e⁻ˣ)/x³</span><span class="d">1/x²</span></span> = <span class="op"><span class="op-main">lim</span><span class="op-sub">x→0⁺</span></span> <span class="frac"><span class="n">1 − e⁻ˣ</span><span class="d">x</span></span></span>.</p>
+              <p>At <span class="m">x = 0</span> this is <span class="m">0/0</span>; by L’Hospital’s Rule: <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→0⁺</span></span> <span class="frac"><span class="n">e⁻ˣ</span><span class="d">1</span></span> = e⁰ = 1</span> (finite &amp; &gt; 0!).</p>
+              <p>Check <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x²</span></span> dx = <span class="op"><span class="op-main">lim</span><span class="op-sub">a→0⁺</span></span> [−<span class="frac"><span class="n">1</span><span class="d">x</span></span>]ₐ¹ = −1 + <span class="frac"><span class="n">1</span><span class="d">a</span></span> = ∞</span> (diverges!). Therefore <span class="m">∫₀¹ <span class="frac"><span class="n">1 − e⁻ˣ</span><span class="d">x³</span></span> dx</span> <strong>diverges</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.5 Gamma Function -->
+      <section class="lesson-section" id="gamma">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 1.5</span>
+            <h2>The Gamma Function <span class="m">Γ(n)</span></h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u1-l5" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 Starting from Zero: Why Did Euler Invent the Gamma Function?</div>
+          <p>We know whole-number factorials: <span class="m">1! = 1</span>, <span class="m">2! = 2 × 1 = 2</span>, <span class="m">3! = 3 × 2 × 1 = 6</span>, <span class="m">4! = 24</span>. Notice how each factorial satisfies: <span class="m">(n + 1)! = (n + 1) × n!</span>.</p>
+          <p>Now ask: <em>"What is <span class="m">(1/2)!</span>?"</em> You can’t count down from <span class="m">1/2</span> to <span class="m">1</span>! In the 1700s, Leonhard Euler discovered an improper integral that matches factorials at whole numbers AND works for positive fractions/decimals too!</p>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">📜 Definition &amp; Key Results of <span class="m">Γ(n)</span> (Tutorial Q3 &amp; PDF 1 p. 101)</div>
+          <div class="mb"><strong>Definition:</strong> &nbsp; Γ(n) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> e⁻ˣ xⁿ⁻¹ dx &nbsp;&nbsp;(for n &gt; 0)</div>
+          <ol>
+            <li><strong>Base Value:</strong> <span class="m">Γ(1) = 1</span>.</li>
+            <li><strong>Reduction / Recurrence Formula:</strong> <span class="m">Γ(n + 1) = n Γ(n)</span> (for any <span class="m">n &gt; 0</span>).</li>
+            <li><strong>Factorial Link (for positive integers):</strong> <span class="m">Γ(n + 1) = n!</span> &nbsp;or&nbsp; <span class="m">Γ(n) = (n − 1)!</span> (Notice the shift by 1! So <span class="m">Γ(4) = 3! = 6</span>, <span class="m">Γ(5) = 4! = 24</span>.)</li>
+            <li><strong>Half-Integer Value:</strong> <span class="m">Γ(<span class="frac"><span class="n">1</span><span class="d">2</span></span>) = √π ≈ 1.772</span>.</li>
+            <li><strong>Scaling Formula:</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> e⁻ᵏˣ xⁿ⁻¹ dx = <span class="frac"><span class="n">Γ(n)</span><span class="d">kⁿ</span></span></span> (proved by substituting <span class="m">t = kx</span>).</li>
+          </ol>
+        </div>
+
+        <!-- Proofs of Gamma properties -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">Tutorial Q3 &amp; PDF 1 p.101</span><strong>Prove <span class="m">Γ(1) = 1</span>, <span class="m">Γ(n + 1) = n Γ(n)</span>, and <span class="m">Γ(1/2) = √π</span></strong></div>
+          </div>
+          <div class="example-problem">Let us prove all three essential Gamma facts one tiny step at a time.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Proof 1: Show Γ(1) = 1</div>
+              <p>Plug <span class="m">n = 1</span> into <span class="m">Γ(n) = ∫₀^∞ e⁻ˣ xⁿ⁻¹ dx</span>: the exponent is <span class="m">1 − 1 = 0</span>, and <span class="m">x⁰ = 1</span>.</p>
+              <p>So <span class="m">Γ(1) = <span class="op"><span class="op-main">lim</span><span class="op-sub">b→∞</span></span> <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>0</span></span></span> e⁻ˣ dx = <span class="op"><span class="op-main">lim</span><span class="op-sub">b→∞</span></span> [−e⁻ˣ]₀ᵇ = <span class="op"><span class="op-main">lim</span><span class="op-sub">b→∞</span></span> (−e⁻ᵇ − (−e⁰)) = 0 + 1 = <strong>1</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Proof 2: Prove Γ(n + 1) = n Γ(n) by Integration by Parts</div>
+              <div class="step-why">Why: Replacing n by (n + 1) raises the power of t from tⁿ⁻¹ to tⁿ. Integration by parts lowers the power of t by differentiating it!</div>
+              <p>Start with <span class="m">Γ(n + 1) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> tⁿ e⁻ᵗ dt</span>.</p>
+              <p>Choose <span class="m">u = tⁿ ⇒ du = n tⁿ⁻¹ dt</span>, and <span class="m">dv = e⁻ᵗ dt ⇒ v = −e⁻ᵗ</span>.</p>
+              <p>Apply <span class="m">∫ u dv = [uv]₀^∞ − ∫ v du</span>:</p>
+              <p><span class="m">Γ(n + 1) = [−tⁿ e⁻ᵗ]₀^∞ − <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> (−e⁻ᵗ)(n tⁿ⁻¹ dt)</span>.</p>
+              <p>Check the boundary <span class="m">[−tⁿ e⁻ᵗ]₀^∞</span>: at <span class="m">t = 0</span>, since <span class="m">n &gt; 0</span>, <span class="m">0ⁿ e⁰ = 0</span>. As <span class="m">t → ∞</span>, <span class="m">e⁻ᵗ</span> shrinks faster than any power <span class="m">tⁿ</span> grows, so <span class="m">tⁿ/eᵗ → 0</span> (by repeated L’Hospital’s rule). Thus the boundary is <span class="m">0 − 0 = 0</span>.</p>
+              <p>In the remaining integral, minus times minus makes plus, and constant <span class="m">n</span> pulls outside: <span class="m">0 + n <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> tⁿ⁻¹ e⁻ᵗ dt = <strong>n Γ(n)</strong></span>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Proof 3: Show Γ(1/2) = √π</div>
+              <p>Plug <span class="m">n = 1/2</span> into definition: exponent <span class="m">1/2 − 1 = −1/2</span>, so <span class="m">Γ(1/2) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> e⁻ˣ x⁻¹/² dx</span>.</p>
+              <p>Substitute <span class="m">x = t²</span> so <span class="m">x⁻¹/² = (t²)⁻¹/² = t⁻¹</span> and <span class="m">dx = 2t dt</span>. Limits remain <span class="m">0</span> to <span class="m">∞</span>.</p>
+              <p>Notice <span class="m">t⁻¹ · 2t = 2</span>! So <span class="m">Γ(1/2) = 2 <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> e⁻ᵗ² dt</span>.</p>
+              <p>Using the famous Gaussian integral <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> e⁻ᵗ² dt = <span class="frac"><span class="n">√π</span><span class="d">2</span></span></span>, multiply by 2: <span class="m">2 × <span class="frac"><span class="n">√π</span><span class="d">2</span></span> = <strong>√π</strong></span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solved Gamma Problems -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">Tutorial Q6, Q18 &amp; Practice Q1</span><strong>Evaluate <span class="m">Γ(5/2)</span>, <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> x³ e⁻ˣ dx</span>, and <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> ⁴√x e⁻√ˣ dx</span></strong></div>
+          </div>
+          <div class="example-problem">Step-by-step evaluation using the Reduction Formula <span class="m">Γ(n + 1) = n Γ(n)</span>.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Problem (a): Evaluate Γ(5/2) (Tutorial Q6)</div>
+              <div class="step-why">Why: Subtract 1 repeatedly using Γ(inside) = (inside − 1) × Γ(inside − 1) until we reach Γ(1/2)!</div>
+              <p>First peel off 1 from <span class="m">5/2</span>: <span class="m">5/2 − 1 = 5/2 − 2/2 = 3/2</span>. So <span class="m">Γ(<span class="frac"><span class="n">5</span><span class="d">2</span></span>) = <span class="frac"><span class="n">3</span><span class="d">2</span></span> Γ(<span class="frac"><span class="n">3</span><span class="d">2</span></span>)</span>.</p>
+              <p>Next peel off 1 from <span class="m">3/2</span>: <span class="m">3/2 − 1 = 1/2</span>. So <span class="m">Γ(<span class="frac"><span class="n">3</span><span class="d">2</span></span>) = <span class="frac"><span class="n">1</span><span class="d">2</span></span> Γ(<span class="frac"><span class="n">1</span><span class="d">2</span></span>) = <span class="frac"><span class="n">√π</span><span class="d">2</span></span></span>.</p>
+              <p>Multiply: <span class="m">Γ(<span class="frac"><span class="n">5</span><span class="d">2</span></span>) = <span class="frac"><span class="n">3</span><span class="d">2</span></span> × <span class="frac"><span class="n">√π</span><span class="d">2</span></span> = <strong><span class="frac"><span class="n">3√π</span><span class="d">4</span></span></strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Problem (b): Evaluate ∫₀^∞ x³ e⁻ˣ dx (Tutorial Q18)</div>
+              <p>Match with <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> xⁿ⁻¹ e⁻ˣ dx = Γ(n)</span>. Here <span class="m">n − 1 = 3</span>, so add 1 to both sides: <span class="m">n = 3 + 1 = 4</span>.</p>
+              <p>Therefore the integral equals <span class="m">Γ(4) = 3! = 3 × 2 × 1 = <strong>6</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Problem (c): Evaluate ∫₀^∞ ⁴√x e⁻√ˣ dx (PDF 1 p. 108 Practice Q1)</div>
+              <div class="step-why">Why: The Gamma integral wants e⁻ᵗ (just a single letter in the exponent!), NOT e⁻√ˣ. So substitute t = √x!</div>
+              <p>Let <span class="m">t = √x = x¹/²</span>, which means squaring both sides gives <span class="m">x = t²</span>.</p>
+              <p>Differentiate <span class="m">x = t²</span>: <span class="m">dx = 2t dt</span>. Also <span class="m">⁴√x = x¹/⁴ = (t²)¹/⁴ = t²/⁴ = t¹/²</span>.</p>
+              <p>Limits: at <span class="m">x = 0</span>, <span class="m">t = 0</span>; as <span class="m">x → ∞</span>, <span class="m">t → ∞</span>.</p>
+              <p>Substitute everything: <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> t¹/² · e⁻ᵗ · (2t dt) = 2 <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> t^(1/2 + 1) e⁻ᵗ dt = 2 <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>∞</span><span>0</span></span></span> t³/² e⁻ᵗ dt</span>.</p>
+              <p>Match <span class="m">n − 1 = 3/2 ⇒ n = 3/2 + 1 = 5/2</span>. So the integral is <span class="m">2 Γ(5/2) = 2 × <span class="frac"><span class="n">3√π</span><span class="d">4</span></span> = <strong><span class="frac"><span class="n">3√π</span><span class="d">2</span></span></strong></span>!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.6 Beta Function -->
+      <section class="lesson-section" id="beta">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 1.6</span>
+            <h2>The Beta Function <span class="m">B(m, n)</span> &amp; Its Properties</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u1-l6" /> Understood</label>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">📜 Definition &amp; 5 Essential Properties (PDF 1 p. 102–103 &amp; Tutorial Q9, Q21, Q23)</div>
+          <div class="mb"><strong>Definition:</strong> &nbsp; B(m, n) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> xᵐ⁻¹ (1 − x)ⁿ⁻¹ dx &nbsp;&nbsp;(for m &gt; 0, n &gt; 0)</div>
+          <ol>
+            <li><strong>Symmetry Property (Q21):</strong> <span class="m">B(m, n) = B(n, m)</span>.</li>
+            <li><strong>Trigonometric Form:</strong> <span class="m">B(m, n) = 2 <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>π/2</span><span>0</span></span></span> sin²ᵐ⁻¹θ cos²ⁿ⁻¹θ dθ</span>.</li>
+            <li><strong>Addition Property:</strong> <span class="m">B(m, n) = B(m + 1, n) + B(m, n + 1)</span>.</li>
+            <li><strong>Relation Between Beta &amp; Gamma (Q9):</strong> <span class="m">B(m, n) = <span class="frac"><span class="n">Γ(m) Γ(n)</span><span class="d">Γ(m + n)</span></span></span>.</li>
+            <li><strong>Shortcut for Sine–Cosine Integrals:</strong>
+              <div class="mb"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>π/2</span><span>0</span></span></span> cosᵐθ sinⁿθ dθ = <span class="frac"><span class="n">1</span><span class="d">2</span></span> B(<span class="frac"><span class="n">m+1</span><span class="d">2</span></span>, <span class="frac"><span class="n">n+1</span><span class="d">2</span></span>) = <span class="frac"><span class="n">Γ(<span class="frac"><span class="n">m+1</span><span class="d">2</span></span>) Γ(<span class="frac"><span class="n">n+1</span><span class="d">2</span></span>)</span><span class="d">2 Γ(<span class="frac"><span class="n">m+n+2</span><span class="d">2</span></span>)</span></span></div>
+            </li>
+            <li><strong>Euler’s Reflection Formula (Q23):</strong> <span class="m">Γ(n) Γ(1 − n) = <span class="frac"><span class="n">π</span><span class="d">sin(nπ)</span></span></span> for <span class="m">0 &lt; n &lt; 1</span>. (For <span class="m">n = 1/2</span>, this checks <span class="m">[Γ(1/2)]² = π/sin(π/2) = π ⇒ Γ(1/2) = √π</span>!)</li>
+          </ol>
+        </div>
+
+        <!-- Proofs of Symmetry & Trig form -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">Tutorial Q21 + Trig Derivation</span><strong>Prove Symmetry <span class="m">B(m, n) = B(n, m)</span> &amp; Trig Form</strong></div>
+          </div>
+          <div class="example-problem">Where do the Beta symmetry and trigonometric formulas come from?</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Proof 1: Symmetry B(m, n) = B(n, m)</div>
+              <p>Start from <span class="m">B(m, n) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> tᵐ⁻¹(1 − t)ⁿ⁻¹ dt</span>.</p>
+              <p>Substitute <span class="m">t = 1 − u</span>. Then <span class="m">1 − t = 1 − (1 − u) = u</span>, and differentiating gives <span class="m">dt = −du</span>.</p>
+              <p>Limits change: when <span class="m">t = 0</span>, <span class="m">u = 1 − 0 = 1</span>; when <span class="m">t = 1</span>, <span class="m">u = 1 − 1 = 0</span>.</p>
+              <p>Substitute: <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>0</span><span>1</span></span></span> (1 − u)ᵐ⁻¹ uⁿ⁻¹ (−du)</span>. Use the minus sign to flip the limits <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>0</span><span>1</span></span></span> → +<span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span></span>:</p>
+              <p><span class="m">= <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> uⁿ⁻¹(1 − u)ᵐ⁻¹ du = <strong>B(n, m)</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Proof 2: Trigonometric Form of B(m, n)</div>
+              <div class="step-why">Why: Because sin²θ + cos²θ = 1, setting x = sin²θ turns (1 − x) smoothly into cos²θ!</div>
+              <p>Let <span class="m">x = sin²θ</span>. Then <span class="m">1 − x = 1 − sin²θ = cos²θ</span>, and by Chain Rule, <span class="m">dx = 2 sinθ cosθ dθ</span>.</p>
+              <p>Limits: at <span class="m">x = 0</span>, <span class="m">sin θ = 0 ⇒ θ = 0</span>; at <span class="m">x = 1</span>, <span class="m">sin θ = 1 ⇒ θ = π/2</span>.</p>
+              <p>Plug into <span class="m">B(m, n)</span>: <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>π/2</span><span>0</span></span></span> (sin²θ)ᵐ⁻¹ (cos²θ)ⁿ⁻¹ (2 sinθ cosθ dθ)</span></p>
+              <p>Multiply powers: <span class="m">(sin θ)^(2m − 2 + 1) = sin²ᵐ⁻¹θ</span> and <span class="m">(cos θ)^(2n − 2 + 1) = cos²ⁿ⁻¹θ</span>. Pull out the 2:</p>
+              <p><span class="m">B(m, n) = 2 <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>π/2</span><span>0</span></span></span> sin²ᵐ⁻¹θ cos²ⁿ⁻¹θ dθ</span>. Setting <span class="m">2m − 1 = p, 2n − 1 = q</span> gives the shortcut formula!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solved Beta Problems -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">Tutorial Q12, Q16, Q26 &amp; PDF 1 pp.104–107</span><strong>University Solved Problems Using Beta &amp; Gamma</strong></div>
+          </div>
+          <div class="example-problem">
+            Solve step-by-step:
+            <strong>(a)</strong> <span class="m">B(3, 4)</span> &amp; <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> x⁴(1 − x)³ dx</span> &nbsp;|&nbsp;
+            <strong>(b)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>π/2</span><span>0</span></span></span> sin³x cos⁵/²x dx</span> &nbsp;|&nbsp;
+            <strong>(c)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>π/2</span><span>0</span></span></span> sin⁴θ cos⁶θ dθ</span> &nbsp;|&nbsp;
+            <strong>(d)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>π/2</span><span>0</span></span></span> (√tanθ + √secθ) dθ</span> &nbsp;|&nbsp;
+            <strong>(e)</strong> <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> x³/² (1 − x¹/²)¹/² dx</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Problem (a): Evaluate B(3, 4) and ∫₀¹ x⁴(1 − x)³ dx (Q12 &amp; Q16)</div>
+              <p>For <span class="m">B(3, 4)</span>: use <span class="m">B(m, n) = <span class="frac"><span class="n">Γ(m)Γ(n)</span><span class="d">Γ(m+n)</span></span> = <span class="frac"><span class="n">Γ(3)Γ(4)</span><span class="d">Γ(7)</span></span></span>.</p>
+              <p>Remember <span class="m">Γ(k) = (k − 1)!</span>, so <span class="m">Γ(3) = 2! = 2</span>, <span class="m">Γ(4) = 3! = 6</span>, <span class="m">Γ(7) = 6! = 720</span>.</p>
+              <p>Multiply and simplify: <span class="m"><span class="frac"><span class="n">2 × 6</span><span class="d">720</span></span> = <span class="frac"><span class="n">12</span><span class="d">720</span></span> = <strong><span class="frac"><span class="n">1</span><span class="d">60</span></span></strong></span> (since <span class="m">720 ÷ 12 = 60</span>).</p>
+              <p>For <span class="m">∫₀¹ x⁴(1 − x)³ dx</span>: match <span class="m">m − 1 = 4 ⇒ m = 5</span> and <span class="m">n − 1 = 3 ⇒ n = 4</span>, so it equals <span class="m">B(5, 4)</span>.</p>
+              <p><span class="m">B(5, 4) = <span class="frac"><span class="n">Γ(5)Γ(4)</span><span class="d">Γ(9)</span></span> = <span class="frac"><span class="n">4! · 3!</span><span class="d">8!</span></span> = <span class="frac"><span class="n">24 × 6</span><span class="d">8 × 7 × 6 × 5 × 4!</span></span> = <span class="frac"><span class="n">6</span><span class="d">8 × 7 × 6 × 5</span></span> = <span class="frac"><span class="n">1</span><span class="d">8 × 7 × 5</span></span> = <strong><span class="frac"><span class="n">1</span><span class="d">280</span></span></strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Problem (b): Evaluate ∫₀^(π/2) sin³x cos^(5/2)x dx (PDF 1 p. 104)</div>
+              <p>Here cosine power <span class="m">m = 5/2</span> and sine power <span class="m">n = 3</span>. Plug into the shortcut:</p>
+              <p>Top 1: <span class="m"><span class="frac"><span class="n">5/2 + 1</span><span class="d">2</span></span> = <span class="frac"><span class="n">7/2</span><span class="d">2</span></span> = <span class="frac"><span class="n">7</span><span class="d">4</span></span></span>. Top 2: <span class="m"><span class="frac"><span class="n">3 + 1</span><span class="d">2</span></span> = <span class="frac"><span class="n">4</span><span class="d">2</span></span> = 2</span>. Bottom: <span class="m"><span class="frac"><span class="n">5/2 + 3 + 2</span><span class="d">2</span></span> = <span class="frac"><span class="n">5/2 + 5</span><span class="d">2</span></span> = <span class="frac"><span class="n">15/2</span><span class="d">2</span></span> = <span class="frac"><span class="n">15</span><span class="d">4</span></span></span>.</p>
+              <p>Integral = <span class="m"><span class="frac"><span class="n">Γ(7/4) Γ(2)</span><span class="d">2 Γ(15/4)</span></span></span>. We know <span class="m">Γ(2) = 1! = 1</span>.</p>
+              <p>Now reduce <span class="m">Γ(15/4)</span> until we see <span class="m">Γ(7/4)</span> so they cancel! <span class="m">15/4 − 1 = 11/4</span>, and <span class="m">11/4 − 1 = 7/4</span>. Thus <span class="m">Γ(15/4) = <span class="frac"><span class="n">11</span><span class="d">4</span></span> · <span class="frac"><span class="n">7</span><span class="d">4</span></span> Γ(7/4)</span>.</p>
+              <p>Cancel <span class="m">Γ(7/4)</span> top and bottom: <span class="m"><span class="frac"><span class="n">1</span><span class="d">2 × (11/4) × (7/4)</span></span> = <span class="frac"><span class="n">1</span><span class="d">154/16</span></span> = <span class="frac"><span class="n">16</span><span class="d">154</span></span> = <strong><span class="frac"><span class="n">8</span><span class="d">77</span></span></strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Problem (c): Evaluate ∫₀^(π/2) sin⁴θ cos⁶θ dθ (Tutorial Q26)</div>
+              <p>Here cosine power <span class="m">m = 6</span>, sine power <span class="m">n = 4</span>. So <span class="m"><span class="frac"><span class="n">6+1</span><span class="d">2</span></span> = <span class="frac"><span class="n">7</span><span class="d">2</span></span></span>, <span class="m"><span class="frac"><span class="n">4+1</span><span class="d">2</span></span> = <span class="frac"><span class="n">5</span><span class="d">2</span></span></span>, and <span class="m"><span class="frac"><span class="n">6+4+2</span><span class="d">2</span></span> = 6</span>.</p>
+              <p>Integral = <span class="m"><span class="frac"><span class="n">Γ(7/2) Γ(5/2)</span><span class="d">2 Γ(6)</span></span></span>.</p>
+              <p>We computed <span class="m">Γ(5/2) = <span class="frac"><span class="n">3√π</span><span class="d">4</span></span></span>; <span class="m">Γ(7/2) = <span class="frac"><span class="n">5</span><span class="d">2</span></span> Γ(5/2) = <span class="frac"><span class="n">15√π</span><span class="d">8</span></span></span>; and <span class="m">Γ(6) = 5! = 120</span>.</p>
+              <p>Numerator: <span class="m"><span class="frac"><span class="n">15√π</span><span class="d">8</span></span> × <span class="frac"><span class="n">3√π</span><span class="d">4</span></span> = <span class="frac"><span class="n">45π</span><span class="d">32</span></span></span> (since <span class="m">√π · √π = π</span>). Denominator: <span class="m">2 × 120 = 240</span>.</p>
+              <p>Divide: <span class="m"><span class="frac"><span class="n">45π</span><span class="d">32 × 240</span></span></span>. Divide 45 and 240 by 15: <span class="m">45 ÷ 15 = 3</span>, <span class="m">240 ÷ 15 = 16</span>. Multiply <span class="m">32 × 16 = 512</span> ⇒ <strong><span class="frac"><span class="n">3π</span><span class="d">512</span></span></strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Problem (d): Evaluate ∫₀^(π/2) (√tanθ + √secθ) dθ (PDF 1 p. 105)</div>
+              <p>Rewrite in terms of sine and cosine: <span class="m">√tanθ = (<span class="frac"><span class="n">sinθ</span><span class="d">cosθ</span></span>)¹/² = sin¹/²θ cos⁻¹/²θ</span>, and <span class="m">√secθ = (<span class="frac"><span class="n">1</span><span class="d">cosθ</span></span>)¹/² = cos⁻¹/²θ · sin⁰θ</span>.</p>
+              <p>First integral (<span class="m">m = −1/2, n = 1/2</span>): <span class="m"><span class="frac"><span class="n">Γ(1/4) Γ(3/4)</span><span class="d">2 Γ(1)</span></span> = <span class="frac"><span class="n">1</span><span class="d">2</span></span> Γ(<span class="frac"><span class="n">1</span><span class="d">4</span></span>) Γ(<span class="frac"><span class="n">3</span><span class="d">4</span></span>)</span>.</p>
+              <p>Second integral (<span class="m">m = −1/2, n = 0</span>): <span class="m"><span class="frac"><span class="n">Γ(1/4) Γ(1/2)</span><span class="d">2 Γ(3/4)</span></span> = <span class="frac"><span class="n">1</span><span class="d">2</span></span> Γ(<span class="frac"><span class="n">1</span><span class="d">4</span></span>) <span class="frac"><span class="n">√π</span><span class="d">Γ(3/4)</span></span></span>.</p>
+              <p>Factor out <span class="m"><span class="frac"><span class="n">1</span><span class="d">2</span></span> Γ(<span class="frac"><span class="n">1</span><span class="d">4</span></span>)</span>: <strong><span class="m"><span class="frac"><span class="n">1</span><span class="d">2</span></span> Γ(<span class="frac"><span class="n">1</span><span class="d">4</span></span>) [ Γ(<span class="frac"><span class="n">3</span><span class="d">4</span></span>) + <span class="frac"><span class="n">√π</span><span class="d">Γ(3/4)</span></span> ]</span></strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Problem (e): Evaluate ∫₀¹ x³/² (1 − x¹/²)¹/² dx (PDF 1 p. 107)</div>
+              <div class="step-why">Why: Beta wants (1 − t) inside the parenthesis, NOT (1 − x¹/²)! So substitute t = x¹/².</div>
+              <p>Let <span class="m">t = x¹/² ⇒ x = t² ⇒ dx = 2t dt</span>. Limits stay <span class="m">0</span> to <span class="m">1</span>.</p>
+              <p>Then <span class="m">x³/² = (t²)³/² = t³</span>. Plug in: <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> t³ (1 − t)¹/² (2t dt) = 2 <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span> t⁴ (1 − t)¹/² dt</span>.</p>
+              <p>Match <span class="m">m − 1 = 4 ⇒ m = 5</span>, and <span class="m">n − 1 = 1/2 ⇒ n = 3/2</span>. So integral = <span class="m">2 B(5, 3/2) = <span class="frac"><span class="n">2 Γ(5) Γ(3/2)</span><span class="d">Γ(5 + 3/2)</span></span></span>.</p>
+              <p>Here <span class="m">Γ(5) = 4! = 24</span>, so top is <span class="m">2 × 24 × Γ(3/2) = 48 Γ(3/2)</span>. Bottom is <span class="m">Γ(13/2)</span>.</p>
+              <p>Peel down <span class="m">13/2</span>: <span class="m"><span class="frac"><span class="n">11</span><span class="d">2</span></span> · <span class="frac"><span class="n">9</span><span class="d">2</span></span> · <span class="frac"><span class="n">7</span><span class="d">2</span></span> · <span class="frac"><span class="n">5</span><span class="d">2</span></span> · <span class="frac"><span class="n">3</span><span class="d">2</span></span> Γ(<span class="frac"><span class="n">3</span><span class="d">2</span></span>)</span>.</p>
+              <p>Cancel <span class="m">Γ(3/2)</span>! Bottom fraction is <span class="m"><span class="frac"><span class="n">11 × 9 × 7 × 5 × 3</span><span class="d">32</span></span> = <span class="frac"><span class="n">10395</span><span class="d">32</span></span></span>.</p>
+              <p>Divide 48 by <span class="m">10395/32</span>: <span class="m"><span class="frac"><span class="n">48 × 32</span><span class="d">10395</span></span> = <span class="frac"><span class="n">1536</span><span class="d">10395</span></span></span>. Divide top &amp; bottom by 3 (<span class="m">48 ÷ 3 = 16, 10395 ÷ 3 = 3465</span>): <span class="m"><span class="frac"><span class="n">16 × 32</span><span class="d">3465</span></span> = <strong><span class="frac"><span class="n">512</span><span class="d">3465</span></span></strong></span>!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.7 Interactive Explorer & Quiz -->
+      <section class="lesson-section" id="u1-lab">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Interactive Lab &amp; Practice</span>
+            <h2>Explore <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>1</span></span></span> <span class="frac"><span class="n">1</span><span class="d">xᵖ</span></span> dx</span> Live &amp; Check Understanding</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u1-l7" /> Understood</label>
+        </div>
+
+        <div class="lab-card">
+          <div class="box-title" style="color:var(--primary);">🔬 Interactive Improper Integral Lab: Watch When Area Stabilizes vs Explodes</div>
+          <p style="margin-top:0; font-size:0.93rem;">Move the power <span class="m">p</span> slider across <span class="m">p = 1.0</span> and stretch the right wall <span class="m">b</span> to see why <span class="m">p &gt; 1</span> converges while <span class="m">p ≤ 1</span> diverges!</p>
+          <div class="lab-grid">
+            <div>
+              <label for="lab-u1-p"><strong>Power <span class="m">p</span>:</strong> <span id="lab-u1-pval">2.0</span></label><br>
+              <input type="range" id="lab-u1-p" min="0.5" max="3.0" step="0.1" value="2.0" style="width:100%;" />
+            </div>
+            <div>
+              <label for="lab-u1-b"><strong>Upper Wall <span class="m">b</span>:</strong> <span id="lab-u1-bval">100</span></label><br>
+              <input type="range" id="lab-u1-b" min="10" max="10000" step="10" value="100" style="width:100%;" />
+            </div>
+          </div>
+          <div id="lab-u1-out" class="box box-calc" style="margin-top:0.9rem; margin-bottom:0;"></div>
+        </div>
+
+        <div class="box box-exam" style="margin-bottom:1.25rem;">
+          <div class="box-title">🎯 Exam Preparation &amp; Quick Rules for Unit 1</div>
+          <ul>
+            <li><strong>Type I vs Type II p-Test:</strong> From <span class="m">1</span> to <span class="m">∞</span>, <span class="m">1/x<sup>p</sup></span> converges when <span class="m">p &gt; 1</span>. From <span class="m">0</span> to <span class="m">1</span>, <span class="m">1/x<sup>p</sup></span> converges when <span class="m">p &lt; 1</span>!</li>
+            <li><strong>Watch the inside of [a, b]:</strong> Always check whether the denominator turns zero at ANY point inside <span class="m">[a, b]</span> before integrating!</li>
+            <li><strong>Gamma shift by 1:</strong> Power <span class="m">x<sup>k</sup></span> inside <span class="m">∫<sub>0</sub><sup>∞</sup> x<sup>k</sup> e<sup>−x</sup> dx</span> gives <span class="m">Γ(k + 1) = k!</span> (e.g., <span class="m">x<sup>3</sup></span> gives <span class="m">Γ(4) = 3! = 6</span>).</li>
+            <li><strong>Beta powers shift by 1:</strong> <span class="m">∫<sub>0</sub><sup>1</sup> x<sup>a</sup>(1−x)<sup>b</sup> dx = B(a + 1, b + 1)</span>!</li>
+          </ul>
+        </div>
+
+        <div class="quiz-card">
+          <p><strong>1. Why is <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>3</span><span>0</span></span></span> <span class="frac"><span class="n">1</span><span class="d">x − 1</span></span> dx</span> an improper integral?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-correct="false" data-reason="0 and 3 are finite, so it is not Type I. Look inside the interval [0, 3]!">Because the limits 0 and 3 are infinite.</button>
+            <button type="button" class="quiz-opt" data-correct="true" data-reason="At x = 1 (which lies inside [0, 3]), the denominator x − 1 becomes 0, making the integrand blow up to ±∞ (Type II).">Because x = 1 lies inside [0, 3] and causes division by zero (Type II).</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="box box-exam" style="margin-bottom:1.25rem;">
+          <div class="box-title">🎯 Exam Preparation &amp; Quick Rules for Unit 1</div>
+          <ul>
+            <li><strong>Type I vs Type II p-Test:</strong> From <span class="m">1</span> to <span class="m">∞</span>, <span class="m">1/x<sup>p</sup></span> converges when <span class="m">p &gt; 1</span>. From <span class="m">0</span> to <span class="m">1</span>, <span class="m">1/x<sup>p</sup></span> converges when <span class="m">p &lt; 1</span>!</li>
+            <li><strong>Watch the inside of [a, b]:</strong> Always check whether the denominator turns zero at ANY point inside <span class="m">[a, b]</span> before integrating!</li>
+            <li><strong>Gamma shift by 1:</strong> Power <span class="m">x<sup>k</sup></span> inside <span class="m">∫<sub>0</sub><sup>∞</sup> x<sup>k</sup> e<sup>−x</sup> dx</span> gives <span class="m">Γ(k + 1) = k!</span> (e.g., <span class="m">x<sup>3</sup></span> gives <span class="m">Γ(4) = 3! = 6</span>).</li>
+            <li><strong>Beta powers shift by 1:</strong> <span class="m">∫<sub>0</sub><sup>1</sup> x<sup>a</sup>(1−x)<sup>b</sup> dx = B(a + 1, b + 1)</span>!</li>
+          </ul>
+        </div>
+
+        <div class="quiz-card">
+          <p><strong>2. What is the exact value of <span class="m">Γ(5)</span>?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-correct="true" data-reason="For whole numbers n, Γ(n) = (n − 1)!. So Γ(5) = 4! = 4 × 3 × 2 × 1 = 24.">24 (because Γ(5) = 4!)</button>
+            <button type="button" class="quiz-opt" data-correct="false" data-reason="Remember the shift by 1 in Γ(n) = (n − 1)! Check Proof 2 again: Γ(n + 1) = n! so Γ(5) = 4!.">120 (because 5! = 120)</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <div class="unit-footer-nav">
+        <a href="chapter0.html" class="btn">← Previous: Chapter 0 (Foundations)</a>
+        <a href="unit2.html" class="btn btn-primary">Next: Unit 2 — Infinite Sequence &amp; Series →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    IC Notes · Unit 1: Improper Integrals, Beta &amp; Gamma Functions
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

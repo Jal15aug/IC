@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 5: Matrices — IC Notes 2.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-unit="unit5">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">∫</span>
+        <span>IC Notes 2.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Unit Navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="chapter0.html" class="nav-pill">Ch 0</a>
+        <a href="unit1.html" class="nav-pill">Unit 1</a>
+        <a href="unit2.html" class="nav-pill">Unit 2</a>
+        <a href="unit3.html" class="nav-pill">Unit 3</a>
+        <a href="unit4.html" class="nav-pill">Unit 4</a>
+        <a href="unit5.html" class="nav-pill active">Unit 5</a>
+        <a href="tutorials.html" class="nav-pill">📝 Tutorials</a>
+        <a href="formulas.html" class="nav-pill">📐 Formulas</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-syllabus btn-sm" data-open-syllabus>📋 Syllabus</button>
+        <button type="button" class="btn icon-btn" data-theme-toggle aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="unit-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Unit 5 · 8 Hours · 15%</div>
+      <ul class="toc-list">
+        <li><a href="#u5-zero">5.0 Zero-Knowledge Start &amp; Symbols</a></li>
+        <li><a href="#mat-basics">5.1 Matrix Types, Trace &amp; Determinants</a></li>
+        <li><a href="#echelon-rank">5.2 Row Echelon Form (REF/RREF) &amp; Rank</a></li>
+        <li><a href="#inverse-gj">5.3 Gauss-Jordan Matrix Inverse</a></li>
+        <li><a href="#linear-systems">5.4 Linear Systems &amp; Consistency (AX=B)</a></li>
+        <li><a href="#cayley-hamilton">5.5 Cayley-Hamilton Theorem</a></li>
+        <li><a href="#eigenvectors">5.6 Eigenvalues, Eigenvectors &amp; Rules</a></li>
+        <li><a href="#diagonalization">5.7 Diagonalization &amp; Powers (A¹³)</a></li>
+        <li><a href="#u5-lab">5.8 Interactive 2×2 Eigen Lab &amp; Quiz</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div style="font-size:0.82rem; font-weight:700;" id="unit-progress-label">0 of 9 lessons understood (0%)</div>
+        <div class="progress-track"><div class="progress-fill" id="unit-progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="unit-hero">
+        <span class="badge">Unit 5 · 8 Hours · 15% Weightage</span>
+        <h1>Matrices, Systems of Equations &amp; Eigenvalues</h1>
+        <p style="margin:0; color:var(--text-muted);">
+          What is a matrix really? It is just a neat grid of numbers arranged in horizontal rows and vertical columns. We start from scratch: how row operations solve equations without rewriting <span class="m">x, y, z</span>, why pivots count independent equations (Rank), how to invert matrices without skipping a single fraction, and how eigenvalues let us compute <span class="m">A<sup>13</sup></span> quickly.
+        </p>
+      </section>
+
+      <div class="unit-toolbar">
+        <input type="search" id="unit-search" class="search-input" placeholder="Search Unit 5 (e.g., Rank, Echelon, Inverse, Cayley, Eigenvalue, Diagonalize)..." />
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="tut-unit5.html" class="btn btn-primary btn-sm">📝 Unit 5 Tutorial + Extra (30 Qs) →</a>
+          <a href="chapter0.html" class="btn btn-sm">Need fraction or sign rules? Visit Ch 0</a>
+        </div>
+      </div>
+
+      <!-- 5.0 Foundation -->
+      <section class="lesson-section" id="u5-zero">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 5.0 · Zero-Knowledge Foundation</span>
+            <h2>From Algebra Equations to Number Tables</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u5-l0" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 How a Table Replaces Repeated Writing of x, y, z</div>
+          <p>Suppose you have two equations: <span class="m">2x + 3y = 8</span> and <span class="m">x − y = −1</span>. Notice we waste ink writing <span class="m">x</span>, <span class="m">y</span>, and <span class="m">=</span> in every line. If we agree that Column 1 holds <span class="m">x</span>-numbers, Column 2 holds <span class="m">y</span>-numbers, and the column after the dashed line holds right-hand answers, we pack the whole puzzle into one <strong>Augmented Matrix</strong>:</p>
+          <div class="mb">
+            <span class="mat-sq mat-box">
+              <span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">3</span><span class="mat-cell aug-cell">8</span></span>
+              <span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">−1</span><span class="mat-cell aug-cell">−1</span></span>
+            </span>
+          </div>
+          <p>Just like solving normal algebra equations, ONLY three <strong>Elementary Row Operations (EROs)</strong> keep the answers identical:</p>
+          <ol>
+            <li><strong>Swap two rows</strong> (<span class="m">R<sub>1</sub> ↔ R<sub>2</sub></span>) — changing the order equations are listed changes nothing!</li>
+            <li><strong>Multiply a whole row</strong> by any non-zero number (<span class="m">R<sub>2</sub> → 3R<sub>2</sub></span>) — multiplying both sides of an equation keeps it balanced!</li>
+            <li><strong>Replace a row</strong> by adding a multiple of another row (<span class="m">R<sub>2</sub> → R<sub>2</sub> − 2R<sub>1</sub></span>) — subtracting equal quantities keeps equations true!</li>
+          </ol>
+        </div>
+
+        <div class="box box-sym">
+          <div class="box-title">🔎 Unit 5 Symbol Decoder — Every Mark Explained</div>
+          <div class="sym-grid">
+            <div class="sym-item"><span class="sym-glyph">a<sub>ij</sub> &nbsp;(m×n)</span><strong>Address &amp; Size:</strong> Entry sitting in Row <span class="m">i</span> (horizontal), Column <span class="m">j</span> (vertical). Always <strong>Rows first, Columns second!</strong></div>
+            <div class="sym-item"><span class="sym-glyph">I<sub>n</sub></span><strong>Identity Matrix:</strong> Square matrix with <span class="m">1</span>s down the main diagonal and <span class="m">0</span>s everywhere else (acts like number 1 in multiplication!).</div>
+            <div class="sym-item"><span class="sym-glyph">A<sup>T</sup></span><strong>Transpose:</strong> Flip rows into columns (Row 1 becomes Column 1).</div>
+            <div class="sym-item"><span class="sym-glyph">|A| = det(A)</span><strong>Determinant:</strong> One number measuring stretch; if <span class="m">|A| = 0</span>, the matrix has NO inverse!</div>
+            <div class="sym-item"><span class="sym-glyph">ρ(A)</span><strong>Rank (Greek rho):</strong> True count of independent nonzero rows left after staircase row reduction.</div>
+            <div class="sym-item"><span class="sym-glyph">tr(A)</span><strong>Trace:</strong> Sum of the main diagonal entries top-left to bottom-right (<span class="m">a<sub>11</sub> + a<sub>22</sub> + a<sub>33</sub></span>).</div>
+            <div class="sym-item"><span class="sym-glyph">λ &nbsp;(lambda)</span><strong>Eigenvalue:</strong> Special stretch number solving <span class="m">|A − λI| = 0</span>.</div>
+            <div class="sym-item"><span class="sym-glyph">P<sup>−1</sup> A P = D</span><strong>Diagonalization:</strong> Changing coordinate axes using eigenvector columns <span class="m">P</span> to turn <span class="m">A</span> into a diagonal matrix <span class="m">D</span>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.1 Matrix Basics -->
+      <section class="lesson-section" id="mat-basics">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 5.1 · Matrix Arithmetic, Types &amp; Determinants</span>
+            <h2>Matrix Multiplication &amp; Determinant Calculation</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u5-l1" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 How Matrix Multiplication AB Works ("Row Across × Column Down")</div>
+          <p>To multiply <span class="m">A</span> (size <span class="m">m × p</span>) by <span class="m">B</span> (size <span class="m">p × n</span>), the inner numbers must match (<span class="m">p = p</span>). Entry <span class="m">(i, j)</span> multiplies each number in <strong>Row <span class="m">i</span> of <span class="m">A</span></strong> by the matching number down <strong>Column <span class="m">j</span> of <span class="m">B</span></strong> and adds the products together! Remember <span class="m">AB ≠ BA</span> in general.</p>
+          <p><strong>Key Square Types:</strong> Symmetric (<span class="m">A<sup>T</sup> = A</span>), Skew-symmetric (<span class="m">A<sup>T</sup> = −A</span>, diagonal entries are 0), Orthogonal (<span class="m">A<sup>T</sup>A = I</span>), Diagonal (off-diagonal zeros).</p>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">🧮 How to Compute 2×2 and 3×3 Determinants Without Mistakes</div>
+          <p>For a <span class="m">2×2</span> matrix: multiply main diagonal minus opposite diagonal: <span class="m"><span class="det-box"><span class="mat-row"><span class="mat-cell">a</span><span class="mat-cell">b</span></span><span class="mat-row"><span class="mat-cell">c</span><span class="mat-cell">d</span></span></span> = ad − bc</span>.</p>
+          <p>For a <span class="m">3×3</span> matrix, remember the top row sign mask <strong><span class="m">+ &nbsp; − &nbsp; +</span></strong>! Cover the chosen entry's row and column to make its smaller <span class="m">2×2</span> determinant:</p>
+          <div class="mb">
+            <span class="det-box">
+              <span class="mat-row"><span class="mat-cell">a<sub>1</sub></span><span class="mat-cell">b<sub>1</sub></span><span class="mat-cell">c<sub>1</sub></span></span>
+              <span class="mat-row"><span class="mat-cell">a<sub>2</sub></span><span class="mat-cell">b<sub>2</sub></span><span class="mat-cell">c<sub>2</sub></span></span>
+              <span class="mat-row"><span class="mat-cell">a<sub>3</sub></span><span class="mat-cell">b<sub>3</sub></span><span class="mat-cell">c<sub>3</sub></span></span>
+            </span>
+            = +a<sub>1</sub>(b<sub>2</sub>c<sub>3</sub> − c<sub>2</sub>b<sub>3</sub>) − b<sub>1</sub>(a<sub>2</sub>c<sub>3</sub> − c<sub>2</sub>a<sub>3</sub>) + c<sub>1</sub>(a<sub>2</sub>b<sub>3</sub> − b<sub>2</sub>a<sub>3</sub>)
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.2 Echelon Form & Rank -->
+      <section class="lesson-section" id="echelon-rank">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 5.2 · Staircase Reduction (REF &amp; RREF) and Rank ρ(A)</span>
+            <h2>Row Echelon Form &amp; Matrix Rank (Beginner Walkthrough)</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u5-l2" /> Understood</label>
+        </div>
+
+        <div class="box box-why">
+          <div class="box-title">💡 What Is a "Pivot" &amp; Why Make Elements Zero?</div>
+          <p>Think of the first non-zero number from the left in each row as a <strong>pivot</strong> (the staircase corner!). We want zeros <em>underneath</em> every pivot so each row solves fewer variables step by step:</p>
+          <ul>
+            <li><strong>Row Echelon Form (REF):</strong> All-zero rows sit at the bottom, and each row's pivot sits strictly to the right of the pivot above it (zeros below every pivot).</li>
+            <li><strong>Reduced Row Echelon Form (RREF):</strong> Every pivot equals <strong>1</strong> AND has zeros BOTH below AND above it!</li>
+            <li><strong>Rank <span class="m">ρ(A)</span>:</strong> Once reduced to REF, just count how many non-zero rows remain!</li>
+          </ul>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 Rank Examples: 3×3 Rank-2 AND 4×4 Rank-2 Matrices Step by Step</span>
+            <span class="tag tag-pdf">PDF 1 &amp; Rank</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Example 1 (3×3): Reduce A to REF, RREF, and find Rank</div>
+              <div class="mb">
+                A = <span class="mat-sq mat-box">
+                  <span class="mat-row"><span class="mat-cell"><strong>1</strong></span><span class="mat-cell">2</span><span class="mat-cell">3</span></span>
+                  <span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">4</span><span class="mat-cell">6</span></span>
+                  <span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">1</span><span class="mat-cell">1</span></span>
+                </span>
+              </div>
+              <p><strong>Goal:</strong> Entry <span class="m">(1,1) = 1</span> is our first pivot. We want entries <span class="m">(2,1) = 2</span> and <span class="m">(3,1) = 1</span> directly underneath it to become <strong>0</strong>.</p>
+              <div class="calc-note">
+                1) To make <span class="m">(2,1) = 2</span> become 0, perform <strong><span class="m">R<sub>2</sub> → R<sub>2</sub> − 2R<sub>1</sub></span></strong>:<br>
+                • Col 1: <span class="m">2 − 2(1) = 2 − 2 = 0</span> &nbsp;|&nbsp; Col 2: <span class="m">4 − 2(2) = 4 − 4 = 0</span> &nbsp;|&nbsp; Col 3: <span class="m">6 − 2(3) = 6 − 6 = 0</span>.<br>
+                2) To make <span class="m">(3,1) = 1</span> become 0, perform <strong><span class="m">R<sub>3</sub> → R<sub>3</sub> − R<sub>1</sub></span></strong>:<br>
+                • Col 1: <span class="m">1 − 1 = 0</span> &nbsp;|&nbsp; Col 2: <span class="m">1 − 2 = −1</span> &nbsp;|&nbsp; Col 3: <span class="m">1 − 3 = −2</span>.<br>
+                3) Swap all-zero Row 2 down (<span class="m">R<sub>2</sub> ↔ R<sub>3</sub></span>) and multiply new Row 2 by <span class="m">−1</span> so pivot is <span class="m">+1</span>.
+              </div>
+              <div class="mb">
+                REF = <span class="mat-sq mat-box">
+                  <span class="mat-row"><span class="mat-cell"><strong>1</strong></span><span class="mat-cell">2</span><span class="mat-cell">3</span></span>
+                  <span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell"><strong>1</strong></span><span class="mat-cell">2</span></span>
+                  <span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">0</span><span class="mat-cell">0</span></span>
+                </span>
+                &nbsp;→ R<sub>1</sub> → R<sub>1</sub> − 2R<sub>2</sub> (Col 1: 1−0=1, Col 2: 2−2=0, Col 3: 3−4=−1) →&nbsp; RREF =
+                <span class="mat-sq mat-box">
+                  <span class="mat-row"><span class="mat-cell"><strong>1</strong></span><span class="mat-cell">0</span><span class="mat-cell">−1</span></span>
+                  <span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell"><strong>1</strong></span><span class="mat-cell">2</span></span>
+                  <span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">0</span><span class="mat-cell">0</span></span>
+                </span>
+              </div>
+              <p>There are <strong>2</strong> non-zero rows in REF ⇒ Rank <span class="m">ρ(A) = <strong>2</strong></span>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Example 2 (4×4): Reduce 4×4 Matrix to REF &amp; Find Rank</div>
+              <div class="mb">
+                A = <span class="mat-sq mat-box">
+                  <span class="mat-row"><span class="mat-cell"><strong>1</strong></span><span class="mat-cell">2</span><span class="mat-cell">−1</span><span class="mat-cell">3</span></span>
+                  <span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">4</span><span class="mat-cell">−2</span><span class="mat-cell">6</span></span>
+                  <span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">3</span><span class="mat-cell">0</span><span class="mat-cell">4</span></span>
+                  <span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">5</span><span class="mat-cell">−1</span><span class="mat-cell">7</span></span>
+                </span>
+              </div>
+              <p><strong>Goal:</strong> Use Row 1 pivot <span class="m">1</span> to make entries <span class="m">(2,1)=2</span>, <span class="m">(3,1)=1</span>, and <span class="m">(4,1)=2</span> equal to 0:</p>
+              <div class="calc-note">
+                • <strong><span class="m">R<sub>2</sub> → R<sub>2</sub> − 2R<sub>1</sub></span>:</strong> <span class="m">[2−2, &nbsp;4−4, &nbsp;−2−(−2), &nbsp;6−6] = [0, 0, 0, 0]</span>.<br>
+                • <strong><span class="m">R<sub>3</sub> → R<sub>3</sub> − R<sub>1</sub></span>:</strong> <span class="m">[1−1, &nbsp;3−2, &nbsp;0−(−1), &nbsp;4−3] = [0, 1, 1, 1]</span>.<br>
+                • <strong><span class="m">R<sub>4</sub> → R<sub>4</sub> − 2R<sub>1</sub></span>:</strong> <span class="m">[2−2, &nbsp;5−4, &nbsp;−1−(−2), &nbsp;7−6] = [0, 1, 1, 1]</span>.<br>
+                Now swap <span class="m">R<sub>2</sub> ↔ R<sub>3</sub></span> (moving the zero row down and putting pivot 1 in Row 2 Col 2). Finally zero out Row 4's Col 2 entry using <strong><span class="m">R<sub>4</sub> → R<sub>4</sub> − R<sub>2</sub></span></strong>: <span class="m">[0, 1−1, 1−1, 1−1] = [0, 0, 0, 0]</span>!
+              </div>
+              <div class="mb">
+                REF = <span class="mat-sq mat-box">
+                  <span class="mat-row"><span class="mat-cell"><strong>1</strong></span><span class="mat-cell">2</span><span class="mat-cell">−1</span><span class="mat-cell">3</span></span>
+                  <span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell"><strong>1</strong></span><span class="mat-cell">1</span><span class="mat-cell">1</span></span>
+                  <span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">0</span><span class="mat-cell">0</span><span class="mat-cell">0</span></span>
+                  <span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">0</span><span class="mat-cell">0</span><span class="mat-cell">0</span></span>
+                </span>
+              </div>
+              <p>Count non-zero rows: <strong>2</strong> ⇒ Rank <span class="m">ρ(A) = <strong>2</strong></span>.</p>
+            </div>
+            <div class="final-ans">Both matrices reduce to 2 nonzero pivot rows ⇒ Rank = 2!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.3 Gauss-Jordan Inverse -->
+      <section class="lesson-section" id="inverse-gj">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 5.3 · Gauss-Jordan Side-by-Side Inversion</span>
+            <h2>Finding the Inverse Matrix <span class="m">A<sup>−1</sup></span> Step by Step</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u5-l3" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 The Magic Twin-Box Method: <span class="m">[A | I] → [I | A<sup>−1</sup>]</span></div>
+          <p>Write <span class="m">A</span> on the left side and Identity <span class="m">I</span> on the right side. Perform row operations across the ENTIRE wide rows until the LEFT turns into <span class="m">I</span> (pivots 1, zeros everywhere above &amp; below!). The RIGHT side automatically becomes <span class="m">A<sup>−1</sup></span>! <em>(If an entire left row turns all zeros, STOP — <span class="m">A</span> has NO inverse!)</em></p>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">Warm-Up (2×2) &amp; 3×3 Exam Problems: Every Fraction Calculation Shown</span>
+            <span class="tag tag-pdf">Gauss-Jordan Inverse</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Warm-Up 2×2 Inverse</div>
+              <p>Find the inverse of <span class="m"><span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">3</span></span></span></span>. Write <span class="m">[A | I<sub>2</sub>]</span>:</p>
+              <div class="mb">
+                <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">1</span><span class="mat-cell aug-cell">1</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">3</span><span class="mat-cell aug-cell">0</span><span class="mat-cell">1</span></span></span>
+              </div>
+              <div class="calc-note">
+                1) We want bottom-left <span class="m">2</span> to become 0. Apply <strong><span class="m">R<sub>2</sub> → R<sub>2</sub> − 2R<sub>1</sub></span></strong>: <span class="m">[2−2(1), &nbsp;3−2(1) | 0−2(1), &nbsp;1−2(0)] = [0, 1 | −2, 1]</span>.<br>
+                2) We want top-right <span class="m">1</span> on left side (entry <span class="m">(1,2)</span>) to become 0. Apply <strong><span class="m">R<sub>1</sub> → R<sub>1</sub> − R<sub>2</sub></span></strong>: <span class="m">[1−0, &nbsp;1−1 | 1−(−2), &nbsp;0−1] = [1, 0 | 3, −1]</span>.
+              </div>
+              <div class="mb">
+                Result: <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span><span class="mat-cell aug-cell">3</span><span class="mat-cell">−1</span></span><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">1</span><span class="mat-cell aug-cell">−2</span><span class="mat-cell">1</span></span></span>
+                ⇒ A<sup>−1</sup> = <strong><span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">−1</span></span><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">1</span></span></span></strong>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3×3 Exam Problem: Full Fraction Arithmetic</div>
+              <div class="mb">
+                [A | I<sub>3</sub>] = <span class="mat-sq mat-box">
+                  <span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">1</span><span class="mat-cell">3</span><span class="mat-cell aug-cell">1</span><span class="mat-cell">0</span><span class="mat-cell">0</span></span>
+                  <span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">3</span><span class="mat-cell">−3</span><span class="mat-cell aug-cell">0</span><span class="mat-cell">1</span><span class="mat-cell">0</span></span>
+                  <span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">−4</span><span class="mat-cell">−4</span><span class="mat-cell aug-cell">0</span><span class="mat-cell">0</span><span class="mat-cell">1</span></span>
+                </span>
+              </div>
+              <div class="calc-note">
+                <strong>Step 1 (Zero Col 1 below pivot 1):</strong><br>
+                • <span class="m">R<sub>2</sub> → R<sub>2</sub> − R<sub>1</sub></span>: <span class="m">[1−1, 3−1, −3−3 | 0−1, 1−0, 0−0] = [0, 2, −6 | −1, 1, 0]</span>.<br>
+                • <span class="m">R<sub>3</sub> → R<sub>3</sub> + 2R<sub>1</sub></span>: <span class="m">[−2+2, −4+2, −4+6 | 0+2, 0+0, 1+0] = [0, −2, 2 | 2, 0, 1]</span>.<br><br>
+                <strong>Step 2 (Make pivot (2,2) equal 1, then zero below it):</strong><br>
+                • <span class="m">R<sub>2</sub> → R<sub>2</sub> / 2</span>: <span class="m">[0, 1, −3 | −<span class="frac"><span class="n">1</span><span class="d">2</span></span>, <span class="frac"><span class="n">1</span><span class="d">2</span></span>, 0]</span>.<br>
+                • <span class="m">R<sub>3</sub> → R<sub>3</sub> + 2R<sub>2</sub></span>: <span class="m">[0, −2+2, 2+(−6) | 2+2(−1/2), 0+2(1/2), 1+0] = [0, 0, −4 | 1, 1, 1]</span>.<br>
+                • <span class="m">R<sub>3</sub> → R<sub>3</sub> / (−4)</span> (to make pivot (3,3) equal +1!): <span class="m">[0, 0, 1 | −<span class="frac"><span class="n">1</span><span class="d">4</span></span>, −<span class="frac"><span class="n">1</span><span class="d">4</span></span>, −<span class="frac"><span class="n">1</span><span class="d">4</span></span>]</span>.<br><br>
+                <strong>Step 3 (Sweep upward — show every fraction!):</strong><br>
+                • Kill <span class="m">−3</span> in Row 2 using <strong><span class="m">R<sub>2</sub> → R<sub>2</sub> + 3R<sub>3</sub></span></strong>:<br>
+                Col 4: <span class="m">−<span class="frac"><span class="n">1</span><span class="d">2</span></span> + 3(−<span class="frac"><span class="n">1</span><span class="d">4</span></span>) = −<span class="frac"><span class="n">2</span><span class="d">4</span></span> − <span class="frac"><span class="n">3</span><span class="d">4</span></span> = <strong>−<span class="frac"><span class="n">5</span><span class="d">4</span></span></strong></span>; &nbsp;
+                Col 5: <span class="m"><span class="frac"><span class="n">1</span><span class="d">2</span></span> − <span class="frac"><span class="n">3</span><span class="d">4</span></span> = <span class="frac"><span class="n">2−3</span><span class="d">4</span></span> = <strong>−<span class="frac"><span class="n">1</span><span class="d">4</span></span></strong></span>; &nbsp;
+                Col 6: <span class="m">0 − <span class="frac"><span class="n">3</span><span class="d">4</span></span> = <strong>−<span class="frac"><span class="n">3</span><span class="d">4</span></span></strong></span>.<br>
+                • Kill <span class="m">1</span> and <span class="m">3</span> in Row 1 using <strong><span class="m">R<sub>1</sub> → R<sub>1</sub> − R<sub>2</sub> − 3R<sub>3</sub></span></strong>:<br>
+                Col 4: <span class="m">1 − (−<span class="frac"><span class="n">5</span><span class="d">4</span></span>) − 3(−<span class="frac"><span class="n">1</span><span class="d">4</span></span>) = <span class="frac"><span class="n">4</span><span class="d">4</span></span> + <span class="frac"><span class="n">5</span><span class="d">4</span></span> + <span class="frac"><span class="n">3</span><span class="d">4</span></span> = <span class="frac"><span class="n">12</span><span class="d">4</span></span> = <strong>3</strong></span>.<br>
+                Col 5: <span class="m">0 − (−<span class="frac"><span class="n">1</span><span class="d">4</span></span>) − 3(−<span class="frac"><span class="n">1</span><span class="d">4</span></span>) = <span class="frac"><span class="n">1</span><span class="d">4</span></span> + <span class="frac"><span class="n">3</span><span class="d">4</span></span> = <strong>1</strong></span>.<br>
+                Col 6: <span class="m">0 − (−<span class="frac"><span class="n">3</span><span class="d">4</span></span>) − 3(−<span class="frac"><span class="n">1</span><span class="d">4</span></span>) = <span class="frac"><span class="n">3</span><span class="d">4</span></span> + <span class="frac"><span class="n">3</span><span class="d">4</span></span> = <span class="frac"><span class="n">6</span><span class="d">4</span></span> = <strong><span class="frac"><span class="n">3</span><span class="d">2</span></span></strong></span>.
+              </div>
+              <div class="mb">
+                A<sup>−1</sup> = <span class="frac"><span class="n">1</span><span class="d">4</span></span> <span class="mat-sq mat-box">
+                  <span class="mat-row"><span class="mat-cell">12</span><span class="mat-cell">4</span><span class="mat-cell">6</span></span>
+                  <span class="mat-row"><span class="mat-cell">−5</span><span class="mat-cell">−1</span><span class="mat-cell">−3</span></span>
+                  <span class="mat-row"><span class="mat-cell">−1</span><span class="mat-cell">−1</span><span class="mat-cell">−1</span></span>
+                </span>
+              </div>
+              <p><em>Practice Check:</em> Using the same method on
+                <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">1</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">4</span><span class="mat-cell">2</span><span class="mat-cell">−1</span></span><span class="mat-row"><span class="mat-cell">7</span><span class="mat-cell">3</span><span class="mat-cell">1</span></span></span>
+                produces
+                <span class="frac"><span class="n">1</span><span class="d">2</span></span>
+                <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">5</span><span class="mat-cell">2</span><span class="mat-cell">−3</span></span><span class="mat-row"><span class="mat-cell">−11</span><span class="mat-cell">−4</span><span class="mat-cell">7</span></span><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">−2</span><span class="mat-cell">2</span></span></span>!</p>
+            </div>
+            <div class="final-ans">Verify Row 1 of A × Col 1 of A⁻¹: (1)(3) + (1)(−5/4) + (3)(−1/4) = 3 − 8/4 = 3 − 2 = 1!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.4 Linear Systems & Consistency -->
+      <section class="lesson-section" id="linear-systems">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 5.4 · Rouché–Capelli Rank Theorem for AX = B</span>
+            <h2>Solving Linear Systems: Unique, Infinite, or No Solution</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u5-l4" /> Understood</label>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">⚖️ Consistency Test Using Rank (Let n = Number of Unknowns)</div>
+          <p>Reduce <span class="m">[A | B]</span> to Row Echelon Form (REF) and compare <span class="m">ρ(A)</span> (non-zero rows on left) vs <span class="m">ρ([A | B])</span> (non-zero rows across entire width):</p>
+          <ol>
+            <li><strong><span class="m">ρ(A) &lt; ρ([A | B])</span> (A row reads <span class="m">[0 0 ... 0 | nonzero]</span>!):</strong> Contradiction (<span class="m">0 = 5</span> is impossible!) ⇒ <strong>Inconsistent (NO Solution)</strong>.</li>
+            <li><strong><span class="m">ρ(A) = ρ([A | B]) = n</span>:</strong> Consistent with <strong>Unique Solution</strong>!</li>
+            <li><strong><span class="m">ρ(A) = ρ([A | B]) = r &lt; n</span>:</strong> Consistent with <strong>Infinitely Many Solutions</strong>, having <span class="m">(n − r)</span> free parameter(s) like <span class="m">z = c</span>!</li>
+          </ol>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 &amp; Tutorial Q8 Quartet: Unique, Inconsistent, Infinite, and Parameter (λ, μ) System!</span>
+            <span class="tag tag-pdf">Linear Systems &amp; Q8</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. Unique Solution (Gauss-Jordan): x₁+x₂+2x₃=8, &nbsp;−x₁−2x₂+3x₃=1, &nbsp;3x₁−7x₂+4x₃=10</div>
+              <div class="mb">
+                [A | B] = <span class="mat-sq mat-box">
+                  <span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">1</span><span class="mat-cell">2</span><span class="mat-cell aug-cell">8</span></span>
+                  <span class="mat-row"><span class="mat-cell">−1</span><span class="mat-cell">−2</span><span class="mat-cell">3</span><span class="mat-cell aug-cell">1</span></span>
+                  <span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">−7</span><span class="mat-cell">4</span><span class="mat-cell aug-cell">10</span></span>
+                </span>
+              </div>
+              <div class="calc-note">
+                1) Zero Col 1 below pivot <span class="m">1</span>: <span class="m">R<sub>2</sub> → R<sub>2</sub> + R<sub>1</sub> = [0, −1, 5 | 9]</span> (flip sign by ×−1: <span class="m">[0, 1, −5 | −9]</span>), and <span class="m">R<sub>3</sub> → R<sub>3</sub> − 3R<sub>1</sub> = [3−3, −7−3, 4−6 | 10−24] = [0, −10, −2 | −14]</span>.<br>
+                2) Zero <span class="m">(3,2) = −10</span> using <span class="m">R<sub>3</sub> → R<sub>3</sub> + 10R<sub>2</sub></span>: <span class="m">[0, 0, −2 + 10(−5) | −14 + 10(−9)] = [0, 0, −52 | −104]</span>.<br>
+                3) Divide Row 3 by <span class="m">−52</span>: <span class="m">[0, 0, 1 | 2]</span>, so <strong><span class="m">x<sub>3</sub> = 2</span></strong>.<br>
+                4) Back-substitute: <span class="m">x<sub>2</sub> − 5(2) = −9 ⇒ x<sub>2</sub> = −9 + 10 = <strong>1</strong></span>; &nbsp;<span class="m">x<sub>1</sub> + 1 + 2(2) = 8 ⇒ x<sub>1</sub> = 8 − 5 = <strong>3</strong></span>.
+              </div>
+              <p>Unique Solution: <strong>(3, 1, 2)</strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. Inconsistent vs Infinite Systems</div>
+              <p><strong>Inconsistent Ex:</strong> <span class="m">x<sub>1</sub>−2x<sub>2</sub>−6x<sub>3</sub>=12, &nbsp;2x<sub>1</sub>+4x<sub>2</sub>+12x<sub>3</sub>=−17, &nbsp;x<sub>1</sub>−4x<sub>2</sub>−12x<sub>3</sub>=22</span>. Applying <span class="m">R<sub>2</sub>−2R<sub>1</sub></span> gives <span class="m">[0, 8, 24 | −41]</span> and <span class="m">R<sub>3</sub>−R<sub>1</sub></span> gives <span class="m">[0, −2, −6 | 10]</span>. Then <span class="m">R<sub>2</sub> + 4R<sub>3</sub></span> produces <span class="m">[0, 0, 0 | −41 + 40] = [0, 0, 0 | −1]</span>! Since <span class="m">0 = −1</span> is impossible (<span class="m">ρ(A)=2 &lt; ρ([A|B])=3</span>), there is <strong>No Solution</strong>.</p>
+              <p><strong>Infinite Ex:</strong> <span class="m">x+y−3z=4, &nbsp;2x+y−z=2, &nbsp;3x+2y−4z=6</span>. Notice <span class="m">R<sub>3</sub> − R<sub>1</sub> − R<sub>2</sub></span> creates an all-zero row <span class="m">[0, 0, 0 | 0]</span>! From <span class="m">R<sub>2</sub> − 2R<sub>1</sub></span> we get <span class="m">−y + 5z = −6 ⇒ y = 5z + 6</span>. Letting <span class="m">z = c</span> be free gives <span class="m">x = 4 + 3c − (5c + 6) = −2 − 2c</span> ⇒ Infinitely many solutions <strong>(−2 − 2c, 5c + 6, c)</strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3. Tutorial Q8 (Parameter Analysis): 2x+3y+5z=9, &nbsp;7x+3y−2z=8, &nbsp;2x+3y+λz=μ</div>
+              <p>Notice Row 1 and Row 3 have identical <span class="m">x, y</span> terms (<span class="m">2x + 3y</span>). Subtract <span class="m">R<sub>3</sub> − R<sub>1</sub></span>: Row 3 turns into <span class="m">[0, 0, λ − 5 | μ − 9]</span>:</p>
+              <ul>
+                <li><strong>(i) Unique Solution (<span class="m">ρ(A) = ρ([A|B]) = 3</span>):</strong> When <span class="m"><strong>λ ≠ 5</strong></span> (any <span class="m">μ</span>), so <span class="m">z = (μ−9)/(λ−5)</span> is fixed!</li>
+                <li><strong>(ii) No Solution (<span class="m">ρ(A) = 2 &lt; ρ([A|B]) = 3</span>):</strong> When <span class="m"><strong>λ = 5 AND μ ≠ 9</strong></span>, creating contradiction <span class="m">0 = μ − 9</span>!</li>
+                <li><strong>(iii) Infinite Solutions (<span class="m">ρ(A) = ρ([A|B]) = 2 &lt; 3</span>):</strong> When <span class="m"><strong>λ = 5 AND μ = 9</strong></span>, creating <span class="m">0 = 0</span>!</li>
+              </ul>
+            </div>
+            <div class="final-ans">Check the bottom REF row: ρ(A) &lt; ρ([A|B]) = None | = n = Unique | &lt; n = Infinite!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.5 Cayley-Hamilton -->
+      <section class="lesson-section" id="cayley-hamilton">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 5.5 · Every Square Matrix Satisfies Its Own Equation!</span>
+            <h2>The Cayley-Hamilton Theorem</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u5-l5" /> Understood</label>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">📜 Fast 3×3 Characteristic Equation Formula</div>
+          <p>Instead of messy <span class="m">|A − λI|</span> expansion, you can compute:</p>
+          <div class="mb">λ<sup>3</sup> − S<sub>1</sub> λ<sup>2</sup> + S<sub>2</sub> λ − |A| = 0</div>
+          <p>where <span class="m">S<sub>1</sub> = tr(A) = a<sub>11</sub>+a<sub>22</sub>+a<sub>33</sub></span>, and <span class="m">S<sub>2</sub></span> = sum of the three <span class="m">2×2</span> diagonal minors (delete Row 1 &amp; Col 1; delete Row 2 &amp; Col 2; delete Row 3 &amp; Col 3).</p>
+          <p><strong>Cayley-Hamilton Theorem:</strong> Replace scalar <span class="m">λ</span> by matrix <span class="m">A</span> and constant <span class="m">c</span> by <span class="m">cI</span> ⇒ <span class="m"><strong>A<sup>3</sup> − S<sub>1</sub>A<sup>2</sup> + S<sub>2</sub>A − |A|I = O</strong></span>! Multiply by <span class="m">A<sup>−1</sup></span> to solve for <span class="m">A<sup>−1</sup></span>!</p>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 &amp; Tutorial Q6 Trio: Verify Cayley-Hamilton &amp; Extract A⁻¹</span>
+            <span class="tag tag-pdf">Cayley-Hamilton</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Ex 1: Verify &amp; Invert A</div>
+              <div class="mb">
+                A = <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">0</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">1</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">1</span><span class="mat-cell">4</span></span></span>
+              </div>
+              <div class="calc-note">
+                1) <span class="m">S<sub>1</sub> = 0 + 1 + 4 = <strong>5</strong></span>.<br>
+                2) Diagonal minors: <span class="m">M<sub>11</sub> = 1(4)−0 = 4</span>; &nbsp;<span class="m">M<sub>22</sub> = 0(4)−(−2)(1) = 2</span>; &nbsp;<span class="m">M<sub>33</sub> = 0(1)−3(0) = 0</span> ⇒ <span class="m">S<sub>2</sub> = 4+2+0 = <strong>6</strong></span>.<br>
+                3) <span class="m">|A| = 0 − 0 + 1(3 − (−2)) = <strong>5</strong></span>. Polynomial: <span class="m">λ<sup>3</sup> − 5λ<sup>2</sup> + 6λ − 5 = 0</span>.<br>
+                4) Multiply <span class="m">A·A = A<sup>2</sup></span> and <span class="m">A<sup>2</sup>·A = A<sup>3</sup></span>:
+              </div>
+              <div class="mb">
+                A<sup>2</sup> = <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">1</span><span class="mat-cell">4</span></span><span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">1</span><span class="mat-cell">3</span></span><span class="mat-row"><span class="mat-cell">−5</span><span class="mat-cell">5</span><span class="mat-cell">14</span></span></span>
+                &nbsp;|&nbsp; A<sup>3</sup> = <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">−5</span><span class="mat-cell">5</span><span class="mat-cell">14</span></span><span class="mat-row"><span class="mat-cell">−3</span><span class="mat-cell">4</span><span class="mat-cell">15</span></span><span class="mat-row"><span class="mat-cell">−13</span><span class="mat-cell">19</span><span class="mat-cell">51</span></span></span>
+              </div>
+              <p>Check <span class="m">A<sup>3</sup> − 5A<sup>2</sup> + 6A − 5I</span>: top-left is <span class="m">−5 − 5(−2) + 0 − 5 = 0</span>, bottom-right is <span class="m">51 − 70 + 24 − 5 = 0</span> (all 9 entries zero!). Multiplying <span class="m">5I = A<sup>3</sup>−5A<sup>2</sup>+6A</span> by <span class="m">A<sup>−1</sup></span> gives:</p>
+              <div class="mb">
+                A<sup>−1</sup> = <span class="frac"><span class="n">1</span><span class="d">5</span></span>(A<sup>2</sup> − 5A + 6I) = <span class="frac"><span class="n">1</span><span class="d">5</span></span> <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">4</span><span class="mat-cell">1</span><span class="mat-cell">−1</span></span><span class="mat-row"><span class="mat-cell">−12</span><span class="mat-cell">2</span><span class="mat-cell">3</span></span><span class="mat-row"><span class="mat-cell">5</span><span class="mat-cell">0</span><span class="mat-cell">0</span></span></span>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Ex 2 &amp; Tutorial Q6</div>
+              <p><strong>Ex 2:</strong> For <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">1</span><span class="mat-cell">−1</span></span><span class="mat-row"><span class="mat-cell">−1</span><span class="mat-cell">0</span><span class="mat-cell">2</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">1</span><span class="mat-cell">0</span></span></span>, both <span class="m">S<sub>1</sub>=0</span> and <span class="m">S<sub>2</sub> = −2+1+1 = 0</span>, while <span class="m">|A| = 3</span> ⇒ <span class="m">λ<sup>3</sup> − 3 = 0 ⇒ A<sup>3</sup> = 3I</span>! Thus <span class="m">A<sup>−1</sup> = <span class="frac"><span class="n">1</span><span class="d">3</span></span> A<sup>2</sup></span> =
+                <span class="frac"><span class="n">1</span><span class="d">3</span></span> <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">−1</span><span class="mat-cell">2</span></span><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">1</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">−1</span><span class="mat-cell">1</span><span class="mat-cell">1</span></span></span>.</p>
+              <p><strong>Tutorial Q6:</strong> For <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">6</span><span class="mat-cell">−1</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">5</span><span class="mat-cell">−1</span></span><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">1</span><span class="mat-cell">7</span></span></span>, <span class="m">S<sub>1</sub> = 18, S<sub>2</sub> = 104, |B| = 192</span> ⇒ <span class="m">λ<sup>3</sup> − 18λ<sup>2</sup> + 104λ − 192 = (λ−4)(λ−6)(λ−8) = 0</span>.</p>
+            </div>
+            <div class="final-ans">Cayley-Hamilton turns polynomial division into effortless matrix inverses!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.6 Eigenvalues & Eigenvectors -->
+      <section class="lesson-section" id="eigenvectors">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 5.6 · Special Directions A v = λ v &amp; 10 Exam Shortcuts</span>
+            <h2>Eigenvalues &amp; Eigenvectors</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u5-l6" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 Geometric Meaning + 2-Step Recipe</div>
+          <p>When a matrix <span class="m">A</span> multiplies a vector <span class="m">v</span>, it usually rotates <span class="m">v</span> off its line. A non-zero vector <span class="m">v</span> is an <strong>Eigenvector</strong> if <span class="m">A</span> ONLY stretches or flips it along the exact same line: <span class="m"><strong>A v = λ v</strong></span>, where <span class="m">λ</span> is its <strong>Eigenvalue</strong>!</p>
+          <p><strong>2 Steps:</strong> (1) Solve <span class="m">|A − λI| = 0</span> for <span class="m">λ</span>. &nbsp;(2) For each <span class="m">λ</span>, solve <span class="m">(A − λI) v = 0</span> for non-zero <span class="m">v</span>!</p>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">⚡ 10 Golden Properties That Save Minutes on Exams</div>
+          <ul>
+            <li><strong>Sum = Trace:</strong> <span class="m">λ<sub>1</sub> + λ<sub>2</sub> + ... + λ<sub>n</sub> = tr(A)</span>.</li>
+            <li><strong>Product = Determinant:</strong> <span class="m">λ<sub>1</sub> · λ<sub>2</sub> · ... · λ<sub>n</sub> = |A|</span> (<span class="m">λ = 0</span> is an eigenvalue ⇔ <span class="m">|A| = 0</span>!).</li>
+            <li>If <span class="m">A</span> has eigenvalue <span class="m">λ</span>: <span class="m">A<sup>T</sup></span> has <span class="m"><strong>λ</strong></span>; &nbsp;<span class="m">kA</span> has <span class="m"><strong>kλ</strong></span>; &nbsp;<span class="m">A<sup>k</sup></span> has <span class="m"><strong>λ<sup>k</sup></strong></span>; &nbsp;<span class="m">A<sup>−1</sup></span> has <span class="m"><strong>1/λ</strong></span>; &nbsp;<span class="m">A + kI</span> has <span class="m"><strong>λ + k</strong></span>; &nbsp;<span class="m">p(A)</span> has <span class="m"><strong>p(λ)</strong></span>.</li>
+            <li><strong>Triangular / Diagonal Shortcut:</strong> Eigenvalues sit directly on the main diagonal!</li>
+            <li><strong>Real Symmetric (<span class="m">A<sup>T</sup> = A</span>):</strong> Eigenvalues are ALWAYS real, and eigenvectors for distinct <span class="m">λ</span> are automatically perpendicular!</li>
+          </ul>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 &amp; Extra Q13: Distinct 3×3, Repeated Symmetric 3×3, and 2×2 Check</span>
+            <span class="tag tag-pdf">Eigenvalues &amp; Eigenvectors</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. Distinct 3×3 &amp; Extra Q13 Typo Check</div>
+              <p><strong>Extra Q13 Check:</strong> For <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">−12</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">−5</span></span></span>: <span class="m">tr = 2 + (−5) = −3</span>, <span class="m">det = (2)(−5) − (−12)(1) = −10 + 12 = +2</span>. Solve <span class="m">λ<sup>2</sup> + 3λ + 2 = (λ+1)(λ+2) = 0 ⇒ λ = <strong>−1, −2</strong></span> (<em>flag: handout printed −1, +2!</em>).</p>
+              <p><strong>Distinct 3×3:</strong> Find eigenvalues &amp; vectors of <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">4</span><span class="mat-cell">0</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">1</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">0</span><span class="mat-cell">1</span></span></span>.</p>
+              <div class="calc-note">
+                Expand <span class="m">|A − λI|</span> along Column 2 (two zeros!): <span class="m">(1−λ)[(4−λ)(1−λ) − (−2)(1)] = (1−λ)(λ<sup>2</sup> − 5λ + 6) = (1−λ)(λ−2)(λ−3) = 0 ⇒ λ = <strong>1, 2, 3</strong></span>.<br>
+                • <span class="m">λ=1</span> (<span class="m">A−I</span>): <span class="m">3x + z = 0, −2x = 0 ⇒ x = 0, z = 0</span>, <span class="m">y</span> free ⇒ <strong><span class="m">[0, 1, 0]<sup>T</sup></span></strong>.<br>
+                • <span class="m">λ=2</span> (<span class="m">A−2I</span>): <span class="m">2x + z = 0, −2x − y = 0 ⇒ z = −2x, y = −2x</span> ⇒ pick <span class="m">x=1</span>: <strong><span class="m">[1, −2, −2]<sup>T</sup></span></strong>.<br>
+                • <span class="m">λ=3</span> (<span class="m">A−3I</span>): <span class="m">x + z = 0, −2x − 2y = 0 ⇒ z = −x, y = −x</span> ⇒ pick <span class="m">x=1</span>: <strong><span class="m">[1, −1, −1]<sup>T</sup></span></strong>.
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. Repeated Symmetric Eigenvalues</div>
+              <p>For <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">6</span><span class="mat-cell">−2</span><span class="mat-cell">2</span></span><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">3</span><span class="mat-cell">−1</span></span><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">−1</span><span class="mat-cell">3</span></span></span>: <span class="m">S<sub>1</sub>=12, S<sub>2</sub>=36, |A|=32 ⇒ (λ−2)<sup>2</sup>(λ−8)=0 ⇒ λ = 2, 2, 8</span>.</p>
+              <p>• At <span class="m">λ = 2</span>, <span class="m">A − 2I</span> has every row proportional to <span class="m">2x − y + z = 0 ⇒ y = 2x + z</span>. Setting <span class="m">(x=1,z=0)</span> gives <strong><span class="m">[1, 2, 0]<sup>T</sup></span></strong>; setting <span class="m">(x=0,z=1)</span> gives <strong><span class="m">[0, 1, 1]<sup>T</sup></span></strong>.</p>
+              <p>• At <span class="m">λ = 8</span>, solving <span class="m">(A − 8I)v = 0</span> gives <strong><span class="m">[2, −1, 1]<sup>T</sup></span></strong>.</p>
+            </div>
+            <div class="final-ans">Always multiply A v and check you actually get λ v!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.7 Diagonalization & A^13 -->
+      <section class="lesson-section" id="diagonalization">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 5.7 · AM vs GM &amp; Computing High Powers A¹³</span>
+            <h2>Diagonalization (<span class="m">P<sup>−1</sup>AP = D</span>) &amp; Powers</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u5-l7" /> Understood</label>
+        </div>
+
+        <div class="box box-why">
+          <div class="box-title">💎 Algebraic Multiplicity (AM) vs Geometric Multiplicity (GM)</div>
+          <ul>
+            <li><strong>AM of <span class="m">λ</span>:</strong> How many times <span class="m">λ</span> repeats in <span class="m">|A − λI| = 0</span>.</li>
+            <li><strong>GM of <span class="m">λ</span>:</strong> How many independent eigenvectors it creates = <span class="m">n − ρ(A − λI)</span> (<span class="m">1 ≤ GM ≤ AM</span>).</li>
+            <li><strong>Diagonalizable Rule:</strong> <span class="m">A</span> is diagonalizable IF AND ONLY IF <strong>GM = AM for every eigenvalue</strong>!</li>
+            <li><strong>Computing <span class="m">A<sup>13</sup></span>:</strong> Once <span class="m">A = P D P<sup>−1</sup></span>, all middle <span class="m">P<sup>−1</sup>P = I</span> pairs cancel out: <strong><span class="m">A<sup>13</sup> = P D<sup>13</sup> P<sup>−1</sup></span></strong>!</li>
+          </ul>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 Showstoppers: Compute A¹³ for BOTH 2×2 and 3×3 (Tutorial Q12)!</span>
+            <span class="tag tag-pdf">Diagonalization A¹³</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Part 1 (2×2): Find A¹³</div>
+              <p>For <span class="m">A = <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">−1</span><span class="mat-cell">2</span></span></span></span> (lower triangular ⇒ <span class="m">λ = 1, 2</span>): eigenvectors are <span class="m">v<sub>1</sub> = [1, 1]<sup>T</sup></span> and <span class="m">v<sub>2</sub> = [0, 1]<sup>T</sup></span>.</p>
+              <div class="mb">
+                A<sup>13</sup> = <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">1</span></span></span>
+                <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">8192</span></span></span>
+                <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">−1</span><span class="mat-cell">1</span></span></span>
+                = <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">1−8192</span><span class="mat-cell">8192</span></span></span>
+                = <strong><span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">−8191</span><span class="mat-cell">8192</span></span></span></strong>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Part 2 (3×3 — Tutorial Q12): Diagonalize &amp; Find A¹³</div>
+              <div class="mb">
+                A = <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">0</span><span class="mat-cell">−2</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">2</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span><span class="mat-cell">3</span></span></span>
+              </div>
+              <div class="calc-note">
+                1) Expand <span class="m">|A − λI|</span> along Col 2: <span class="m">(2−λ)[(−λ)(3−λ) + 2] = (2−λ)(λ−1)(λ−2) = 0 ⇒ λ = <strong>2, 2, 1</strong></span>.<br>
+                2) For <span class="m">λ=2</span> (<span class="m">AM=2</span>): <span class="m">A−2I</span> has 3 rows proportional to <span class="m">x+z=0</span> (rank 1 ⇒ <span class="m">GM = 3−1 = 2 = AM</span> ⇒ Diagonalizable!). Pick <span class="m">v<sub>1</sub>=[0,1,0]<sup>T</sup></span> and <span class="m">v<sub>2</sub>=[−1,0,1]<sup>T</sup></span>.<br>
+                3) For <span class="m">λ=1</span>: solving <span class="m">(A−I)v=0</span> gives <span class="m">x=−2z, y=z ⇒ v<sub>3</sub>=[−2,1,1]<sup>T</sup></span>.
+              </div>
+              <div class="mb">
+                P = <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">−1</span><span class="mat-cell">−2</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">1</span><span class="mat-cell">1</span></span></span>
+                &nbsp;|&nbsp; P<sup>−1</sup> = <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">1</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span><span class="mat-cell">2</span></span><span class="mat-row"><span class="mat-cell">−1</span><span class="mat-cell">0</span><span class="mat-cell">−1</span></span></span>
+                &nbsp;⇒&nbsp; A<sup>13</sup> = <strong><span class="mat-sq mat-box">
+                  <span class="mat-row"><span class="mat-cell">−8190</span><span class="mat-cell">0</span><span class="mat-cell">−16382</span></span>
+                  <span class="mat-row"><span class="mat-cell">8191</span><span class="mat-cell">8192</span><span class="mat-cell">8191</span></span>
+                  <span class="mat-row"><span class="mat-cell">8191</span><span class="mat-cell">0</span><span class="mat-cell">16383</span></span>
+                </span></strong>
+              </div>
+            </div>
+            <div class="final-ans">Both 2¹³ = 8192 power formulas checked for k = 1 to match original matrix A!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.8 Interactive Lab & Quiz -->
+      <section class="lesson-section" id="u5-lab">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 5.8 · Interactive 2×2 Eigenvalue Lab &amp; Self-Check</span>
+            <h2>Explore Trace, Determinant &amp; Eigenvalues Live</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u5-l8" /> Understood</label>
+        </div>
+
+        <div class="lab-card">
+          <h3>🔢 Interactive 2×2 Matrix Characteristic Equation &amp; Eigenvalue Calculator</h3>
+          <p style="margin:0 0 0.6rem; color:var(--text-muted); font-size:0.92rem;">
+            Edit the 4 entries of a <span class="m">2×2</span> matrix (for instance, try Extra Q13 <span class="m">a₁₁=2, a₁₂=−12, a₂₁=1, a₂₂=−5</span>) and watch <span class="m">λ<sup>2</sup> − tr(A)λ + det(A) = 0</span> update live!
+          </p>
+          <div class="lab-grid" style="grid-template-columns:repeat(2, minmax(0, 1fr)); max-width:520px;">
+            <div>
+              <label for="lab-m11"><strong>Entry a₁₁ (top-left):</strong></label><br>
+              <input type="number" id="lab-m11" class="search-input" value="4" step="1" />
+            </div>
+            <div>
+              <label for="lab-m12"><strong>Entry a₁₂ (top-right):</strong></label><br>
+              <input type="number" id="lab-m12" class="search-input" value="1" step="1" />
+            </div>
+            <div>
+              <label for="lab-m21"><strong>Entry a₂₁ (bottom-left):</strong></label><br>
+              <input type="number" id="lab-m21" class="search-input" value="2" step="1" />
+            </div>
+            <div>
+              <label for="lab-m22"><strong>Entry a₂₂ (bottom-right):</strong></label><br>
+              <input type="number" id="lab-m22" class="search-input" value="3" step="1" />
+            </div>
+          </div>
+          <div id="lab-u5-out" class="box box-calc" style="margin-top:0.9rem; margin-bottom:0;"></div>
+        </div>
+
+        <div class="quiz-card">
+          <p><strong>1. A <span class="m">3×3</span> matrix <span class="m">A</span> has eigenvalues <span class="m">2, −1, 5</span>. Without computing any determinant, what are the Trace and Determinant of <span class="m">A</span>?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-correct="true" data-reason="Sum of eigenvalues = Trace: 2 + (−1) + 5 = 6. Product of eigenvalues = Determinant: 2 × (−1) × 5 = −10!">Trace = 6, Determinant = −10.</button>
+            <button type="button" class="quiz-opt" data-correct="false" data-reason="Trace is the SUM (2 − 1 + 5 = 6), and Determinant is the PRODUCT (2 × (−1) × 5 = −10).">Trace = −10, Determinant = 6.</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card">
+          <p><strong>2. When reducing an augmented system <span class="m">[A | B]</span> with 3 variables to Echelon form, you get <span class="m">ρ(A) = 2</span> and <span class="m">ρ([A | B]) = 3</span>. What does this mean?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-correct="false" data-reason="Infinite solutions happen when ρ(A) = ρ([A | B]) < 3! Here the augmented rank is strictly bigger than ρ(A), meaning the bottom row says 0 = nonzero.">Infinitely many solutions with 1 free parameter.</button>
+            <button type="button" class="quiz-opt" data-correct="true" data-reason="Yes! ρ(A) < ρ([A | B]) means a bottom row has all zeros on the left and a nonzero number on the right (0 = c), making the system INCONSISTENT (No Solution)!">Inconsistent system (No Solution — bottom row gives 0 = nonzero).</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <div class="unit-footer-nav">
+        <a href="unit4.html" class="btn">← Previous: Unit 4 (Differential Equations)</a>
+        <a href="index.html" class="btn btn-primary">Back to Home &amp; Full Syllabus →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    IC Notes 2.0 · Unit 5: Matrices, Systems &amp; Eigenvalues
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

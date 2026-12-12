@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 5 Tutorial &amp; Extra Questions (30 Qs): Matrices — IC Notes 2.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-unit="tut5">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">∫</span>
+        <span>IC Notes 2.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Unit Navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="chapter0.html" class="nav-pill">Ch 0</a>
+        <a href="unit1.html" class="nav-pill">Unit 1</a>
+        <a href="unit2.html" class="nav-pill">Unit 2</a>
+        <a href="unit3.html" class="nav-pill">Unit 3</a>
+        <a href="unit4.html" class="nav-pill">Unit 4</a>
+        <a href="unit5.html" class="nav-pill">Unit 5</a>
+        <a href="tutorials.html" class="nav-pill active">📝 Tutorials</a>
+        <a href="formulas.html" class="nav-pill">📐 Formulas</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-syllabus btn-sm" data-open-syllabus>📋 Syllabus</button>
+        <button type="button" class="btn icon-btn" data-theme-toggle aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="unit-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Unit 5 Tutorial · 30 Qs</div>
+      <ul class="toc-list">
+        <li><a href="#tut5-main">Tutorial Sheet (Q1 – Q13)</a></li>
+        <li><a href="#tut5-extra">Extra Questions (Q1 – Q9)</a></li>
+        <li><a href="#tut5-extra2">Extra Questions (Q10 – Q17)</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div style="font-size:0.82rem; font-weight:700;" id="unit-progress-label">0 of 3 sections mastered (0%)</div>
+        <div class="progress-track"><div class="progress-fill" id="unit-progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="unit-hero">
+        <span class="badge">Adani University Matrices Tutorial + Extra Questions · 30 Questions · Visual Matrix Edition</span>
+        <h1>Unit 5 Tutorial: Matrices &amp; System of Linear Equations</h1>
+        <p style="margin:0; color:var(--text-muted);">
+          All 13 Main Tutorial questions and all 17 Extra Questions solved with visual matrix tables, explicit row-by-row calculations (never skipping fractions or pivots!), and transparent typo flags where the printed answer key contained slips.
+        </p>
+      </section>
+
+      <div class="unit-toolbar">
+        <input type="search" id="unit-search" class="search-input" placeholder="Search 30 Matrix problems (e.g., Q6, Q9, Extra Q13, Cayley, Rank)..." />
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="unit5.html" class="btn btn-sm">📘 Back to Unit 5 Notes</a>
+          <a href="tutorials.html" class="btn btn-primary btn-sm">All Tutorials Hub →</a>
+        </div>
+      </div>
+
+      <!-- Tutorial Q1-Q13 -->
+      <section class="lesson-section" id="tut5-main">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">PDF: Tutorial Matrices &amp; System of Linear Equations</span>
+            <h2>Main Tutorial Sheet: Q1 – Q13</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t5-s1" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q1 – Q7: Eigenvalues, 4×4 Consistency, Rank, Homogeneous Systems, Cayley-Hamilton &amp; Gauss-Jordan Inverse</span><span class="tag tag-pdf">Tutorial Q1 – Q7</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q1 – Q4 Detailed Calculations</div>
+              <div class="calc-note">
+                <strong>Q1</strong> — Find eigenvalues &amp; eigenbasis of
+                <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">−1</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">−1</span><span class="mat-cell">2</span><span class="mat-cell">−1</span></span><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">−1</span><span class="mat-cell">3</span></span></span>.<br>
+                • Trace <span class="m">S<sub>1</sub> = 3+2+3 = 8</span>; minor sum <span class="m">S<sub>2</sub> = (6−1)+(9−0)+(6−1) = 19</span>; <span class="m">|A| = 3(5) − (−1)(−3) = 12</span>.<br>
+                • Characteristic eq: <span class="m">λ<sup>3</sup> − 8λ<sup>2</sup> + 19λ − 12 = (λ−1)(λ−3)(λ−4) = 0 ⇒ λ = <strong>1, 3, 4</strong></span>.<br>
+                • Solve <span class="m">(A−λI)v = 0</span> for each root: eigenvectors are <strong><span class="m">(1, 2, 1)<sup>T</sup></span></strong> (<span class="m">λ=1</span>), <strong><span class="m">(1, 0, −1)<sup>T</sup></span></strong> (<span class="m">λ=3</span>), <strong><span class="m">(1, −1, 1)<sup>T</sup></span></strong> (<span class="m">λ=4</span>).<br><br>
+                <strong>Q2 (4×4 Consistency in λ):</strong> Swap Eq 1 &amp; Eq 2 (<span class="m">R<sub>1</sub>=[1,0,2,0|0]</span>), subtract multiples of <span class="m">R<sub>1</sub></span>: <span class="m">R<sub>2</sub>=[0,1,0,1|1]</span>, <span class="m">R<sub>3</sub>=[0,2,−1,0|λ]</span>, <span class="m">R<sub>4</sub>=[0,1,1,3|2λ]</span>. Zero Col 2 below Row 2: <span class="m">R<sub>3</sub> → R<sub>3</sub>−2R<sub>2</sub> = [0,0,−1,−2|λ−2]</span> and <span class="m">R<sub>4</sub> → R<sub>4</sub>−R<sub>2</sub> = [0,0,1,2|2λ−1]</span>. Add <span class="m">R<sub>4</sub> + R<sub>3</sub></span>: <span class="m">[0,0,0,0 | 3λ − 3]</span>! For <span class="m">0 = 3λ − 3</span> to hold, <strong><span class="m">λ = 1</span></strong>.<br><br>
+                <strong>Q3 (Ranks):</strong><br>
+                (a) <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">2</span><span class="mat-cell">3</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">4</span><span class="mat-cell">2</span></span><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">6</span><span class="mat-cell">5</span></span></span>: Notice <span class="m">R<sub>3</sub> = R<sub>1</sub> + R<sub>2</sub></span>, so <span class="m">R<sub>3</sub>−R<sub>1</sub>−R<sub>2</sub> = [0,0,0]</span> ⇒ 2 pivots ⇒ <strong>Rank = 2</strong>.<br>
+                (b) <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">−1</span><span class="mat-cell">2</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">1</span><span class="mat-cell">0</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">−1</span><span class="mat-cell">2</span><span class="mat-cell">4</span><span class="mat-cell">0</span></span></span>: All 3 rows stay non-zero (left <span class="m">3×3</span> det = <span class="m">30 ≠ 0</span>) ⇒ <strong>Rank = 3</strong>.<br>
+                (c) <span class="m">I<sub>3</sub></span> has 3 pivots ⇒ <strong>Rank = 3</strong>. &nbsp;(d) Zero matrix <span class="m">O<sub>2×2</sub></span> ⇒ <strong>Rank = 0</strong>.<br><br>
+                <strong>Q4 &amp; Q13 (5-variable Homogeneous System):</strong> Row-reducing to RREF solves <span class="m">x<sub>4</sub>=0, x<sub>3</sub>=−x<sub>5</sub>, x<sub>1</sub>=−x<sub>2</sub>−x<sub>5</sub></span>. Setting <span class="m">x<sub>2</sub>=t<sub>1</sub>, x<sub>5</sub>=t<sub>2</sub></span> gives <strong><span class="m">(−t<sub>1</sub>−t<sub>2</sub>, t<sub>1</sub>, −t<sub>2</sub>, 0, t<sub>2</sub>)</span></strong>.
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Q5 – Q7 Detailed Calculations (Including Explicit Gauss-Jordan Fractions!)</div>
+              <div class="calc-note">
+                <strong>Q5:</strong> Matrix <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">1</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">1</span><span class="mat-cell">0</span></span></span> has eigenvalues <strong>−1, −1, 2</strong> and eigenvectors <strong>(−1,1,0), (−1,0,1), (1,1,1)</strong>.<br><br>
+                <strong>Q6:</strong> For <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">6</span><span class="mat-cell">−1</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">5</span><span class="mat-cell">−1</span></span><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">1</span><span class="mat-cell">7</span></span></span>, <span class="m">S<sub>1</sub>=18, S<sub>2</sub>=104, |A|=192</span> gives <span class="m">A<sup>3</sup>−18A<sup>2</sup>+104A−192I=O</span>.<br>
+                • <span class="m">A<sup>−1</sup> = <span class="frac"><span class="n">1</span><span class="d">48</span></span></span> <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">9</span><span class="mat-cell">2</span><span class="mat-cell">−1</span></span><span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">10</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">−3</span><span class="mat-cell">−2</span><span class="mat-cell">7</span></span></span> &nbsp;|&nbsp; <span class="m">A<sup>4</sup> =</span> <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">2176</span><span class="mat-cell">−520</span><span class="mat-cell">1400</span></span><span class="mat-row"><span class="mat-cell">−1920</span><span class="mat-cell">776</span><span class="mat-cell">−1400</span></span><span class="mat-row"><span class="mat-cell">1920</span><span class="mat-cell">520</span><span class="mat-cell">2696</span></span></span>.<br><br>
+                <strong>Q7 (Gauss-Jordan Inverse of <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">1</span><span class="mat-cell">3</span></span><span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">1</span><span class="mat-cell">2</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">2</span><span class="mat-cell">3</span></span></span>):</strong><br>
+                1) Swap <span class="m">R<sub>1</sub> ↔ R<sub>3</sub></span> so top-left pivot is 1: <span class="m">R<sub>1</sub>=[1,2,3|0,0,1]</span>, <span class="m">R<sub>2</sub>=[3,1,2|0,1,0]</span>, <span class="m">R<sub>3</sub>=[2,1,3|1,0,0]</span>.<br>
+                2) Zero Col 1 below Row 1: <span class="m">R<sub>2</sub>−3R<sub>1</sub> = [0,−5,−7|0,1,−3]</span> and <span class="m">R<sub>3</sub>−2R<sub>1</sub> = [0,−3,−3|1,0,−2]</span>.<br>
+                3) Divide <span class="m">R<sub>3</sub></span> by −3 and swap with <span class="m">R<sub>2</sub></span>: <span class="m">R<sub>2</sub>=[0,1,1|−1/3, 0, 2/3]</span>.<br>
+                4) Zero <span class="m">−5</span> in Row 3 via <span class="m">R<sub>3</sub>+5R<sub>2</sub> = [0,0,−2 | −5/3, 1, 1/3]</span>; divide by <span class="m">−2</span>: <span class="m">[0,0,1 | 5/6, −1/2, −1/6]</span>.<br>
+                5) Sweep upward (<span class="m">R<sub>2</sub>−R<sub>3</sub></span> and <span class="m">R<sub>1</sub>−3R<sub>3</sub>−2R<sub>2</sub></span>):
+              </div>
+              <div class="mb">
+                A<sup>−1</sup> = <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">−<span class="frac"><span class="n">1</span><span class="d">6</span></span></span><span class="mat-cell"><span class="frac"><span class="n">1</span><span class="d">2</span></span></span><span class="mat-cell">−<span class="frac"><span class="n">1</span><span class="d">6</span></span></span></span><span class="mat-row"><span class="mat-cell">−<span class="frac"><span class="n">7</span><span class="d">6</span></span></span><span class="mat-cell"><span class="frac"><span class="n">1</span><span class="d">2</span></span></span><span class="mat-cell"><span class="frac"><span class="n">5</span><span class="d">6</span></span></span></span><span class="mat-row"><span class="mat-cell"><span class="frac"><span class="n">5</span><span class="d">6</span></span></span><span class="mat-cell">−<span class="frac"><span class="n">1</span><span class="d">2</span></span></span><span class="mat-cell">−<span class="frac"><span class="n">1</span><span class="d">6</span></span></span></span></span>
+              </div>
+            </div>
+            <div class="final-ans">Q1–Q7 step-by-step calculations and fractions verified!</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Q8 – Q13: Parameter λ/μ, Q9 Handout Typo Fix, REF Rank, Gauss Elimination &amp; A¹³</span><span class="tag tag-pdf">Tutorial Q8 – Q13</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Q8 – Q13 Complete Solutions</div>
+              <div class="calc-note">
+                <strong>Q8 (2x+3y+5z=9, 7x+3y−2z=8, 2x+3y+λz=μ):</strong> <span class="m">R<sub>3</sub>−R<sub>1</sub> ⇒ (λ−5)z = μ−9</span>.<br>
+                (1) No solution: <span class="m">λ=5, μ ≠ 9</span>. &nbsp;(2) Unique: <span class="m">λ ≠ 5</span> (any <span class="m">μ</span>). &nbsp;(3) Infinite: <span class="m">λ=5, μ = 9</span>.<br><br>
+                <strong>Q9 (Gauss-Jordan Inverse — Handout Typo Corrected!):</strong> Given <span class="m">A =</span>
+                <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">3</span><span class="mat-cell">4</span></span><span class="mat-row"><span class="mat-cell">4</span><span class="mat-cell">3</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">2</span><span class="mat-cell">4</span></span></span>.<br>
+                Here <span class="m">det(A) = −5</span>. Computing the exact Gauss-Jordan reduction gives:<br>
+              </div>
+              <div class="mb">
+                True A<sup>−1</sup> = <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell"><span class="frac"><span class="n">4</span><span class="d">5</span></span></span><span class="mat-cell"><span class="frac"><span class="n">9</span><span class="d">5</span></span></span></span><span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">−<span class="frac"><span class="n">4</span><span class="d">5</span></span></span><span class="mat-cell">−<span class="frac"><span class="n">14</span><span class="d">5</span></span></span></span><span class="mat-row"><span class="mat-cell"><strong>−1</strong></span><span class="mat-cell"><strong><span class="frac"><span class="n">1</span><span class="d">5</span></span></strong></span><span class="mat-cell"><strong><span class="frac"><span class="n">6</span><span class="d">5</span></span></strong></span></span></span>
+              </div>
+              <div class="calc-note">
+                <em>Verify Row 1 of A × Col 1 of A⁻¹:</em> <span class="m">2(−2)+3(3)+4(−1) = −4+9−4 = +1</span>! The printed handout row 3 <span class="m">[−1/2, 5/2, 0]</span> gives <span class="m">2(−2)+3(3)+4(−1/2) = 3 ≠ 1</span>, proving the printed row 3 was a handout typo!<br><br>
+                <strong>Q10:</strong> <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">5</span><span class="mat-cell">3</span><span class="mat-cell">−2</span></span><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">0</span><span class="mat-cell">4</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">4</span><span class="mat-cell">8</span><span class="mat-cell">9</span><span class="mat-cell">−1</span></span></span> → <span class="m">R<sub>2</sub>−2R<sub>1</sub>=[0,−10,−2,5]</span>, <span class="m">R<sub>3</sub>−4R<sub>1</sub>=[0,−12,−3,7]</span> → clearing Col 2 leaves Row 3 <span class="m">[0,0,−3/5,1]</span> ⇒ 3 pivots ⇒ <strong>Rank = 3</strong>.<br>
+                <strong>Q11 (X+Y+2Z=9, 2X+4Y−3Z=1, 3X+6Y−5Z=0):</strong> <span class="m">R<sub>2</sub>−2R<sub>1</sub>⇒2Y−7Z=−17</span>; <span class="m">R<sub>3</sub>−3R<sub>1</sub>⇒3Y−11Z=−27</span>; <span class="m">2R<sub>3</sub>−3R<sub>2</sub>⇒−Z=−3 ⇒ Z=3</span>, back-sub <span class="m">Y=2, X=1</span> ⇒ <strong>(1, 2, 3)</strong>.<br>
+                <strong>Q12 &amp; Q13:</strong> <span class="m">A<sup>13</sup></span> worked visually in Unit 5 Lesson 5.7; Q13 matches Q4!
+              </div>
+            </div>
+            <div class="final-ans">All 13 Main Tutorial problems verified!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Extra Questions Q1-Q9 -->
+      <section class="lesson-section" id="tut5-extra">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">PDF: Extra Questions · Part 1</span>
+            <h2>Extra Questions: Q1 – Q9</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t5-s2" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Extra Questions Q1 – Q9 (Including Verified Sign/Typo Flags)</span><span class="tag tag-pdf">Extra Q1 – Q9</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Extra Q1 – Q5</div>
+              <div class="calc-note">
+                <strong>Extra Q1 (Gauss-Jordan of <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">−1</span><span class="mat-cell">1</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">1</span><span class="mat-cell">0</span></span></span>):</strong><br>
+                • <span class="m">R<sub>2</sub> → R<sub>2</sub> + R<sub>1</sub> = [0, 1, 2 | 1, 1, 0]</span>; then <span class="m">R<sub>3</sub> → R<sub>3</sub> − R<sub>2</sub> = [0, 0, −2 | −1, −1, 1]</span>.<br>
+                • Divide <span class="m">R<sub>3</sub></span> by <span class="m">−2</span>: <span class="m">[0, 0, 1 | 1/2, 1/2, −1/2]</span>. Sweep up: <span class="m">R<sub>2</sub> − 2R<sub>3</sub> = [0, 1, 0 | 0, 0, 1]</span>, and <span class="m">R<sub>1</sub> − R<sub>3</sub> = [1, 0, 0 | <strong>+1/2</strong>, −1/2, 1/2]</span>!<br>
+                <em>Typo flag:</em> Printed key wrote <span class="m">−1/2</span> in top-left entry, where check Row 1 × Col 1 = <span class="m">1(+1/2)+0+1(+1/2) = +1</span> proves <strong>+1/2</strong>!<br><br>
+                <strong>Extra Q2:</strong> Inverse of <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">2</span><span class="mat-cell">3</span></span><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">5</span><span class="mat-cell">3</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">0</span><span class="mat-cell">8</span></span></span> (<span class="m">|A|=−1</span>) is <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">−40</span><span class="mat-cell">16</span><span class="mat-cell">9</span></span><span class="mat-row"><span class="mat-cell">13</span><span class="mat-cell">−5</span><span class="mat-cell">−3</span></span><span class="mat-row"><span class="mat-cell">5</span><span class="mat-cell">−2</span><span class="mat-cell">−1</span></span></span> (<em>handout labeled result "A" instead of "A⁻¹"</em>).<br>
+                <strong>Extra Q3 (4×4 Gauss-Jordan):</strong> Reduces to 3 pivots, free <span class="m">x<sub>4</sub>=t</span> ⇒ <strong><span class="m">(−2t−5, 3t+2, 2t+3, t)</span></strong>.<br>
+                <strong>Extra Q4:</strong> Upper triangular <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">−5</span><span class="mat-cell">4</span><span class="mat-cell">34</span></span><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">0</span><span class="mat-cell">4</span></span><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">0</span><span class="mat-cell">4</span></span></span> has eigenvalues <strong>−5, 0, 4</strong> ⇒ <strong>NOT invertible</strong> (<span class="m">0</span> eigenvalue means <span class="m">|A|=0</span>).<br>
+                <strong>Extra Q5 (<span class="m">x<sub>1</sub>−2x<sub>2</sub>+3x<sub>3</sub>=−2</span> etc.):</strong> Notice Eq 1 missing <span class="m">x<sub>3</sub></span> typo in PDF! Solving gives <strong><span class="m">(−t−4, t−1, t)</span></strong>.
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Extra Q6 – Q9 (Parameter a, Rank, Inverse &amp; Diagonalizing Typo Fix)</div>
+              <div class="calc-note">
+                <strong>Extra Q6:</strong> Subtract (Eq 1 + Eq 2) from Eq 3 ⇒ <span class="m">(a<sup>2</sup>−16)z = a−4 ⇒ (a−4)(a+4)z = a−4</span>. (a) <span class="m">a=−4</span>: None; (b) <span class="m">a ≠ ±4</span>: Unique; (c) <span class="m">a=4</span>: Infinite.<br>
+                <strong>Extra Q7:</strong> Row 3 = Row 1 + Row 2 ⇒ 2 pivots ⇒ <strong>Rank = 2</strong>.<br>
+                <strong>Extra Q8:</strong> Swap Row 1 &amp; Row 3 of <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">1</span><span class="mat-cell">−1</span></span><span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">1</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">2</span><span class="mat-cell">−1</span></span></span>, Gauss-Jordan ⇒ <span class="m">A<sup>−1</sup> =</span> <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">1</span><span class="mat-cell">−2</span></span><span class="mat-row"><span class="mat-cell">−4</span><span class="mat-cell">−1</span><span class="mat-cell">3</span></span><span class="mat-row"><span class="mat-cell">−5</span><span class="mat-cell">−1</span><span class="mat-cell">3</span></span></span>.<br>
+                <strong>Extra Q9 (Diagonalize <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">−4</span><span class="mat-cell">−6</span></span><span class="mat-row"><span class="mat-cell">3</span><span class="mat-cell">5</span></span></span> — Handout P Typo Fixed!):</strong> <span class="m">λ<sup>2</sup>−λ−2 = 0 ⇒ λ = 2, −1</span> (<span class="m">D = diag(2, −1)</span>). Solving <span class="m">(A−2I)v=0</span> gives <span class="m">[1, −1]<sup>T</sup></span>; <span class="m">(A+I)v=0</span> gives <span class="m">[−2, 1]<sup>T</sup></span> ⇒ exact modal matrix <strong><span class="m">P =</span> <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">−2</span></span><span class="mat-row"><span class="mat-cell">−1</span><span class="mat-cell">1</span></span></span></strong>! (<em>Handout printed <span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">5</span><span class="mat-cell">6</span></span><span class="mat-row"><span class="mat-cell">−3</span><span class="mat-cell">−4</span></span></span> fails A P = P D check!</em>)
+              </div>
+            </div>
+            <div class="final-ans">Every inverse and modal matrix P verified by direct multiplication!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Extra Questions Q10-Q17 -->
+      <section class="lesson-section" id="tut5-extra2">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">PDF: Extra Questions · Part 2</span>
+            <h2>Extra Questions: Q10 – Q17</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="t5-s3" /> Understood</label>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span class="example-title">Extra Questions Q10 – Q17 Complete Solutions</span><span class="tag tag-pdf">Extra Q10 – Q17</span></div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Extra Q10 – Q17 Complete Arithmetic</div>
+              <div class="calc-note">
+                <strong>Extra Q10 (<span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">1</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">2</span><span class="mat-cell">−1</span></span><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">1</span><span class="mat-cell">0</span></span></span>):</strong> Eigenvalues <strong>1, 1, 2</strong>. For <span class="m">λ=1</span>, <span class="m">(A−I)v=0</span> gives <span class="m">y=z, x=−2z</span> ⇒ <strong><span class="m">(−2, 1, 1)<sup>T</sup></span></strong> (<em>handout printed (−3,1,1)</em>); for <span class="m">λ=2</span> ⇒ <strong><span class="m">(1, 0, 0)<sup>T</sup></span></strong>.<br>
+                <strong>Extra Q11:</strong> Subtract <span class="m">R<sub>3</sub>−2R<sub>1</sub> ⇒ Z = 1</span>; back-sub <span class="m">Y=−5, X=23</span> ⇒ <strong>(23, −5, 1)</strong>.<br>
+                <strong>Extra Q12:</strong> Add Eq 1 + Eq 2 ⇒ <span class="m">2z=2 ⇒ z=1</span>; back-sub <span class="m">x=1, y=2</span> ⇒ <strong>(1, 2, 1)</strong>.<br>
+                <strong>Extra Q13 (<span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">−12</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">−5</span></span></span>):</strong> True eigenvalues <strong>−1, −2</strong> (<em>handout printed −1, 2</em>); eigenvectors <strong>(4,1)<sup>T</sup>, (3,1)<sup>T</sup></strong>.<br>
+                <strong>Extra Q14 (<span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">2</span></span><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">4</span></span></span>):</strong> Eigenvalues of <span class="m">A</span> are <strong>1, 4</strong>; eigenvalues of <span class="m">A<sup>−1</sup></span> are reciprocals <strong>1, 1/4</strong>.<br>
+                <strong>Extra Q15 (<span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">2</span><span class="mat-cell">2</span></span><span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">2</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">−1</span><span class="mat-cell">2</span><span class="mat-cell">2</span></span></span>):</strong> Eigenvalues <strong>1, 2, 2</strong>; eigenvectors <strong>(−1, −1, 1)<sup>T</sup></strong> (<span class="m">λ=1</span>) and <strong>(2, 1, 0)<sup>T</sup></strong> (<span class="m">λ=2</span>).<br>
+                <strong>Extra Q16 (<span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">2</span><span class="mat-cell">−1</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">4</span><span class="mat-cell">5</span><span class="mat-cell">−3</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">−4</span><span class="mat-cell">7</span></span></span>):</strong> <span class="m">|A| = 2(35−12) + 1(28+3) = 46 + 31 = 77 ≠ 0</span> ⇒ <strong>Rank = 3</strong>.<br>
+                <strong>Extra Q17 (<span class="mat-sq mat-box"><span class="mat-row"><span class="mat-cell">4</span><span class="mat-cell">0</span><span class="mat-cell">1</span></span><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">1</span><span class="mat-cell">0</span></span><span class="mat-row"><span class="mat-cell">−2</span><span class="mat-cell">0</span><span class="mat-cell">1</span></span></span>):</strong> Characteristic eq is <strong><span class="m">λ<sup>3</sup> − 6λ<sup>2</sup> + 11λ − 6 = 0</span></strong> (<em>fixes missing <span class="m">λ</span> after 11 in handout!</em>); verify <span class="m">A<sup>3</sup>−6A<sup>2</sup>+11A−6I=O</span>.
+              </div>
+            </div>
+            <div class="final-ans">All 30 Unit 5 Tutorial &amp; Extra Questions completed with visual matrices &amp; typo fixes!</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="unit-footer-nav">
+        <a href="tut-unit4.html" class="btn">← Previous: Unit 4 Tutorials</a>
+        <a href="tutorials.html" class="btn btn-primary">Back to Tutorials Hub →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    IC Notes 2.0 · Unit 5 Official Matrices Tutorial &amp; Extra Questions (30 Questions)
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

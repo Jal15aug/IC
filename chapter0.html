@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 0: Zero-Knowledge Foundations &amp; Indeterminate Forms — IC Notes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-unit="ch0">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">∫</span>
+        <span>IC Notes · Zero-Knowledge Calculus</span>
+      </a>
+      <nav class="nav-links" aria-label="Unit Navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="chapter0.html" class="nav-pill active">Ch 0</a>
+        <a href="unit1.html" class="nav-pill">Unit 1</a>
+        <a href="unit2.html" class="nav-pill">Unit 2</a>
+        <a href="unit3.html" class="nav-pill">Unit 3</a>
+        <a href="unit4.html" class="nav-pill">Unit 4</a>
+        <a href="unit5.html" class="nav-pill">Unit 5</a>
+        <a href="tutorials.html" class="nav-pill">📝 Tutorials</a>
+        <a href="formulas.html" class="nav-pill">📐 Formulas</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-syllabus btn-sm" data-open-syllabus>📋 Syllabus</button>
+        <button type="button" class="btn icon-btn" data-theme-toggle aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="unit-layout">
+    <!-- Sticky Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-title">Chapter 0 Map</div>
+      <ul class="toc-list">
+        <li><a href="#numbers-signs">0.1 Numbers, Signs &amp; Equations</a></li>
+        <li><a href="#fractions">0.2 Fractions from Scratch</a></li>
+        <li><a href="#algebra-exp">0.3 Exponents, Factorials &amp; Logs</a></li>
+        <li><a href="#calc-basics">0.4 Functions, Derivatives &amp; Integrals</a></li>
+        <li><a href="#indeterminate">0.5 What Are Indeterminate Forms?</a></li>
+        <li><a href="#lhospital">0.6 L’Hospital’s Rule (All 7 Types)</a></li>
+        <li><a href="#ch0-quiz">0.7 Quick Check</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div style="font-size:0.82rem; font-weight:700;" id="unit-progress-label">0 of 6 lessons understood (0%)</div>
+        <div class="progress-track"><div class="progress-fill" id="unit-progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-col">
+      <section class="unit-hero">
+        <span class="badge badge-warn">Pre-Requisite Chapter · Absolute Zero Start</span>
+        <h1>Chapter 0: Math from Scratch &amp; Indeterminate Forms</h1>
+        <p style="margin:0; color:var(--text-muted);">
+          Before tackling Units 1–5, let us build every single brick from the ground up: numbers, signs, fractions, powers, factoring, logarithms, derivatives, integrals (including the Fundamental Theorem of Calculus), and L’Hospital’s Rule for all 7 indeterminate forms. Nothing is assumed.
+        </p>
+      </section>
+
+      <div class="unit-toolbar">
+        <input type="search" id="unit-search" class="search-input" placeholder="Filter topics in Chapter 0..." />
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="tutorials.html" class="btn btn-sm">📝 Tutorials Hub</a>
+          <a href="unit1.html" class="btn btn-primary btn-sm">Next: Unit 1 (Improper Integrals) →</a>
+        </div>
+      </div>
+
+      <!-- Lesson 0.1 -->
+      <section class="lesson-section" id="numbers-signs">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 0.1</span>
+            <h2>Numbers, Signs, Operations &amp; Solving Equations</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="ch0-l1" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 Starting from Zero: What Are Numbers and Signs?</div>
+          <p>Think of a straight horizontal line extending left and right forever. In the center sits <strong>0</strong> (zero, meaning "nothing").</p>
+          <ul>
+            <li>Numbers to the <strong>right</strong> of 0 are <strong>positive</strong>: <span class="m">1, 2, 3, 4, …</span> (for example, having ₹5).</li>
+            <li>Numbers to the <strong>left</strong> of 0 are <strong>negative</strong>: <span class="m">−1, −2, −3, …</span> (for example, owing ₹5).</li>
+            <li><strong>Counting numbers (Natural numbers <span class="m">ℕ</span>)</strong>: <span class="m">1, 2, 3, 4, …</span></li>
+            <li><strong>Real numbers (<span class="m">ℝ</span>)</strong>: every single point on that continuous line—whole numbers, negatives, fractions like <span class="m">1/2</span>, decimals like <span class="m">0.25</span>, and special numbers like <span class="m">π ≈ 3.14159</span> and <span class="m">e ≈ 2.71828</span>.</li>
+          </ul>
+        </div>
+
+        <div class="box box-sym">
+          <div class="box-title">🔎 Symbol Decoder: Arithmetic &amp; Comparison Signs</div>
+          <div class="sym-grid">
+            <div class="sym-item"><span class="sym-glyph">+</span><strong>Plus (Add):</strong> Combine quantities together.</div>
+            <div class="sym-item"><span class="sym-glyph">−</span><strong>Minus (Subtract / Negative):</strong> Take away, or reverse direction to the opposite side of 0.</div>
+            <div class="sym-item"><span class="sym-glyph">× or ·</span><strong>Multiply:</strong> Repeated addition. <span class="m">3 × 4</span> means <span class="m">4 + 4 + 4 = 12</span>. In algebra, <span class="m">2x</span> means <span class="m">2 × x</span>.</div>
+            <div class="sym-item"><span class="sym-glyph">÷ or /</span><strong>Divide:</strong> Split into equal parts. <span class="m">6 / 2 = 3</span> because 6 split into 2 equal groups gives 3 per group.</div>
+            <div class="sym-item"><span class="sym-glyph">=</span><strong>Equals:</strong> A balanced scale—the left side and right side have the exact same value.</div>
+            <div class="sym-item"><span class="sym-glyph">&lt; , ≤</span><strong>Less than / Less than or equal:</strong> <span class="m">2 &lt; 5</span> means 2 is strictly smaller than 5.</div>
+            <div class="sym-item"><span class="sym-glyph">&gt; , ≥</span><strong>Greater than / Greater than or equal:</strong> <span class="m">5 &gt; 2</span> means 5 is larger than 2.</div>
+            <div class="sym-item"><span class="sym-glyph">|a|</span><strong>Absolute Value:</strong> Distance of <span class="m">a</span> from 0 (always 0 or positive). <span class="m">|−5| = 5</span> and <span class="m">|5| = 5</span>.</div>
+          </div>
+        </div>
+
+        <h3>The Sign Rules (Why Two Minus Signs Make a Plus)</h3>
+        <div class="box box-why">
+          <div class="box-title">💡 Why Do Sign Rules Work?</div>
+          <p>Think of a minus sign <span class="m">−</span> as meaning <strong>"flip to the opposite direction"</strong>.</p>
+          <ul>
+            <li><strong>Positive × Positive = Positive:</strong> <span class="m">(+3) × (+2) = +6</span>.</li>
+            <li><strong>Positive × Negative = Negative:</strong> <span class="m">(+3) × (−2) = −6</span> (owing ₹2 three times means owing ₹6).</li>
+            <li><strong>Negative × Negative = Positive:</strong> <span class="m">−(−5) = +5</span>. Why? Flipping once turns <span class="m">+5</span> into <span class="m">−5</span>; flipping a <em>second</em> time turns <span class="m">−5</span> right back into <span class="m">+5</span>! In the same way, <span class="m">(−3) × (−2) = +6</span>.</li>
+            <li><strong>When multiplying or dividing two numbers:</strong> Same signs give <strong>+</strong>; opposite signs give <strong>−</strong>.</li>
+          </ul>
+        </div>
+
+        <h3>Order of Operations (Which Operation Goes First?)</h3>
+        <p>If an expression has several operations like <span class="m">2 + 3 × 4</span>, we do NOT just read blindly left to right. The universal agreement is:</p>
+        <ol>
+          <li><strong>Brackets / Parentheses <span class="m">( … )</span></strong> first (inside-out).</li>
+          <li><strong>Exponents / Powers &amp; Roots</strong> next (like <span class="m">3² = 9</span> or <span class="m">√9 = 3</span>).</li>
+          <li><strong>Multiplication and Division</strong> (from left to right).</li>
+          <li><strong>Addition and Subtraction</strong> (from left to right).</li>
+        </ol>
+        <p>Example: In <span class="m">2 + 3 × 4</span>, multiplication goes before addition: <span class="m">3 × 4 = 12</span>, then <span class="m">2 + 12 = 14</span>.</p>
+
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-warmup">Warm-Up Example 0.1</span><strong>Solving a Linear Equation Step-by-Step</strong></div>
+          </div>
+          <div class="example-problem">Solve for the unknown number <span class="m">x</span> in <span class="m">2x + 4 = 10</span>.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Step 1: Understand what the equation says</div>
+              <div class="step-why">Goal: Keep the balance scale equal while isolating x on the left side.</div>
+              <p>We have <span class="m">2x + 4 = 10</span>. Here <span class="m">2x</span> means <span class="m">2 × x</span>. Right now, <span class="m">+ 4</span> is next to <span class="m">2x</span>. To remove <span class="m">+ 4</span> without breaking the balance, we subtract 4 from <strong>BOTH</strong> sides.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 2: Subtract 4 from both sides</div>
+              <div class="step-why">Why: Doing the same subtraction to both sides keeps the two sides equal.</div>
+              <p>Left side: <span class="m">2x + 4 − 4</span>. Since <span class="m">4 − 4 = 0</span>, the left side becomes <span class="m">2x + 0 = 2x</span>.</p>
+              <p>Right side: <span class="m">10 − 4 = 6</span>.</p>
+              <p>Now our equation is: <span class="m">2x = 6</span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 3: Divide both sides by 2</div>
+              <div class="step-why">Why: x is multiplied by 2. Division is the opposite of multiplication, so dividing by 2 leaves x alone.</div>
+              <p>Left side: <span class="m">2x ÷ 2 = x</span> (because <span class="m">2 ÷ 2 = 1</span>, and <span class="m">1 × x = x</span>).</p>
+              <p>Right side: <span class="m">6 ÷ 2 = 3</span>.</p>
+              <div class="final-ans">Check: Put x = 3 back into 2x + 4: 2 × 3 + 4 = 6 + 4 = 10. Correct! So <strong>x = 3</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lesson 0.2 -->
+      <section class="lesson-section" id="fractions">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 0.2</span>
+            <h2>Fractions from Scratch (No Shortcuts!)</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="ch0-l2" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🍕 What Is a Fraction?</div>
+          <p>A fraction <span class="m"><span class="frac"><span class="n">a</span><span class="d">b</span></span></span> means: cut 1 whole pizza into <strong><span class="m">b</span> equal slices</strong> (the bottom number, called the <strong>denominator</strong>), and take <strong><span class="m">a</span> of those slices</strong> (the top number, called the <strong>numerator</strong>). Note: You can NEVER divide by zero (<span class="m">b ≠ 0</span>), because cutting a pizza into 0 slices makes no sense!</p>
+        </div>
+
+        <h3>Four Core Fraction Rules (With Full Arithmetic)</h3>
+        <ol>
+          <li>
+            <strong>Same Value, Different Cut (Equivalent Fractions):</strong> Multiplying (or dividing) BOTH top and bottom by the same non-zero number keeps the exact same amount of pizza:
+            <div class="mb"><span class="frac"><span class="n">1</span><span class="d">2</span></span> = <span class="frac"><span class="n">1 × 3</span><span class="d">2 × 3</span></span> = <span class="frac"><span class="n">3</span><span class="d">6</span></span> &nbsp;&nbsp;(half a pizza is the same as 3 out of 6 slices!)</div>
+          </li>
+          <li>
+            <strong>Adding or Subtracting Fractions:</strong> You can ONLY add or subtract slices of the <em>same size</em> (same denominator!). If the denominators are different, make them match first.
+            <div class="box box-calc">
+              <div class="box-title">🧮 Micro-Calculation: Compute <span class="m"><span class="frac"><span class="n">1</span><span class="d">4</span></span> − <span class="frac"><span class="n">1</span><span class="d">3</span></span></span> (used later in Unit 2 &amp; Unit 3!)</div>
+              <p>Step 1: Denominators are <span class="m">4</span> and <span class="m">3</span>. A common multiple of 4 and 3 is <span class="m">4 × 3 = 12</span>.</p>
+              <p>Step 2: Turn <span class="m">1/4</span> into twelfths by multiplying top and bottom by 3: <span class="m"><span class="frac"><span class="n">1 × 3</span><span class="d">4 × 3</span></span> = <span class="frac"><span class="n">3</span><span class="d">12</span></span></span>.</p>
+              <p>Step 3: Turn <span class="m">1/3</span> into twelfths by multiplying top and bottom by 4: <span class="m"><span class="frac"><span class="n">1 × 4</span><span class="d">3 × 4</span></span> = <span class="frac"><span class="n">4</span><span class="d">12</span></span></span>.</p>
+              <p>Step 4: Now subtract the tops while keeping the bottom 12: <span class="m"><span class="frac"><span class="n">3</span><span class="d">12</span></span> − <span class="frac"><span class="n">4</span><span class="d">12</span></span> = <span class="frac"><span class="n">3 − 4</span><span class="d">12</span></span> = −<span class="frac"><span class="n">1</span><span class="d">12</span></span></span>.</p>
+            </div>
+          </li>
+          <li>
+            <strong>Multiplying Fractions:</strong> Multiply top × top, and bottom × bottom:
+            <div class="mb"><span class="frac"><span class="n">a</span><span class="d">b</span></span> × <span class="frac"><span class="n">c</span><span class="d">d</span></span> = <span class="frac"><span class="n">a × c</span><span class="d">b × d</span></span> &nbsp;&nbsp;|&nbsp;&nbsp; Example: <span class="frac"><span class="n">3</span><span class="d">2</span></span> × <span class="frac"><span class="n">√π</span><span class="d">2</span></span> = <span class="frac"><span class="n">3√π</span><span class="d">2 × 2</span></span> = <span class="frac"><span class="n">3√π</span><span class="d">4</span></span></div>
+          </li>
+          <li>
+            <strong>Dividing by a Fraction ("Flip and Multiply"):</strong> Dividing by <span class="m"><span class="frac"><span class="n">c</span><span class="d">d</span></span></span> is the exact same as multiplying by its flipped version <span class="m"><span class="frac"><span class="n">d</span><span class="d">c</span></span></span> (called the <strong>reciprocal</strong>). Why? Because if you divide 5 pizzas into quarters (<span class="m">5 ÷ 1/4</span>), each pizza gives 4 quarters, so 5 pizzas give <span class="m">5 × 4 = 20</span> pieces!
+            <div class="box box-calc">
+              <div class="box-title">🧮 Micro-Calculation: Compute <span class="m"><span class="frac"><span class="n">5</span><span class="d">5/4</span></span></span> (appears in Unit 2 Geometric Series!)</div>
+              <p>Rewrite <span class="m">5</span> as <span class="m">5/1</span>. Dividing by <span class="m">5/4</span> means multiplying by its reciprocal <span class="m">4/5</span>:</p>
+              <p><span class="m"><span class="frac"><span class="n">5</span><span class="d">1</span></span> × <span class="frac"><span class="n">4</span><span class="d">5</span></span> = <span class="frac"><span class="n">5 × 4</span><span class="d">1 × 5</span></span> = <span class="frac"><span class="n">20</span><span class="d">5</span></span> = 4</span>.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="box box-warn">
+          <div class="box-title">⚠️ Common Mistake to Avoid with Fractions</div>
+          <p>Never cancel across a <strong>plus (+)</strong> or <strong>minus (−)</strong> sign! For example, <span class="m"><span class="frac"><span class="n">x + 2</span><span class="d">x</span></span></span> is <strong>NOT</strong> equal to <span class="m">2</span>! You can only cancel common factors that <em>multiply</em> the entire top and entire bottom, such as <span class="m"><span class="frac"><span class="n">x(1 − m)</span><span class="d">x(1 + m)</span></span> = <span class="frac"><span class="n">1 − m</span><span class="d">1 + m</span></span></span> (when <span class="m">x ≠ 0</span>).</p>
+        </div>
+      </section>
+
+      <!-- Lesson 0.3 -->
+      <section class="lesson-section" id="algebra-exp">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 0.3</span>
+            <h2>Algebraic Identities, Exponents, Factorials &amp; Logarithms</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="ch0-l3" /> Understood</label>
+        </div>
+
+        <h3>1. Exponents (Powers) from Zero</h3>
+        <p>Writing <span class="m">x³</span> is shorthand for multiplying <span class="m">x</span> by itself 3 times: <span class="m">x × x × x</span>. Here <span class="m">x</span> is the <strong>base</strong> and <span class="m">3</span> is the <strong>exponent</strong> (power).</p>
+        <ul>
+          <li><strong>Multiplying same base:</strong> <span class="m">xᵃ · xᵇ = xᵃ⁺ᵇ</span>. Why? <span class="m">x² · x³ = (x·x)·(x·x·x) = x⁵ = x²⁺³</span>.</li>
+          <li><strong>Dividing same base:</strong> <span class="m"><span class="frac"><span class="n">xᵃ</span><span class="d">xᵇ</span></span> = xᵃ⁻ᵇ</span> (for <span class="m">x ≠ 0</span>).</li>
+          <li><strong>Power of zero:</strong> <span class="m">x⁰ = 1</span> (for <span class="m">x ≠ 0</span>). Why? <span class="m"><span class="frac"><span class="n">x²</span><span class="d">x²</span></span> = x²⁻² = x⁰</span>, and any nonzero number divided by itself is <span class="m">1</span>!</li>
+          <li><strong>Negative power:</strong> <span class="m">x⁻ⁿ = <span class="frac"><span class="n">1</span><span class="d">xⁿ</span></span></span>. Why? <span class="m">x⁻² = x⁰⁻² = <span class="frac"><span class="n">x⁰</span><span class="d">x²</span></span> = <span class="frac"><span class="n">1</span><span class="d">x²</span></span></span>. So a negative exponent sends the term to the denominator!</li>
+          <li><strong>Fractional power (Roots):</strong> <span class="m">x¹/² = √x</span> (the number that squares to <span class="m">x</span>), <span class="m">x¹/³ = ³√x</span> (cube root), and <span class="m">xᵃ/ᵇ = (ᵇ√x)ᵃ</span>.</li>
+          <li><strong>Power of a power:</strong> <span class="m">(xᵃ)ᵇ = xᵃ·ᵇ</span>.</li>
+        </ul>
+
+        <h3>2. Essential Algebraic Identities (Derived Step-by-Step)</h3>
+        <div class="box box-calc">
+          <div class="box-title">🧮 Where Do (a + b)², (a − b)², and (a + b)(a − b) Come From?</div>
+          <p><strong>Identity 1:</strong> <span class="m">(a + b)² = (a + b)(a + b)</span>. Multiply each term in the first bracket by each term in the second:</p>
+          <p><span class="m">= a·a + a·b + b·a + b·b = a² + ab + ab + b² = <strong>a² + 2ab + b²</strong></span>.</p>
+          <p><strong>Identity 2:</strong> <span class="m">(a − b)² = (a − b)(a − b) = a·a − a·b − b·a + (−b)(−b) = <strong>a² − 2ab + b²</strong></span>.</p>
+          <p><strong>Identity 3 (Difference of Squares):</strong> <span class="m">(a + b)(a − b) = a·a − a·b + b·a − b·b = a² − ab + ab − b² = <strong>a² − b²</strong></span>. (Notice <span class="m">−ab + ab = 0</span>!)</p>
+        </div>
+
+        <h3>3. How to Factor a Quadratic Expression (e.g., <span class="m">m² − 5m + 6 = 0</span>)</h3>
+        <p>You will see equations like <span class="m">m² − 5m + 6 = 0</span> in Unit 4 and Unit 5. Here is how we factor them from scratch:</p>
+        <ol>
+          <li>We want two numbers <span class="m">p</span> and <span class="m">q</span> such that <span class="m">(m + p)(m + q) = m² + (p + q)m + p·q</span>.</li>
+          <li>Comparing with <span class="m">m² − 5m + 6</span>, we need two numbers that <strong>multiply to +6</strong> and <strong>add to −5</strong>.</li>
+          <li>List factor pairs of <span class="m">+6</span>: <span class="m">(1, 6)</span> adds to <span class="m">7</span>; <span class="m">(2, 3)</span> adds to <span class="m">5</span>; <span class="m">(−2, −3)</span> multiplies to <span class="m">(−2)(−3) = +6</span> and adds to <span class="m">−2 + (−3) = −5</span>. Bingo!</li>
+          <li>So <span class="m">m² − 5m + 6 = (m − 2)(m − 3) = 0</span>.</li>
+          <li>Why does <span class="m">(m − 2)(m − 3) = 0</span> give <span class="m">m = 2</span> or <span class="m">m = 3</span>? Because if two numbers multiply to give 0, at least one of them MUST be 0! Either <span class="m">m − 2 = 0 ⇒ m = 2</span>, or <span class="m">m − 3 = 0 ⇒ m = 3</span>.</li>
+        </ol>
+
+        <h3>4. Factorials (<span class="m">n!</span>) and Natural Logarithm (<span class="m">ln x</span>)</h3>
+        <ul>
+          <li><strong>Factorial <span class="m">n!</span>:</strong> Multiply every counting integer from <span class="m">n</span> down to <span class="m">1</span>.
+            <br><span class="m">1! = 1</span>, &nbsp;<span class="m">2! = 2 × 1 = 2</span>, &nbsp;<span class="m">3! = 3 × 2 × 1 = 6</span>, &nbsp;<span class="m">4! = 4 × 3 × 2 × 1 = 24</span>, &nbsp;and by convention <span class="m">0! = 1</span>.
+            <br>Crucial trick: <span class="m">(n + 1)! = (n + 1) × n!</span> (for example, <span class="m">5! = 5 × 4!</span>). That lets us cancel <span class="m">n!</span> inside <span class="m"><span class="frac"><span class="n">n!</span><span class="d">(n+1)!</span></span> = <span class="frac"><span class="n">n!</span><span class="d">(n+1)·n!</span></span> = <span class="frac"><span class="n">1</span><span class="d">n+1</span></span></span>!</li>
+          <li><strong>Euler’s Number <span class="m">e</span> &amp; Natural Log <span class="m">ln(x)</span>:</strong>
+            <br><span class="m">e ≈ 2.71828</span> is a special constant in calculus. When the university notes write <span class="m">log x</span> in calculus, they almost always mean the natural logarithm <span class="m">ln x = logₑ x</span>.
+            <br>What does <span class="m">y = ln(x)</span> mean? It asks: <em>"What power must I raise <span class="m">e</span> to, in order to get <span class="m">x</span>?"</em>
+            <br>Key values: <span class="m">ln(1) = 0</span> (since <span class="m">e⁰ = 1</span>); <span class="m">ln(e) = 1</span> (since <span class="m">e¹ = e</span>); as <span class="m">x → 0⁺</span>, <span class="m">ln(x) → −∞</span>; as <span class="m">x → ∞</span>, <span class="m">ln(x) → +∞</span>.
+            <br>Three Golden Log Laws: <span class="m">ln(ab) = ln a + ln b</span>, &nbsp;<span class="m">ln(a/b) = ln a − ln b</span>, &nbsp;<span class="m">ln(aᵏ) = k · ln a</span>, and <span class="m">e^(ln x) = x</span>.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Lesson 0.4 -->
+      <section class="lesson-section" id="calc-basics">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 0.4</span>
+            <h2>Functions, Limits, Derivatives &amp; Integrals (FTC Part I &amp; II)</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="ch0-l4" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">⚙️ What Is a Function <span class="m">f(x)</span>?</div>
+          <p>Think of a function <span class="m">f</span> as a vending machine. You drop in an input number <span class="m">x</span>, the machine follows one clear rule, and spits out one output number <span class="m">f(x)</span>. For instance, if <span class="m">f(x) = x² + 1</span>, dropping in <span class="m">x = 3</span> computes <span class="m">f(3) = 3² + 1 = 9 + 1 = 10</span>.</p>
+        </div>
+
+        <h3>1. What Is a Limit <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→a</span></span> f(x)</span>?</h3>
+        <p>A limit asks: <em>"When <span class="m">x</span> gets closer and closer to <span class="m">a</span> (without necessarily touching <span class="m">a</span>), what number does <span class="m">f(x)</span> get closer and closer to?"</em></p>
+        <ul>
+          <li><strong>Important Division Fact with Infinity (<span class="m">∞</span>):</strong> When a fixed finite number (like 1 or 5) is divided by a huge growing number <span class="m">n → ∞</span>, the slices become microscopic: <span class="m"><span class="frac"><span class="n">1</span><span class="d">n</span></span> → 0</span>! (Imagine sharing 1 pizza among 1,000,000,000 people—each person gets practically 0 pizza!)</li>
+          <li><strong>Exponential Decay Fact:</strong> <span class="m">e⁻ⁿ = <span class="frac"><span class="n">1</span><span class="d">eⁿ</span></span></span>. As <span class="m">n → ∞</span>, <span class="m">eⁿ → ∞</span>, so <span class="m">e⁻ⁿ → 0</span>.</li>
+        </ul>
+
+        <h3>2. What Is a Derivative <span class="m"><span class="frac"><span class="n">dy</span><span class="d">dx</span></span></span> or <span class="m">f′(x)</span>?</h3>
+        <p>A derivative measures the <strong>instantaneous rate of change</strong> (or steepness / slope of the curve at one exact point). Imagine a car speedometer: total distance is <span class="m">f(t)</span>, and the speedometer reading right now is its derivative <span class="m">f′(t)</span>.</p>
+        <div class="table-wrap">
+          <table class="syl-table">
+            <thead>
+              <tr><th>Function <span class="m">f(x)</span></th><th>Derivative <span class="m">f′(x)</span></th><th>Easy Memory / Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Constant <span class="m">c</span></td><td><span class="m">0</span></td><td>A flat line has 0 slope.</td></tr>
+              <tr><td>Power <span class="m">xⁿ</span></td><td><span class="m">n · xⁿ⁻¹</span></td><td>Bring power to front, subtract 1 from power: <span class="m">(x³)′ = 3x²</span>.</td></tr>
+              <tr><td><span class="m">eᵃˣ</span></td><td><span class="m">a · eᵃˣ</span></td><td><span class="m">(eˣ)′ = eˣ</span>; <span class="m">(e⁻ˣ)′ = −e⁻ˣ</span>.</td></tr>
+              <tr><td><span class="m">ln(x)</span></td><td><span class="m"><span class="frac"><span class="n">1</span><span class="d">x</span></span></span></td><td>Derivative of <span class="m">ln(x)</span> is <span class="m">1/x</span>.</td></tr>
+              <tr><td><span class="m">sin(x)</span> / <span class="m">cos(x)</span></td><td><span class="m">cos(x)</span> / <span class="m">−sin(x)</span></td><td>Notice the minus sign on <span class="m">(cos x)′ = −sin x</span>!</td></tr>
+              <tr><td><span class="m">tan(x)</span> / <span class="m">tan⁻¹(x)</span></td><td><span class="m">sec²(x)</span> / <span class="m"><span class="frac"><span class="n">1</span><span class="d">1 + x²</span></span></span></td><td>Used in Unit 1, Unit 2, and Unit 4.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Three Derivative Combination Rules:</strong></p>
+        <ul>
+          <li><strong>Product Rule:</strong> <span class="m">(u·v)′ = u′·v + u·v′</span> (derivative of first × second + first × derivative of second).</li>
+          <li><strong>Quotient Rule:</strong> <span class="m">(<span class="frac"><span class="n">u</span><span class="d">v</span></span>)′ = <span class="frac"><span class="n">u′v − uv′</span><span class="d">v²</span></span></span>.</li>
+          <li><strong>Chain Rule (Function inside a Function):</strong> Differentiate the outer shell, keep the inside unchanged, then multiply by the derivative of the inside! Example: <span class="m"><span class="frac"><span class="n">d</span><span class="d">dx</span></span>[cos(2x)] = −sin(2x) × 2 = −2 sin(2x)</span>.</li>
+        </ul>
+
+        <h3>3. What Is an Integral &amp; The Fundamental Theorem of Calculus?</h3>
+        <p>The symbol <span class="m">∫</span> is an elongated letter <strong>S</strong> (for <strong>Sum</strong>). An integral <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>a</span></span></span> f(x) dx</span> adds up infinitely many super-thin vertical rectangles of height <span class="m">f(x)</span> and tiny width <span class="m">dx</span> between <span class="m">x = a</span> and <span class="m">x = b</span> to get the exact <strong>area</strong> under the curve!</p>
+        <div class="box box-thm">
+          <div class="box-title">📜 Fundamental Theorem of Calculus (Tutorial Sheet Q1, Q4, Q10, Q13, Q22)</div>
+          <p><strong>Part I:</strong> If <span class="m">f</span> is continuous on <span class="m">[a, b]</span> and we build an area-so-far function <span class="m">F(x) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>x</span><span>a</span></span></span> f(t) dt</span>, then differentiating the area gives back the height function: <span class="m">F′(x) = f(x)</span>! (Differentiation and integration undo each other.)</p>
+          <p><strong>Part II:</strong> If <span class="m">F(x)</span> is any reverse derivative (called an <em>antiderivative</em>) of <span class="m">f(x)</span> (meaning <span class="m">F′(x) = f(x)</span>), then:</p>
+          <div class="mb"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>b</span><span>a</span></span></span> f(x) dx = F(b) − F(a)</div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">Tutorial Sheet Q4, Q10, Q13, Q22</span><strong>Using FTC Part I &amp; Part II Step-by-Step</strong></div>
+          </div>
+          <div class="example-problem">
+            <strong>(a)</strong> If <span class="m">F(x) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>x</span><span>0</span></span></span> sin(t²) dt</span>, find <span class="m">F′(x)</span>. &nbsp;
+            <strong>(b)</strong> If <span class="m">F(x) = <span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>x</span><span>2</span></span></span> (t³ − 4t) dt</span>, find <span class="m">F′(3)</span>. &nbsp;
+            <strong>(c)</strong> Evaluate <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>4</span><span>1</span></span></span> (2x − 3) dx</span>. &nbsp;
+            <strong>(d)</strong> Evaluate <span class="m"><span class="int-op"><span class="int-sym">∫</span><span class="int-lim"><span>π</span><span>0</span></span></span> sin x dx</span> and explain its geometry.
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Part (a): FTC Part I on F(x) = ∫₀ˣ sin(t²) dt</div>
+              <div class="step-why">Why: Part I says the derivative of ∫ₐˣ f(t) dt with respect to x is just f(x)—no integration needed!</div>
+              <p>Here the integrand is <span class="m">f(t) = sin(t²)</span>, which is continuous everywhere. Replace <span class="m">t</span> with the upper limit <span class="m">x</span>: <span class="m"><strong>F′(x) = sin(x²)</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Part (b): FTC Part I at x = 3</div>
+              <div class="step-why">Why: First get F′(x) by replacing t with x, then plug in x = 3.</div>
+              <p>By FTC Part I, <span class="m">F′(x) = x³ − 4x</span>.</p>
+              <p>Now substitute <span class="m">x = 3</span>: <span class="m">3³ = 3 × 3 × 3 = 27</span>, and <span class="m">4 × 3 = 12</span>. So <span class="m">F′(3) = 27 − 12 = <strong>15</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Part (c): Evaluate ∫₁⁴ (2x − 3) dx using FTC Part II</div>
+              <div class="step-why">Why: Reverse the power rule to find an antiderivative F(x), then compute F(4) − F(1).</div>
+              <p>Antiderivative of <span class="m">2x</span> is <span class="m">2 · <span class="frac"><span class="n">x²</span><span class="d">2</span></span> = x²</span>. Antiderivative of <span class="m">−3</span> is <span class="m">−3x</span>. So <span class="m">F(x) = x² − 3x</span>.</p>
+              <p>At upper limit <span class="m">x = 4</span>: <span class="m">F(4) = 4² − 3(4) = 16 − 12 = 4</span>.</p>
+              <p>At lower limit <span class="m">x = 1</span>: <span class="m">F(1) = 1² − 3(1) = 1 − 3 = −2</span>.</p>
+              <p>Subtract: <span class="m">F(4) − F(1) = 4 − (−2) = 4 + 2 = <strong>6</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Part (d): Evaluate ∫₀^π sin x dx</div>
+              <div class="step-why">Why: Since derivative of (−cos x) is −(−sin x) = +sin x, an antiderivative of sin x is −cos x.</div>
+              <p>At <span class="m">x = π</span>: <span class="m">cos(π) = −1</span>, so <span class="m">−cos(π) = −(−1) = +1</span>.</p>
+              <p>At <span class="m">x = 0</span>: <span class="m">cos(0) = 1</span>, so <span class="m">−cos(0) = −1</span>.</p>
+              <p>Subtract: <span class="m">1 − (−1) = 1 + 1 = <strong>2</strong></span>. Geometrically, this is the exact area enclosed between one arch of <span class="m">y = sin x</span> and the x-axis from <span class="m">0</span> to <span class="m">π</span>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lesson 0.5 -->
+      <section class="lesson-section" id="indeterminate">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 0.5</span>
+            <h2>What Are Indeterminate Forms? (All 7 Types)</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="ch0-l5" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🤔 Why Is 0/0 Called "Indeterminate"?</div>
+          <p>Suppose you take a fraction <span class="m"><span class="frac"><span class="n">f(x)</span><span class="d">g(x)</span></span></span> and plug in <span class="m">x = a</span>. Normally, if you get <span class="m">6 / 2 = 3</span>, you are done! But what if BOTH top and bottom shrink to <span class="m">0</span>, giving <span class="m">0 / 0</span>?</p>
+          <p>Look at two examples: <span class="m"><span class="frac"><span class="n">2x</span><span class="d">x</span></span></span> approaches <span class="m">2</span> as <span class="m">x → 0</span>, while <span class="m"><span class="frac"><span class="n">5x</span><span class="d">x</span></span></span> approaches <span class="m">5</span>! Both look like <span class="m">0/0</span> at <span class="m">x = 0</span>, yet they have different answers! <strong>Indeterminate</strong> literally means: <em>"Just seeing the form does NOT determine the answer yet—two competing forces are fighting a tug-of-war, so we must look closer!"</em></p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="syl-table">
+            <thead>
+              <tr><th>No.</th><th>Indeterminate Form</th><th>What the Tug-of-War Means</th><th>How We Handle It</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><span class="m"><span class="frac"><span class="n">0</span><span class="d">0</span></span></span></td><td>Numerator shrinks to 0, denominator also shrinks to 0.</td><td>Apply <strong>L’Hospital’s Rule</strong> directly.</td></tr>
+              <tr><td>2</td><td><span class="m"><span class="frac"><span class="n">∞</span><span class="d">∞</span></span></span></td><td>Both numerator and denominator grow huge forever.</td><td>Apply <strong>L’Hospital’s Rule</strong> directly (or invert to <span class="m">0/0</span>).</td></tr>
+              <tr><td>3</td><td><span class="m">0 · ∞</span></td><td>One factor pulls toward 0, the other pulls toward ∞.</td><td>Rewrite <span class="m">f·g</span> as <span class="m"><span class="frac"><span class="n">f</span><span class="d">1/g</span></span></span> or <span class="m"><span class="frac"><span class="n">g</span><span class="d">1/f</span></span></span> to make it <span class="m">0/0</span> or <span class="m">∞/∞</span>.</td></tr>
+              <tr><td>4</td><td><span class="m">∞ − ∞</span></td><td>Two huge quantities being subtracted.</td><td>Combine into one fraction (common denominator or conjugate) to make <span class="m">0/0</span> or <span class="m">∞/∞</span>.</td></tr>
+              <tr><td>5</td><td><span class="m">0⁰</span></td><td>Base approaches 0 while exponent approaches 0.</td><td rowspan="3">Let <span class="m">y = f(x)ᵍ⁽ˣ⁾</span>, take <span class="m">ln</span> of both sides: <span class="m">ln y = g(x) ln f(x)</span> (which becomes <span class="m">0·∞</span>), find <span class="m">L = lim ln y</span>, then answer is <span class="m">eᴸ</span>!</td></tr>
+              <tr><td>6</td><td><span class="m">1^∞</span></td><td>Base gets close to 1 while exponent grows to ∞.</td></tr>
+              <tr><td>7</td><td><span class="m">∞⁰</span></td><td>Base grows huge while exponent shrinks to 0.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-warn">
+          <div class="box-title">⚠️ Expressions That Are NOT Indeterminate Forms!</div>
+          <p>From your lecture notes: <span class="m">0^∞ = 0</span>, &nbsp;<span class="m">∞ × ∞ = ∞</span>, &nbsp;<span class="m">∞ + ∞ = ∞</span>, &nbsp;<span class="m">∞^∞ = ∞</span>, &nbsp;and <span class="m">∞⁻^∞ = <span class="frac"><span class="n">1</span><span class="d">∞^∞</span></span> = 0</span>. In all five of these, BOTH forces pull in the exact same direction—there is no tug-of-war!</p>
+        </div>
+      </section>
+
+      <!-- Lesson 0.6 -->
+      <section class="lesson-section" id="lhospital">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 0.6</span>
+            <h2>L’Hospital’s Rule (Step-by-Step Solved Examples)</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="ch0-l6" /> Understood</label>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">📜 L’Hospital’s Rule (For <span class="m">0/0</span> or <span class="m">∞/∞</span> ONLY!)</div>
+          <p>If <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→a</span></span> <span class="frac"><span class="n">f(x)</span><span class="d">g(x)</span></span></span> gives <span class="m"><span class="frac"><span class="n">0</span><span class="d">0</span></span></span> or <span class="m"><span class="frac"><span class="n">∞</span><span class="d">∞</span></span></span>, and <span class="m">f′(x), g′(x)</span> exist near <span class="m">a</span> with <span class="m">g′(x) ≠ 0</span>, then:</p>
+          <div class="mb"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→a</span></span> <span class="frac"><span class="n">f(x)</span><span class="d">g(x)</span></span> = <span class="op"><span class="op-main">lim</span><span class="op-sub">x→a</span></span> <span class="frac"><span class="n">f′(x)</span><span class="d">g′(x)</span></span></div>
+          <p><strong>Crucial:</strong> We differentiate the numerator ALONE and the denominator ALONE—do <strong>NOT</strong> use the quotient rule!</p>
+        </div>
+
+        <!-- Ex 1 -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-warmup">Warm-Up (0/0 Form)</span><strong>Evaluate <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→4</span></span> <span class="frac"><span class="n">√x − √4</span><span class="d">x − 4</span></span></span></strong></div>
+          </div>
+          <div class="example-problem">Find the limit as <span class="m">x</span> approaches <span class="m">4</span>.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Step 1: Plug in x = 4 first to check the form</div>
+              <div class="step-why">Why: Never apply L’Hospital’s Rule blindly—we must confirm it is 0/0 or ∞/∞ first.</div>
+              <p>Numerator: <span class="m">√4 − √4 = 2 − 2 = 0</span>. Denominator: <span class="m">4 − 4 = 0</span>. We get <span class="m">0/0</span>, so L’Hospital applies!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 2: Differentiate top and bottom separately</div>
+              <div class="step-why">Why: √x = x¹/², so its derivative is (1/2)x⁻¹/² = 1/(2√x). √4 = 2 is a constant, so its derivative is 0.</div>
+              <p>Derivative of top: <span class="m"><span class="frac"><span class="n">d</span><span class="d">dx</span></span>(√x − √4) = <span class="frac"><span class="n">1</span><span class="d">2√x</span></span> − 0 = <span class="frac"><span class="n">1</span><span class="d">2√x</span></span></span>.</p>
+              <p>Derivative of bottom: <span class="m"><span class="frac"><span class="n">d</span><span class="d">dx</span></span>(x − 4) = 1 − 0 = 1</span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 3: Substitute x = 4</div>
+              <p><span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→4</span></span> <span class="frac"><span class="n">1/(2√x)</span><span class="d">1</span></span> = <span class="frac"><span class="n">1</span><span class="d">2√4</span></span> = <span class="frac"><span class="n">1</span><span class="d">2 × 2</span></span> = <strong><span class="frac"><span class="n">1</span><span class="d">4</span></span></strong></span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ex 2 -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">University Ex (Repeated 0/0)</span><strong>Evaluate <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→0</span></span> <span class="frac"><span class="n">eˣ − e⁻ˣ − 2x</span><span class="d">1 − cos(2x)</span></span></span></strong></div>
+          </div>
+          <div class="example-problem">From PDF 1 (p. 143–144): Apply L’Hospital’s rule carefully until the indeterminate form disappears.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Step 1: Check the form at x = 0</div>
+              <p>Recall <span class="m">e⁰ = 1</span> and <span class="m">cos(0) = 1</span>.</p>
+              <p>Numerator: <span class="m">e⁰ − e⁰ − 2(0) = 1 − 1 − 0 = 0</span>. Denominator: <span class="m">1 − cos(0) = 1 − 1 = 0</span>. Form is <span class="m">0/0</span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 2: Apply L’Hospital’s Rule the first time</div>
+              <p>Top derivative: <span class="m">(eˣ)′ = eˣ</span>; <span class="m">(−e⁻ˣ)′ = −(−e⁻ˣ) = +e⁻ˣ</span>; <span class="m">(−2x)′ = −2</span>. Total top: <span class="m">eˣ + e⁻ˣ − 2</span>.</p>
+              <p>Bottom derivative: <span class="m">(1)′ = 0</span>; <span class="m">(−cos(2x))′ = −(−sin(2x))·2 = +2 sin(2x)</span>.</p>
+              <p>Check at <span class="m">x = 0</span>: top <span class="m">= 1 + 1 − 2 = 0</span>; bottom <span class="m">= 2 sin(0) = 0</span>. Still <span class="m">0/0</span>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 3: Apply L’Hospital’s Rule a second time</div>
+              <div class="step-why">Why: Since the new fraction is still 0/0, we are allowed to differentiate top and bottom again.</div>
+              <p>Top derivative: <span class="m">(eˣ + e⁻ˣ − 2)′ = eˣ − e⁻ˣ − 0 = eˣ − e⁻ˣ</span>.</p>
+              <p>Bottom derivative: <span class="m">(2 sin(2x))′ = 2 · cos(2x) · 2 = 4 cos(2x)</span>.</p>
+              <p>Plug in <span class="m">x = 0</span>: <span class="m"><span class="frac"><span class="n">e⁰ − e⁰</span><span class="d">4 cos(0)</span></span> = <span class="frac"><span class="n">1 − 1</span><span class="d">4 × 1</span></span> = <span class="frac"><span class="n">0</span><span class="d">4</span></span> = <strong>0</strong></span>.</p>
+              <div class="final-ans">0 divided by 4 is a normal number (0), NOT indeterminate! Final Answer: <strong>0</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ex 3 -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">University Ex (∞/∞ Form)</span><strong>Evaluate <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→0⁺</span></span> <span class="frac"><span class="n">ln(x)</span><span class="d">cot(x)</span></span></span></strong></div>
+          </div>
+          <div class="example-problem">From PDF 1 (p. 146): Evaluate as x approaches 0 from the positive right side (<span class="m">0⁺</span>).</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Step 1: Check the form as x → 0⁺</div>
+              <p>As <span class="m">x → 0⁺</span>, <span class="m">ln(x) → −∞</span> and <span class="m">cot(x) = cos(x)/sin(x) → 1/0⁺ = +∞</span>. This is <span class="m">∞/∞</span> form.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 2: Apply L’Hospital’s Rule and simplify BEFORE differentiating again</div>
+              <div class="step-why">Why: Derivative of cot(x) is −csc²(x). Rewriting 1/csc²(x) as sin²(x) avoids making an endless loop!</div>
+              <p>Top derivative: <span class="m">(ln x)′ = <span class="frac"><span class="n">1</span><span class="d">x</span></span></span>. Bottom derivative: <span class="m">(cot x)′ = −csc²(x)</span>.</p>
+              <p>Fraction becomes: <span class="m"><span class="frac"><span class="n">1/x</span><span class="d">−csc²(x)</span></span> = <span class="frac"><span class="n">−1</span><span class="d">x · (1/sin² x)</span></span> = <span class="frac"><span class="n">−sin²(x)</span><span class="d">x</span></span></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Step 3: Check new form (0/0) and apply L’Hospital once more</div>
+              <p>At <span class="m">x = 0</span>, <span class="m">−sin²(0)/0 = 0/0</span>. Differentiate again:</p>
+              <p>Top: <span class="m">(−sin² x)′ = −2 sin(x) · cos(x)</span> (by Chain Rule). Bottom: <span class="m">(x)′ = 1</span>.</p>
+              <p>Plug in <span class="m">x = 0</span>: <span class="m"><span class="frac"><span class="n">−2 sin(0) cos(0)</span><span class="d">1</span></span> = <span class="frac"><span class="n">−2(0)(1)</span><span class="d">1</span></span> = <strong>0</strong></span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ex 4 -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">University Ex (0 · ∞ Form)</span><strong>Evaluate <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→0</span></span> x⁴ ln|x|</span> and <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→∞</span></span> x(<span class="frac"><span class="n">π</span><span class="d">2</span></span> − arctan x)</span></strong></div>
+          </div>
+          <div class="example-problem">From PDF 1 (p. 148–150): Convert <span class="m">0 · ∞</span> into a fraction first.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Part (a): Rewrite x⁴ ln|x| as a fraction</div>
+              <div class="step-why">Why: Differentiating ln|x| gives 1/x (simpler!), whereas differentiating 1/ln|x| gets messy. So keep ln|x| on top and move x⁴ to the bottom as 1/x⁴ = x⁻⁴.</div>
+              <p><span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→0</span></span> <span class="frac"><span class="n">ln|x|</span><span class="d">x⁻⁴</span></span></span> has form <span class="m">−∞ / ∞</span>. Apply L’Hospital:</p>
+              <p>Top derivative: <span class="m"><span class="frac"><span class="n">1</span><span class="d">x</span></span></span>. Bottom derivative: <span class="m">−4x⁻⁵ = −<span class="frac"><span class="n">4</span><span class="d">x⁵</span></span></span>.</p>
+              <p>Flip and multiply the bottom fraction: <span class="m"><span class="frac"><span class="n">1</span><span class="d">x</span></span> × <span class="frac"><span class="n">x⁵</span><span class="d">−4</span></span> = −<span class="frac"><span class="n">x⁴</span><span class="d">4</span></span></span>. As <span class="m">x → 0</span>, <span class="m">−0⁴/4 = <strong>0</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Part (b): Rewrite x(π/2 − arctan x) as a fraction</div>
+              <div class="step-why">Why: As x → ∞, x → ∞ and arctan(x) → π/2, so π/2 − arctan(x) → 0. Move x to the bottom as 1/x = x⁻¹.</div>
+              <p><span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→∞</span></span> <span class="frac"><span class="n">π/2 − arctan x</span><span class="d">x⁻¹</span></span></span> has form <span class="m">0/0</span>. Differentiate top and bottom:</p>
+              <p>Top: <span class="m">0 − <span class="frac"><span class="n">1</span><span class="d">1 + x²</span></span> = <span class="frac"><span class="n">−1</span><span class="d">1 + x²</span></span></span>. Bottom: <span class="m">−1 · x⁻² = <span class="frac"><span class="n">−1</span><span class="d">x²</span></span></span>.</p>
+              <p>Divide fractions (flip and multiply): <span class="m"><span class="frac"><span class="n">−1</span><span class="d">1 + x²</span></span> × <span class="frac"><span class="n">x²</span><span class="d">−1</span></span> = <span class="frac"><span class="n">x²</span><span class="d">1 + x²</span></span></span>.</p>
+              <p>Divide top and bottom by <span class="m">x²</span>: <span class="m"><span class="frac"><span class="n">1</span><span class="d">1/x² + 1</span></span> → <span class="frac"><span class="n">1</span><span class="d">0 + 1</span></span> = <strong>1</strong></span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ex 5 -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">University Ex (∞ − ∞ Form)</span><strong>Evaluate <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→0⁺</span></span> (<span class="frac"><span class="n">1</span><span class="d">3x</span></span> − <span class="frac"><span class="n">1</span><span class="d">x²</span></span>)</span> and <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→∞</span></span> (√(x² + 3x + 7) − x)</span></strong></div>
+          </div>
+          <div class="example-problem">From PDF 1 (p. 151–152): Resolve <span class="m">∞ − ∞</span> using common denominators or conjugates.</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Part (a): Combine 1/(3x) − 1/x² using a common denominator</div>
+              <p>Common denominator of <span class="m">3x</span> and <span class="m">x²</span> is <span class="m">3x²</span>.</p>
+              <p>Multiply first fraction top &amp; bottom by <span class="m">x</span>: <span class="m"><span class="frac"><span class="n">x</span><span class="d">3x²</span></span></span>. Multiply second fraction top &amp; bottom by <span class="m">3</span>: <span class="m"><span class="frac"><span class="n">3</span><span class="d">3x²</span></span></span>.</p>
+              <p>Combine: <span class="m"><span class="frac"><span class="n">x − 3</span><span class="d">3x²</span></span></span>. As <span class="m">x → 0⁺</span>, top approaches <span class="m">0 − 3 = −3</span> (negative!), bottom approaches <span class="m">0⁺</span> (tiny positive!). Negative divided by tiny positive = <strong><span class="m">−∞</span></strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Part (b): Rationalize √(x² + 3x + 7) − x using its conjugate</div>
+              <div class="step-why">Why: Multiplying (A − B) by (A + B) gives A² − B², which erases the square root!</div>
+              <p>Multiply and divide by <span class="m">√(x² + 3x + 7) + x</span>:</p>
+              <p>Top becomes: <span class="m">(√(x² + 3x + 7))² − x² = x² + 3x + 7 − x² = 3x + 7</span>.</p>
+              <p>Divide top and bottom by <span class="m">x</span> (since <span class="m">x &gt; 0</span>, dividing inside <span class="m">√</span> divides by <span class="m">x²</span>):</p>
+              <p><span class="m"><span class="frac"><span class="n">3 + 7/x</span><span class="d">√(1 + 3/x + 7/x²) + 1</span></span> → <span class="frac"><span class="n">3 + 0</span><span class="d">√(1 + 0 + 0) + 1</span></span> = <span class="frac"><span class="n">3</span><span class="d">1 + 1</span></span> = <strong><span class="frac"><span class="n">3</span><span class="d">2</span></span></strong></span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ex 6 -->
+        <div class="example-card">
+          <div class="example-head">
+            <div><span class="example-label label-uni">University Ex (1^∞ Power Forms)</span><strong>Evaluate <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">y→0⁺</span></span> [cos(2y)]^(1/y²)</span> and <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→0</span></span> (eˣ + x)^(1/x)</span></strong></div>
+          </div>
+          <div class="example-problem">From PDF 1 (p. 155–160): When the variable appears in BOTH base and exponent, take <span class="m">ln</span> of both sides!</div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-title">Part (a): Evaluate lim<sub>y→0⁺</sub> [cos(2y)]<sup>1/y²</sup></div>
+              <p>At <span class="m">y → 0⁺</span>, <span class="m">cos(0) = 1</span> and <span class="m">1/y² → ∞</span>, so form is <span class="m">1^∞</span>.</p>
+              <p>Step 1: Let <span class="m">z = [cos(2y)]^(1/y²)</span>. Take <span class="m">ln</span>: <span class="m">ln z = <span class="frac"><span class="n">1</span><span class="d">y²</span></span> ln[cos(2y)] = <span class="frac"><span class="n">ln[cos(2y)]</span><span class="d">y²</span></span></span> (form <span class="m">0/0</span>).</p>
+              <p>Step 2: Apply L’Hospital once: top derivative <span class="m">= <span class="frac"><span class="n">−2 sin(2y)</span><span class="d">cos(2y)</span></span> = −2 tan(2y)</span>; bottom derivative <span class="m">= 2y</span>. Canceling the 2s gives <span class="m"><span class="frac"><span class="n">−tan(2y)</span><span class="d">y</span></span></span> (still <span class="m">0/0</span>).</p>
+              <p>Step 3: Apply L’Hospital a second time: top derivative <span class="m">= −2 sec²(2y)</span>; bottom derivative <span class="m">= 1</span>. At <span class="m">y = 0</span>, <span class="m">sec(0) = 1</span>, so <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">y→0⁺</span></span> ln z = −2(1)² = −2</span>.</p>
+              <p>Step 4 (Don't forget to exponentiate back!): Since <span class="m">z = e^(ln z)</span>, <span class="m">lim z = <strong>e⁻²</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-title">Part (b): Evaluate lim<sub>x→0</sub> (eˣ + x)<sup>1/x</sup></div>
+              <p>At <span class="m">x → 0</span>, <span class="m">e⁰ + 0 = 1</span> and <span class="m">1/x → ∞</span> (<span class="m">1^∞</span> form). Let <span class="m">y = (eˣ + x)^(1/x)</span>.</p>
+              <p>Take <span class="m">ln</span>: <span class="m">ln y = <span class="frac"><span class="n">ln(eˣ + x)</span><span class="d">x</span></span></span> (at <span class="m">x=0</span>, <span class="m">ln(1)/0 = 0/0</span>).</p>
+              <p>Apply L’Hospital: top derivative <span class="m">= <span class="frac"><span class="n">eˣ + 1</span><span class="d">eˣ + x</span></span></span>; bottom derivative <span class="m">= 1</span>.</p>
+              <p>Plug in <span class="m">x = 0</span>: <span class="m">lim ln y = <span class="frac"><span class="n">e⁰ + 1</span><span class="d">e⁰ + 0</span></span> = <span class="frac"><span class="n">1 + 1</span><span class="d">1 + 0</span></span> = 2</span>.</p>
+              <p>Exponentiate back: <span class="m">y = e^(lim ln y) = <strong>e²</strong></span> (matches PDF 1 p. 160!).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Check Quiz -->
+      <section class="lesson-section" id="ch0-quiz">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Self-Check</span>
+            <h2>Chapter 0 Quick Check</h2>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p><strong>1. Why is <span class="m">5 / (5/4) = 4</span>?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-correct="true" data-reason="Dividing by 5/4 is the exact same as multiplying by its reciprocal 4/5: (5/1) × (4/5) = 20/5 = 4.">Because dividing by 5/4 means multiplying by 4/5, giving 20/5 = 4.</button>
+            <button type="button" class="quiz-opt" data-correct="false" data-reason="Remember: you flip the bottom fraction (the divisor), not the top number!">Because you divide 5 by 4 and cancel the 5s.</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card">
+          <p><strong>2. When evaluating <span class="m"><span class="op"><span class="op-main">lim</span><span class="op-sub">x→0</span></span> (1 + x)^(1/x)</span>, after finding <span class="m">lim ln(y) = 1</span>, what is the final answer for <span class="m">y</span>?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-correct="false" data-reason="Careful! 1 is the limit of ln(y), NOT y itself. You must undo ln by raising e to that power!">1</button>
+            <button type="button" class="quiz-opt" data-correct="true" data-reason="Since ln(y) → 1, y = e^(ln y) → e¹ = e!">e¹ = e</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <div class="unit-footer-nav">
+        <a href="index.html" class="btn">← Back to Home &amp; Syllabus</a>
+        <a href="unit1.html" class="btn btn-primary">Next: Unit 1 — Improper Integrals, Beta &amp; Gamma →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    IC Notes · Chapter 0: Zero-Knowledge Foundations &amp; Indeterminate Forms
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IC Notes 2.0 — Introductory Calculus (Beginner-Friendly Study Portal)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-unit="home">
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">∫</span>
+        <span>IC Notes · Zero-Knowledge Calculus</span>
+      </a>
+      <nav class="nav-links" aria-label="Unit Navigation">
+        <a href="index.html" class="nav-pill active">Home</a>
+        <a href="chapter0.html" class="nav-pill">Ch 0</a>
+        <a href="unit1.html" class="nav-pill">Unit 1</a>
+        <a href="unit2.html" class="nav-pill">Unit 2</a>
+        <a href="unit3.html" class="nav-pill">Unit 3</a>
+        <a href="unit4.html" class="nav-pill">Unit 4</a>
+        <a href="unit5.html" class="nav-pill">Unit 5</a>
+        <a href="tutorials.html" class="nav-pill">📝 Tutorials</a>
+        <a href="formulas.html" class="nav-pill">📐 Formulas</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-syllabus btn-sm" data-open-syllabus>📋 Syllabus</button>
+        <button type="button" class="btn icon-btn" data-theme-toggle aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-eyebrow">Zero-Knowledge Teaching Mode · Nothing Assumed</div>
+      <h1>Introductory Calculus — Step-by-Step from Absolute Zero</h1>
+      <p>
+        Welcome! Even if you have never studied calculus, algebra, fractions, or matrices before in your life, every single concept here starts from scratch. Every symbol is decoded, every tiny arithmetic calculation is shown, and every step explains <strong>WHY</strong> we do it—never skipping a single line.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-open-syllabus>📋 Open Syllabus Opener</button>
+        <a href="chapter0.html" class="btn">🌱 Start at Chapter 0 (Foundations)</a>
+        <a href="tutorials.html" class="btn btn-syllabus">📝 Tutorials &amp; Question Banks (188 Qs)</a>
+        <a href="formulas.html" class="btn">📐 Formula Vault</a>
+      </div>
+
+      <div class="promise-strip">
+        <div class="promise-item">
+          <span>🧱</span>
+          <div><strong>Absolute Zero Start:</strong> Foundations first—no prior fractions, factoring, or identities assumed.</div>
+        </div>
+        <div class="promise-item">
+          <span>🔎</span>
+          <div><strong>Every Symbol Decoded:</strong> Every sign, Greek letter, arrow, and bracket explained in plain words.</div>
+        </div>
+        <div class="promise-item">
+          <span>🧮</span>
+          <div><strong>Zero Skipped Calculations:</strong> Every arithmetic step shown explicitly—where every number comes from.</div>
+        </div>
+        <div class="promise-item">
+          <span>🧭</span>
+          <div><strong>Guided Step Mode:</strong> Reveal solutions one small step at a time or view all steps at once.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Search + Student Progress Dashboard -->
+    <section class="dashboard-card" aria-label="Search and Progress Dashboard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+        <div>
+          <span class="lesson-num" style="margin-bottom:0.15rem;">Quick Finder &amp; Study Tracker · IC Notes 2.0</span>
+          <h2 style="margin:0; font-size:1.25rem;">Search Any Topic, Formula or Question &amp; Track Progress</h2>
+        </div>
+        <button type="button" id="reset-progress-btn" class="btn btn-sm">↺ Reset Saved Progress</button>
+      </div>
+
+      <div style="margin-top:0.85rem;">
+        <input type="search" id="home-global-search" class="search-input" style="width:100%; font-size:0.98rem; padding:0.65rem 0.95rem;" placeholder="🔍 Search across ALL units & tutorials (e.g., Ratio Test, Euler, Clairaut, Cayley-Hamilton, Gamma, Q15)..." />
+        <div id="home-global-results" class="search-results-list"></div>
+      </div>
+
+      <div style="margin-top:1rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700;">
+          <span id="dash-total-label">Loading course progress...</span>
+        </div>
+        <div class="progress-track" style="height:10px; margin-top:0.4rem;"><div class="progress-fill" id="dash-total-fill"></div></div>
+        <div id="course-dashboard-grid" class="dash-grid"></div>
+      </div>
+    </section>
+
+    <!-- Inline Expandable Syllabus Opener -->
+    <section class="syllabus-opener-box" id="inline-syllabus-box" aria-label="Course Syllabus Opener">
+      <button type="button" class="syllabus-opener-header" id="inline-syllabus-toggle" aria-expanded="false">
+        <div class="syllabus-opener-title">
+          <span style="font-size:1.55rem;">📋</span>
+          <div>
+            <h2>Syllabus Opener — Course Name: Introductory Calculus (45 Hours · 100% Weightage)</h2>
+            <p>Click here to open or close the complete unit-wise syllabus, hours, exam weightage, IKS/AI links, and reference books.</p>
+          </div>
+        </div>
+        <span class="syllabus-chevron">▼</span>
+      </button>
+      <div class="syllabus-body" id="inline-syllabus-body">
+        <!-- Populated smoothly by app.js -->
+      </div>
+    </section>
+
+    <!-- Unit-wise / Chapter-wise Study Cards -->
+    <div class="section-heading">
+      <h2>Choose a Chapter or Unit to Study</h2>
+      <span style="color:var(--text-soft); font-size:0.92rem;">Click any unit below to open its full zero-knowledge notes and solved examples</span>
+    </div>
+
+    <section class="unit-grid" aria-label="Unit Cards">
+      <!-- Chapter 0 -->
+      <article class="unit-card">
+        <div>
+          <div class="unit-card-top">
+            <span class="unit-tag">Chapter 0 · Pre-Requisites</span>
+            <span class="badge badge-warn">Start Here First</span>
+          </div>
+          <h3>Zero-Knowledge Math Toolkit &amp; Indeterminate Forms</h3>
+          <p>Learn signs, fractions, exponents, factoring, logarithms, functions, limits, derivatives, integrals (FTC Part I &amp; II), and all 7 Indeterminate Forms with L’Hospital’s Rule.</p>
+          <ul class="unit-topics">
+            <li><a href="chapter0.html#numbers-signs">Signs &amp; Operations</a></li>
+            <li><a href="chapter0.html#fractions">Fractions from Zero</a></li>
+            <li><a href="chapter0.html#algebra-exp">Exponents &amp; Logs</a></li>
+            <li><a href="chapter0.html#calc-basics">Derivatives &amp; Integrals</a></li>
+            <li><a href="chapter0.html#indeterminate">7 Indeterminate Forms</a></li>
+            <li><a href="chapter0.html#lhospital">L’Hospital’s Rule</a></li>
+          </ul>
+        </div>
+        <div class="unit-card-footer">
+          <span class="progress-mini" data-home-progress="ch0">Ready to start</span>
+          <a href="chapter0.html" class="btn btn-primary btn-sm">Open Chapter 0 →</a>
+        </div>
+      </article>
+
+      <!-- Unit 1 -->
+      <article class="unit-card">
+        <div>
+          <div class="unit-card-top">
+            <span class="unit-tag">Unit 1 · Chapter 1</span>
+            <span class="badge">2 Hours · 5% Weightage</span>
+          </div>
+          <h3>Improper Integrals, Beta &amp; Gamma Functions</h3>
+          <p>Understand integrals with infinite limits or vertical asymptotes (Types I, II &amp; III), Direct &amp; Limit Comparison Tests, Gamma function Γ(n), and Beta function B(m, n).</p>
+          <ul class="unit-topics">
+            <li><a href="unit1.html#type1">Type I (Infinite Limits)</a></li>
+            <li><a href="unit1.html#type2">Type II (Discontinuous)</a></li>
+            <li><a href="unit1.html#type3">Type III (Combined)</a></li>
+            <li><a href="unit1.html#comparison">Comparison Tests</a></li>
+            <li><a href="unit1.html#gamma">Gamma Function Γ(n)</a></li>
+            <li><a href="unit1.html#beta">Beta Function B(m,n)</a></li>
+          </ul>
+        </div>
+        <div class="unit-card-footer">
+          <span class="progress-mini" data-home-progress="unit1">6 Lessons + Lab</span>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <a href="tut-unit1.html" class="btn btn-sm">📝 Tutorial</a>
+            <a href="unit1.html" class="btn btn-primary btn-sm">Notes →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 2 -->
+      <article class="unit-card">
+        <div>
+          <div class="unit-card-top">
+            <span class="unit-tag">Unit 2 · Chapter 2</span>
+            <span class="badge">10 Hours · 25% Weightage</span>
+          </div>
+          <h3>Infinite Sequence and Series</h3>
+          <p>Sequences (monotone, bounded, Sandwich Theorem), Geometric, p-Series, Harmonic, Telescoping, Divergence, Integral, Comparison, Ratio, Raabe’s, Root, Leibnitz’s, Power, Taylor &amp; Maclaurin Series.</p>
+          <ul class="unit-topics">
+            <li><a href="unit2.html#sequences">Sequences &amp; Bounds</a></li>
+            <li><a href="unit2.html#seq-limits">Limits &amp; Sandwich</a></li>
+            <li><a href="unit2.html#special-series">Geometric, p &amp; Telescoping</a></li>
+            <li><a href="unit2.html#pos-tests">Ratio, Raabe &amp; Root Tests</a></li>
+            <li><a href="unit2.html#alternating">Leibnitz &amp; Abs. Conv.</a></li>
+            <li><a href="unit2.html#power-series">Power Series</a></li>
+            <li><a href="unit2.html#taylor-maclaurin">Taylor &amp; Maclaurin</a></li>
+          </ul>
+        </div>
+        <div class="unit-card-footer">
+          <span class="progress-mini" data-home-progress="unit2">9 Lessons + Lab</span>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <a href="tut-unit2.html" class="btn btn-sm">📝 Tutorial</a>
+            <a href="unit2.html" class="btn btn-primary btn-sm">Notes →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 3 -->
+      <article class="unit-card">
+        <div>
+          <div class="unit-card-top">
+            <span class="unit-tag">Unit 3 · Chapter 3</span>
+            <span class="badge">10 Hours · 25% Weightage</span>
+          </div>
+          <h3>Calculus of Several Variables</h3>
+          <p>2D Limits &amp; Path Tests, Continuity, Partial Derivatives, Clairaut’s Theorem, Total Differential &amp; Chain Rule, Euler’s Theorem, Tangent Planes, Errors, Maxima/Minima, Lagrange, Gradient &amp; Jacobians.</p>
+          <ul class="unit-topics">
+            <li><a href="unit3.html#limits-cont">2D Limits &amp; Continuity</a></li>
+            <li><a href="unit3.html#partial-diff">Partial Derivatives</a></li>
+            <li><a href="unit3.html#chain-rule">Chain Rule &amp; Implicit</a></li>
+            <li><a href="unit3.html#euler-homog">Euler’s Theorem</a></li>
+            <li><a href="unit3.html#tangent-errors">Tangent Plane &amp; Errors</a></li>
+            <li><a href="unit3.html#max-min">Maxima, Minima &amp; Lagrange</a></li>
+            <li><a href="unit3.html#gradient-dd">Gradient &amp; Dir. Deriv.</a></li>
+            <li><a href="unit3.html#jacobian">Jacobians</a></li>
+          </ul>
+        </div>
+        <div class="unit-card-footer">
+          <span class="progress-mini" data-home-progress="unit3">8 Lessons + Lab</span>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <a href="tut-unit3.html" class="btn btn-sm">📝 Tutorial</a>
+            <a href="unit3.html" class="btn btn-primary btn-sm">Notes →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 4 -->
+      <article class="unit-card">
+        <div>
+          <div class="unit-card-top">
+            <span class="unit-tag">Unit 4 · Chapter 4</span>
+            <span class="badge">15 Hours · 30% Weightage</span>
+          </div>
+          <h3>Differential Equations (1st &amp; Higher Order)</h3>
+          <p>Order &amp; Degree, Separable, Homogeneous, Exact, Linear (I.F.), Bernoulli, Solvable for p/x/y, Clairaut’s, Wronskian, Reduction of Order, Constant Coefficients, Undetermined Coefficients, Variation of Parameters, Euler–Cauchy.</p>
+          <ul class="unit-topics">
+            <li><a href="unit4.html#ode-basics">Order, Degree &amp; Exact</a></li>
+            <li><a href="unit4.html#linear-bernoulli">Linear &amp; Bernoulli ODE</a></li>
+            <li><a href="unit4.html#clairaut">Solvable p/x/y &amp; Clairaut</a></li>
+            <li><a href="unit4.html#wronskian-reduction">Wronskian &amp; Reduction</a></li>
+            <li><a href="unit4.html#const-coeff">C.F. &amp; Operator 1/f(D)</a></li>
+            <li><a href="unit4.html#undet-coeff">Undetermined Coeff.</a></li>
+            <li><a href="unit4.html#var-param">Variation of Parameters</a></li>
+            <li><a href="unit4.html#euler-cauchy">Euler–Cauchy ODE</a></li>
+          </ul>
+        </div>
+        <div class="unit-card-footer">
+          <span class="progress-mini" data-home-progress="unit4">11 Lessons</span>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <a href="tut-unit4.html" class="btn btn-sm">📝 Tutorial</a>
+            <a href="unit4.html" class="btn btn-primary btn-sm">Notes →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 5 -->
+      <article class="unit-card">
+        <div>
+          <div class="unit-card-top">
+            <span class="unit-tag">Unit 5 · Chapter 5</span>
+            <span class="badge">8 Hours · 15% Weightage</span>
+          </div>
+          <h3>Matrices &amp; System of Linear Equations</h3>
+          <p>Matrix Arithmetic, Determinants, Row Operations, REF &amp; RREF, Rank, Gauss–Jordan Inverse, Consistency, Gaussian &amp; Gauss–Jordan Elimination, Eigenvalues, Cayley–Hamilton Theorem, Eigenvectors &amp; Diagonalization.</p>
+          <ul class="unit-topics">
+            <li><a href="unit5.html#mat-basics">Matrix &amp; Det Basics</a></li>
+            <li><a href="unit5.html#echelon-rank">REF, RREF &amp; Rank</a></li>
+            <li><a href="unit5.html#inverse-gj">Gauss–Jordan Inverse</a></li>
+            <li><a href="unit5.html#linear-systems">Linear Systems (AX=B)</a></li>
+            <li><a href="unit5.html#cayley-hamilton">Cayley–Hamilton</a></li>
+            <li><a href="unit5.html#eigenvectors">Eigenvalues &amp; Vectors</a></li>
+            <li><a href="unit5.html#diagonalization">Diagonalization &amp; Aᵏ</a></li>
+          </ul>
+        </div>
+        <div class="unit-card-footer">
+          <span class="progress-mini" data-home-progress="unit5">7 Lessons + Lab</span>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <a href="tut-unit5.html" class="btn btn-sm">📝 Tutorial</a>
+            <a href="unit5.html" class="btn btn-primary btn-sm">Notes →</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Dedicated Tutorial Sheets & Question Banks Hub -->
+    <section class="lesson-section" style="margin-top:2.25rem;" id="tutorials-hub">
+      <div class="lesson-header">
+        <div>
+          <span class="lesson-num">Official Adani University Problem Sets · Every Question Solved from Zero</span>
+          <h2>Tutorial Sheets, Solution Sheet &amp; Question Banks</h2>
+        </div>
+        <a href="tutorials.html" class="btn btn-primary btn-sm">Open Full Tutorials Hub →</a>
+      </div>
+      <p style="margin-top:0; color:var(--text-muted);">
+        Looking for the <strong>Tutorial Sheets</strong>, <strong>Extra Questions</strong>, and <strong>Question Banks</strong>? Every single question across all 6 PDFs (188 problems total) has its own complete Zero-Knowledge step-by-step walkthrough below:
+      </p>
+      <div class="unit-grid" style="margin-top:1rem;">
+        <article class="unit-card">
+          <div>
+            <div class="unit-card-top">
+              <span class="unit-tag">Tutorial Sheet 1</span>
+              <span class="badge badge-ok">Q1 – Q26 (26 Qs)</span>
+            </div>
+            <h3>Integral Calculus &amp; Solution Sheet</h3>
+            <p>FTC Part I &amp; II, Improper Integrals, Comparison Tests, Beta &amp; Gamma reduction/reflection formulas.</p>
+          </div>
+          <div class="unit-card-footer">
+            <span class="progress-mini" data-home-progress="tut1">26 Solved Questions</span>
+            <a href="tut-unit1.html" class="btn btn-primary btn-sm">Open Unit 1 Tutorial →</a>
+          </div>
+        </article>
+        <article class="unit-card">
+          <div>
+            <div class="unit-card-top">
+              <span class="unit-tag">Tutorial Sheet 2</span>
+              <span class="badge badge-ok">Q1 – Q23 (23 Qs)</span>
+            </div>
+            <h3>Sequences &amp; Infinite Series</h3>
+            <p>Limits, monotonicity, bounds, convergence tests, power series intervals/sums, Taylor &amp; Maclaurin polynomials.</p>
+          </div>
+          <div class="unit-card-footer">
+            <span class="progress-mini" data-home-progress="tut2">23 Solved Questions</span>
+            <a href="tut-unit2.html" class="btn btn-primary btn-sm">Open Unit 2 Tutorial →</a>
+          </div>
+        </article>
+        <article class="unit-card">
+          <div>
+            <div class="unit-card-top">
+              <span class="unit-tag">Tutorial-3 + QB</span>
+              <span class="badge badge-ok">50 Questions</span>
+            </div>
+            <h3>Functions of Several Variables</h3>
+            <p>All 25 Tutorial problems (solid/box optimization, heat eq, Euler, closest point) + all 25 Question Bank problems.</p>
+          </div>
+          <div class="unit-card-footer">
+            <span class="progress-mini" data-home-progress="tut3">Q1–25 + QB Q1–25</span>
+            <a href="tut-unit3.html" class="btn btn-primary btn-sm">Open Unit 3 Tutorial →</a>
+          </div>
+        </article>
+        <article class="unit-card">
+          <div>
+            <div class="unit-card-top">
+              <span class="unit-tag">1st + Higher ODE + QB</span>
+              <span class="badge badge-ok">59 Questions</span>
+            </div>
+            <h3>Differential Equations Tutorials</h3>
+            <p>Complete 1st Order Tutorial (Q1–17 + QB Q1–15) and Higher Order Tutorial (Q1–16 + QB Q1–11).</p>
+          </div>
+          <div class="unit-card-footer">
+            <span class="progress-mini" data-home-progress="tut4">32 + 27 Solved Qs</span>
+            <a href="tut-unit4.html" class="btn btn-primary btn-sm">Open Unit 4 Tutorial →</a>
+          </div>
+        </article>
+        <article class="unit-card">
+          <div>
+            <div class="unit-card-top">
+              <span class="unit-tag">Matrices + Extra Qs</span>
+              <span class="badge badge-ok">30 Questions</span>
+            </div>
+            <h3>Matrices &amp; Linear Systems</h3>
+            <p>All 13 Tutorial problems (rank, Gauss-Jordan, λ/μ consistency, Cayley-Hamilton, A¹³) + 17 Extra Questions.</p>
+          </div>
+          <div class="unit-card-footer">
+            <span class="progress-mini" data-home-progress="tut5">Q1–13 + Extra Q1–17</span>
+            <a href="tut-unit5.html" class="btn btn-primary btn-sm">Open Unit 5 Tutorial →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Master Symbol Decoder -->
+    <section class="lesson-section" style="margin-top:2.25rem;" id="symbol-decoder">
+      <div class="lesson-header">
+        <div>
+          <span class="lesson-num">Always Available Reference</span>
+          <h2>Master Symbol Decoder (Zero-Knowledge Dictionary)</h2>
+        </div>
+        <input type="search" id="symbol-search" class="search-input" placeholder="Search symbol (e.g., sigma, integral, lambda)..." />
+      </div>
+      <p style="margin-top:0; color:var(--text-muted);">
+        Not sure what a strange mathematical sign means? Type its name or browse below—every symbol used across all 5 units is explained in plain everyday English.
+      </p>
+      <div class="sym-grid" id="master-symbol-grid">
+        <div class="sym-item"><span class="sym-glyph">∫</span><strong>Integral sign</strong> — Continuous addition of infinitely thin slices (finds total area/accumulation).</div>
+        <div class="sym-item"><span class="sym-glyph">∑</span><strong>Sigma (Summation)</strong> — Add terms one after another from bottom index to top index.</div>
+        <div class="sym-item"><span class="sym-glyph">∞</span><strong>Infinity</strong> — Not a number! Means growing larger and larger forever without stopping.</div>
+        <div class="sym-item"><span class="sym-glyph">→</span><strong>Approaches / Tends to</strong> — Gets closer and closer to a target value (e.g., <span class="m">x → 2</span>).</div>
+        <div class="sym-item"><span class="sym-glyph">⇒</span><strong>Implies</strong> — "This leads to" or "therefore, the next statement is true".</div>
+        <div class="sym-item"><span class="sym-glyph">⇔</span><strong>If and only if</strong> — Both sides always agree: true together or false together.</div>
+        <div class="sym-item"><span class="sym-glyph">∀</span><strong>For all / For every</strong> — Upside-down A; means the rule holds for every single value.</div>
+        <div class="sym-item"><span class="sym-glyph">∃</span><strong>There exists</strong> — Backwards E; means at least one such number can be found.</div>
+        <div class="sym-item"><span class="sym-glyph">∈</span><strong>Belongs to / Is in</strong> — Means an item is a member of a set (e.g., <span class="m">n ∈ ℕ</span> means n is 1, 2, 3...).</div>
+        <div class="sym-item"><span class="sym-glyph">∂</span><strong>Partial derivative</strong> — Differentiate with respect to ONE variable while freezing all others as fixed numbers.</div>
+        <div class="sym-item"><span class="sym-glyph">∇</span><strong>Nabla / Del (Gradient)</strong> — Vector of all partial derivatives pointing in the direction of steepest uphill climb.</div>
+        <div class="sym-item"><span class="sym-glyph">Γ</span><strong>Capital Gamma</strong> — Extension of factorial to fractions/decimals: <span class="m">Γ(n) = (n−1)!</span> for whole numbers.</div>
+        <div class="sym-item"><span class="sym-glyph">Β</span><strong>Beta function</strong> — Two-parameter integral <span class="m">B(m, n)</span> linked to Gamma via <span class="m">Γ(m)Γ(n)/Γ(m+n)</span>.</div>
+        <div class="sym-item"><span class="sym-glyph">λ</span><strong>Lambda</strong> — Greek letter used for Eigenvalues (Unit 5) or Lagrange Multipliers (Unit 3).</div>
+        <div class="sym-item"><span class="sym-glyph">ε, δ</span><strong>Epsilon, Delta</strong> — Tiny positive tolerance distances used in formal limit definitions.</div>
+        <div class="sym-item"><span class="sym-glyph">|x|</span><strong>Absolute Value</strong> — Distance from 0; removes minus signs (e.g., <span class="m">|−5| = 5</span>).</div>
+        <div class="sym-item"><span class="sym-glyph">n!</span><strong>n Factorial</strong> — Multiply all counting numbers from <span class="m">n</span> down to 1 (e.g., <span class="m">4! = 4×3×2×1 = 24</span>, and <span class="m">0! = 1</span>).</div>
+        <div class="sym-item"><span class="sym-glyph">↔, ~</span><strong>Row Swap / Row Equivalent</strong> — In matrices, swapping two rows (<span class="m">R₁ ↔ R₂</span>) or equivalent after row operations (<span class="m">~</span>).</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    IC Notes · Introductory Calculus (Zero-Knowledge Interactive Portal) · Aligned with Official Course Outline (Units 1–5)
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

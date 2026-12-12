@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 3: Calculus of Several Variables — IC Notes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-unit="unit3">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">∫</span>
+        <span>IC Notes · Zero-Knowledge Calculus</span>
+      </a>
+      <nav class="nav-links" aria-label="Unit Navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="chapter0.html" class="nav-pill">Ch 0</a>
+        <a href="unit1.html" class="nav-pill">Unit 1</a>
+        <a href="unit2.html" class="nav-pill">Unit 2</a>
+        <a href="unit3.html" class="nav-pill active">Unit 3</a>
+        <a href="unit4.html" class="nav-pill">Unit 4</a>
+        <a href="unit5.html" class="nav-pill">Unit 5</a>
+        <a href="tutorials.html" class="nav-pill">📝 Tutorials</a>
+        <a href="formulas.html" class="nav-pill">📐 Formulas</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-syllabus btn-sm" data-open-syllabus>📋 Syllabus</button>
+        <button type="button" class="btn icon-btn" data-theme-toggle aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="unit-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Unit 3 · 10 Hours · 25%</div>
+      <ul class="toc-list">
+        <li><a href="#u3-zero">3.0 Zero-Knowledge Start &amp; Symbols</a></li>
+        <li><a href="#limits-cont">3.1 Limits &amp; Continuity in 2D</a></li>
+        <li><a href="#partial-diff">3.2 Partial Derivatives</a></li>
+        <li><a href="#chain-rule">3.3 Total Differential &amp; Chain Rule</a></li>
+        <li><a href="#euler-homog">3.4 Euler's Homogeneous Theorem</a></li>
+        <li><a href="#tangent-errors">3.5 Tangent Plane, Normal &amp; Errors</a></li>
+        <li><a href="#max-min">3.6 Maxima, Minima &amp; Lagrange</a></li>
+        <li><a href="#gradient-dd">3.7 Gradient &amp; Directional Derivative</a></li>
+        <li><a href="#jacobian">3.8 Jacobians &amp; Coordinate Change</a></li>
+        <li><a href="#u3-lab">3.9 Interactive Lab &amp; Self-Check</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div style="font-size:0.82rem; font-weight:700;" id="unit-progress-label">0 of 10 lessons understood (0%)</div>
+        <div class="progress-track"><div class="progress-fill" id="unit-progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="unit-hero">
+        <span class="badge">Unit 3 · 10 Hours · 25% Weightage</span>
+        <h1>Calculus of Several Variables</h1>
+        <p style="margin:0; color:var(--text-muted);">
+          Real-world quantities depend on MORE than one input: temperature depends on latitude <em>and</em> longitude; profit depends on price, ad budget, and shipping cost. In Unit 3 we leave flat curves behind to climb 3D mountains — learning how to take limits from many directions, freeze variables to take partial slopes, find hilltops and saddles, and bend areas with Jacobians.
+        </p>
+      </section>
+
+      <div class="unit-toolbar">
+        <input type="search" id="unit-search" class="search-input" placeholder="Search Unit 3 (e.g., partial, Euler, tangent, Lagrange, Jacobian, gradient)..." />
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="tut-unit3.html" class="btn btn-primary btn-sm">📝 Unit 3 Tutorial + QB (50 Qs) →</a>
+          <a href="chapter0.html" class="btn btn-sm">Need product/chain rule review? Visit Ch 0</a>
+        </div>
+      </div>
+
+      <!-- 3.0 Foundation -->
+      <section class="lesson-section" id="u3-zero">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 3.0 · Zero-Knowledge Foundation</span>
+            <h2>From Flat Curves y = f(x) to 3D Surfaces z = f(x, y)</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u3-l0" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 Picture a Hiking Trail Map</div>
+          <p>In earlier calculus, you had ONE input <span class="m">x</span> (walk east-west) and ONE height <span class="m">y = f(x)</span>. That draws a 1D wire curve on flat paper.</p>
+          <p>Now imagine standing on a real terrain map. Your position needs TWO numbers: East coordinate <span class="m">x</span> and North coordinate <span class="m">y</span>. Your altitude above sea level is a third number <span class="m">z = f(x, y)</span>. Every pair <span class="m">(x, y)</span> on the flat ground produces a height <span class="m">z</span>, carving a 3D hilly surface!</p>
+        </div>
+
+        <div class="box box-sym">
+          <div class="box-title">🔎 Unit 3 Symbol Decoder — Every Mark Explained</div>
+          <div class="sym-grid">
+            <div class="sym-item"><span class="sym-glyph">ℝ<sup>2</sup>, ℝ<sup>3</sup></span><strong>2D Plane &amp; 3D Space:</strong> <span class="m">ℝ<sup>2</sup></span> is the set of all flat pairs <span class="m">(x, y)</span>; <span class="m">ℝ<sup>3</sup></span> is all triples <span class="m">(x, y, z)</span>.</div>
+            <div class="sym-item"><span class="sym-glyph"><span class="frac"><span class="n">∂f</span><span class="d">∂x</span></span> &nbsp;or&nbsp; f<sub>x</sub></span><strong>Curly-d Partial Derivative:</strong> Slope when moving ONLY along the x-axis while <strong>freezing y as a fixed number</strong>!</div>
+            <div class="sym-item"><span class="sym-glyph">f<sub>xy</sub> = <span class="frac"><span class="n">∂<sup>2</sup>f</span><span class="d">∂y ∂x</span></span></span><strong>Mixed Partial:</strong> Differentiate first by <span class="m">x</span> (freezing <span class="m">y</span>), then differentiate that result by <span class="m">y</span> (freezing <span class="m">x</span>). Order note: <span class="m">f<sub>xy</sub></span> reads left-to-right; <span class="m">∂<sup>2</sup>f/(∂y ∂x)</span> works from the right!</div>
+            <div class="sym-item"><span class="sym-glyph">dz, df</span><strong>Total Differential:</strong> Approximate tiny change in height when ALL inputs shift slightly at once (<span class="m">dx, dy</span>).</div>
+            <div class="sym-item"><span class="sym-glyph">∇f</span><strong>Del / Nabla (Gradient):</strong> Vector arrow <span class="m">f<sub>x</sub><span class="hat">i</span> + f<sub>y</sub><span class="hat">j</span> + f<sub>z</sub><span class="hat">k</span></span> pointing straight in the steepest uphill direction!</div>
+            <div class="sym-item"><span class="sym-glyph"><span class="hat">i</span>, <span class="hat">j</span>, <span class="hat">k</span></span><strong>Unit Axis Arrows:</strong> Length-1 steps purely along East (<span class="m">x</span>), North (<span class="m">y</span>), and Up (<span class="m">z</span>).</div>
+            <div class="sym-item"><span class="sym-glyph">D<sub>u</sub>f</span><strong>Directional Derivative:</strong> Slope when you hike along a chosen unit-length compass direction <span class="m"><span class="hat">u</span></span>.</div>
+            <div class="sym-item"><span class="sym-glyph">J = <span class="frac"><span class="n">∂(u, v)</span><span class="d">∂(x, y)</span></span></span><strong>Jacobian Determinant:</strong> Measures how much tiny rectangles stretch when changing coordinate systems!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.1 Limits & Continuity -->
+      <section class="lesson-section" id="limits-cont">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 3.1 · 2D Paths, Parabola Traps &amp; Polar Coordinates</span>
+            <h2>Limits and Continuity of Functions of Two Variables</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u3-l1" /> Understood</label>
+        </div>
+
+        <div class="box box-why">
+          <div class="box-title">💡 Why 2D Limits Are Trickier Than 1D Limits</div>
+          <p>On a 1D line, there are only 2 directions to reach <span class="m">x = 0</span>: from the left or from the right. On a 2D map, you can walk toward <span class="m">(0, 0)</span> along <strong>infinitely many paths</strong> (straight lines <span class="m">y = mx</span>, parabolas <span class="m">y = mx<sup>2</sup></span>, spirals...).</p>
+          <ul>
+            <li><strong>To PROVE a limit Does NOT Exist (DNE):</strong> Find just TWO different paths approaching <span class="m">(a, b)</span> that land at DIFFERENT heights!</li>
+            <li><strong>To PROVE a limit DOES Exist:</strong> Never rely only on straight lines! Either (1) plug in directly if the denominator is nonzero, OR (2) switch to <strong>polar coordinates</strong> (<span class="m">x = r cos θ, y = r sin θ</span>) and show the height settles to <span class="m">L</span> regardless of angle <span class="m">θ</span>!</li>
+          </ul>
+          <p><strong>Continuity at (a, b):</strong> Three checks must hold: (1) <span class="m">f(a, b)</span> exists, (2) <span class="m">lim<sub>(x,y)→(a,b)</sub> f(x, y)</span> exists, and (3) both equal each other.</p>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 &amp; Tutorial 3: 6 Essential Limit &amp; Continuity Problems</span>
+            <span class="tag tag-pdf">Limits &amp; Continuity</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Ex 1 &amp; Ex 2: Safe direct substitution vs Straight-line failure</div>
+              <p><strong>Ex 1:</strong> Find <span class="m">lim<sub>(x,y)→(1, 2)</sub> <span class="frac"><span class="n">x<sup>2</sup> + y</span><span class="d">3x + y<sup>2</sup></span></span></span>. Plug in <span class="m">x = 1, y = 2</span>: top is <span class="m">1<sup>2</sup> + 2 = 3</span>, bottom is <span class="m">3(1) + 2<sup>2</sup> = 3 + 4 = 7 ≠ 0</span>. Because the bottom is not zero, the limit is <strong><span class="frac"><span class="n">3</span><span class="d">7</span></span></strong>!</p>
+              <p><strong>Ex 2:</strong> Find <span class="m">lim<sub>(x,y)→(0, 0)</sub> <span class="frac"><span class="n">x − y</span><span class="d">x + y</span></span></span>. Plugging <span class="m">(0, 0)</span> gives <span class="m">0/0</span>. Try straight roads <span class="m">y = mx</span> passing through <span class="m">(0, 0)</span> (assume <span class="m">x ≠ 0</span> as we walk in):</p>
+              <div class="mb"><span class="frac"><span class="n">x − mx</span><span class="d">x + mx</span></span> = <span class="frac"><span class="n">x(1 − m)</span><span class="d">x(1 + m)</span></span> = <span class="frac"><span class="n">1 − m</span><span class="d">1 + m</span></span></div>
+              <p>Along the x-axis (<span class="m">m = 0</span>), height is <span class="m">1/1 = 1</span>. Along <span class="m">y = 2x</span> (<span class="m">m = 2</span>), height is <span class="m">(1−2)/(1+2) = −1/3</span>. Two roads give different answers ⇒ <strong>Limit Does Not Exist (DNE)!</strong></p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Ex 3 (Infinite Limit) &amp; Ex 4 (The Famous Parabola Trap!)</div>
+              <p><strong>Ex 3:</strong> <span class="m">lim<sub>(x,y)→(∞, 2)</sub> <span class="frac"><span class="n">xy + 4</span><span class="d">x<sup>2</sup> + 2y<sup>2</sup></span></span></span>. Replace <span class="m">y</span> by <span class="m">2</span>: <span class="m"><span class="frac"><span class="n">2x + 4</span><span class="d">x<sup>2</sup> + 8</span></span></span>. Divide top and bottom by <span class="m">x<sup>2</sup></span>: <span class="m"><span class="frac"><span class="n">2/x + 4/x<sup>2</sup></span><span class="d">1 + 8/x<sup>2</sup></span></span> → <span class="frac"><span class="n">0 + 0</span><span class="d">1 + 0</span></span> = <strong>0</strong></span>.</p>
+              <p><strong>Ex 4 (Parabola Trap!):</strong> Check <span class="m">lim<sub>(x,y)→(0, 0)</sub> <span class="frac"><span class="n">x<sup>2</sup>y</span><span class="d">x<sup>4</sup> + y<sup>2</sup></span></span></span>.</p>
+              <p>• First try straight lines <span class="m">y = mx</span>: <span class="m"><span class="frac"><span class="n">x<sup>2</sup>(mx)</span><span class="d">x<sup>4</sup> + m<sup>2</sup>x<sup>2</sup></span></span> = <span class="frac"><span class="n">mx<sup>3</sup></span><span class="d">x<sup>2</sup>(x<sup>2</sup> + m<sup>2</sup>)</span></span> = <span class="frac"><span class="n">mx</span><span class="d">x<sup>2</sup> + m<sup>2</sup></span></span> → 0</span> for EVERY <span class="m">m</span>! <em>(Careful: this does NOT prove the limit is 0!)</em></p>
+              <p>• Now look at powers: <span class="m">x<sup>4</sup></span> sits next to <span class="m">y<sup>2</sup></span>. To balance them, try the curved parabola <span class="m">y = mx<sup>2</sup></span>! Then <span class="m">y<sup>2</sup> = m<sup>2</sup>x<sup>4</sup></span>:</p>
+              <div class="mb"><span class="frac"><span class="n">x<sup>2</sup>(mx<sup>2</sup>)</span><span class="d">x<sup>4</sup> + (mx<sup>2</sup>)<sup>2</sup></span></span> = <span class="frac"><span class="n">m x<sup>4</sup></span><span class="d">(1 + m<sup>2</sup>) x<sup>4</sup></span></span> = <span class="frac"><span class="n">m</span><span class="d">1 + m<sup>2</sup></span></span></div>
+              <p>Along <span class="m">y = x<sup>2</sup></span> (<span class="m">m = 1</span>), height is <span class="m">1/(1+1) = <strong>1/2</strong></span> (not 0!). Because straight lines gave 0 while a parabola gave 1/2 ⇒ <strong>DNE!</strong></p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Ex 5 (Polar Proof!) &amp; Ex 6 (Continuity Test)</div>
+              <p><strong>Ex 5:</strong> Prove <span class="m">lim<sub>(x,y)→(0, 0)</sub> <span class="frac"><span class="n">x<sup>2</sup> y<sup>2</sup></span><span class="d">x<sup>2</sup> + y<sup>2</sup></span></span> = 0</span>. Substitute <span class="m">x = r cos θ, y = r sin θ</span>. Notice <span class="m">x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup>(cos<sup>2</sup>θ + sin<sup>2</sup>θ) = r<sup>2</sup></span>, and <span class="m">(x,y)→(0,0)</span> means radius <span class="m">r → 0<sup>+</sup></span>:</p>
+              <div class="mb"><span class="frac"><span class="n">(r<sup>2</sup>cos<sup>2</sup>θ)(r<sup>2</sup>sin<sup>2</sup>θ)</span><span class="d">r<sup>2</sup></span></span> = r<sup>2</sup> cos<sup>2</sup>θ sin<sup>2</sup>θ</div>
+              <p>Since <span class="m">|cos θ| ≤ 1</span> and <span class="m">|sin θ| ≤ 1</span>, the angle piece satisfies <span class="m">0 ≤ cos<sup>2</sup>θ sin<sup>2</sup>θ ≤ 1</span>. Thus <span class="m">0 ≤ |f(x, y)| ≤ r<sup>2</sup> → 0</span> as <span class="m">r → 0</span>, no matter WHICH direction <span class="m">θ</span> you take! So the limit is guaranteed <strong>0</strong>!</p>
+              <p><strong>Ex 6:</strong> Where is <span class="m">f(x, y) = <span class="frac"><span class="n">2xy</span><span class="d">x<sup>2</sup> + y<sup>2</sup></span></span></span> continuous (if defined as 0 at (0,0))? Away from <span class="m">(0,0)</span>, denominator <span class="m">x<sup>2</sup>+y<sup>2</sup> &gt; 0</span>, so it is continuous everywhere except possibly <span class="m">(0,0)</span>. At <span class="m">(0,0)</span>, along <span class="m">y = x</span>: <span class="m"><span class="frac"><span class="n">2x<sup>2</sup></span><span class="d">2x<sup>2</sup></span></span> = 1 ≠ 0</span>. So it is <strong>discontinuous at (0,0) and continuous everywhere else</strong>!</p>
+            </div>
+            <div class="final-ans">1: 3/7; 2: DNE; 3: 0; 4: DNE (trap!); 5: 0 (Polar); 6: Discontinuous ONLY at (0,0).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.2 Partial Derivatives -->
+      <section class="lesson-section" id="partial-diff">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 3.2 · Freezing Variables, Mixed Partials &amp; Laplace Forms</span>
+            <h2>Partial Derivatives: Slicing the 3D Surface</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u3-l2" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 How Freezing Works (Easy Warm-Up First!)</div>
+          <p>Given <span class="m">f(x, y) = 3x<sup>2</sup>y + 5y<sup>3</sup> − 2x</span>:</p>
+          <ul>
+            <li><strong>To find <span class="m">f<sub>x</sub> = ∂f/∂x</span>:</strong> Pretend <span class="m">y</span> is just a frozen number like 7!
+              <br>• Derivative of <span class="m">3x<sup>2</sup>y</span> (= <span class="m">(3y)·x<sup>2</sup></span>): keep constant <span class="m">3y</span>, derivative of <span class="m">x<sup>2</sup></span> is <span class="m">2x</span> ⇒ <span class="m">3y·2x = 6xy</span>.
+              <br>• Derivative of <span class="m">5y<sup>3</sup></span> (pure frozen constant — no <span class="m">x</span> in it!): <strong>0</strong>!
+              <br>• Derivative of <span class="m">−2x</span>: <span class="m">−2</span>. Total: <span class="m">f<sub>x</sub> = <strong>6xy − 2</strong></span>.</li>
+            <li><strong>To find <span class="m">f<sub>y</sub> = ∂f/∂y</span>:</strong> Now freeze <span class="m">x</span>!
+              <br>• Derivative of <span class="m">3x<sup>2</sup>y</span>: <span class="m">3x<sup>2</sup>·1 = 3x<sup>2</sup></span>; derivative of <span class="m">5y<sup>3</sup></span>: <span class="m">15y<sup>2</sup></span>; derivative of <span class="m">−2x</span> (constant!): <span class="m">0</span>. Total: <span class="m">f<sub>y</sub> = <strong>3x<sup>2</sup> + 15y<sup>2</sup></strong></span>.</li>
+          </ul>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 Classics: Mixed Partial of u = e<sup>xyz</sup> &amp; Symmetry Proof u = log(x³+y³+z³−3xyz)</span>
+            <span class="tag tag-pdf">PDF 1 Problems</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Part A: If u = e<sup>xyz</sup>, find <span class="frac"><span class="n">∂<sup>3</sup>u</span><span class="d">∂x ∂y ∂z</span></span> (Show every Product Rule!)</div>
+              <p>Work right-to-left: differentiate first with respect to <span class="m">z</span> (freezing <span class="m">x, y</span>):</p>
+              <p>• <strong>1st (<span class="m">∂u/∂z</span>):</strong> Remember <span class="m"><span class="frac"><span class="n">d</span><span class="d">dz</span></span> e<sup>kz</sup> = k e<sup>kz</sup></span>. Here constant <span class="m">k = xy</span>, so <span class="m"><span class="frac"><span class="n">∂u</span><span class="d">∂z</span></span> = xy e<sup>xyz</sup></span>.</p>
+              <p>• <strong>2nd (<span class="m">∂<sup>2</sup>u / ∂y∂z</span>):</strong> Differentiate <span class="m">(x) · [y · e<sup>xyz</sup>]</span> by <span class="m">y</span> (freezing <span class="m">x, z</span>). Use Product Rule <span class="m">(fg)' = f'g + fg'</span> on <span class="m">f = y, g = e<sup>xyz</sup></span>:</p>
+              <div class="mb"><span class="frac"><span class="n">∂<sup>2</sup>u</span><span class="d">∂y∂z</span></span> = x [ 1·e<sup>xyz</sup> + y·(xz e<sup>xyz</sup>) ] = (x + x<sup>2</sup>yz) e<sup>xyz</sup></div>
+              <p>• <strong>3rd (<span class="m">∂<sup>3</sup>u / ∂x∂y∂z</span>):</strong> Differentiate <span class="m">(x + x<sup>2</sup>yz) · e<sup>xyz</sup></span> by <span class="m">x</span> via Product Rule:</p>
+              <div class="mb">
+                = (1 + 2xyz) e<sup>xyz</sup> + (x + x<sup>2</sup>yz) · (yz e<sup>xyz</sup>)
+                = (1 + 2xyz + xyz + x<sup>2</sup>y<sup>2</sup>z<sup>2</sup>) e<sup>xyz</sup>
+                = <strong>(1 + 3xyz + x<sup>2</sup>y<sup>2</sup>z<sup>2</sup>) e<sup>xyz</sup></strong>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Part B: Given u = log(x<sup>3</sup> + y<sup>3</sup> + z<sup>3</sup> − 3xyz), prove (<span class="frac"><span class="n">∂</span><span class="d">∂x</span></span> + <span class="frac"><span class="n">∂</span><span class="d">∂y</span></span> + <span class="frac"><span class="n">∂</span><span class="d">∂z</span></span>)<sup>2</sup> u = −<span class="frac"><span class="n">9</span><span class="d">(x + y + z)<sup>2</sup></span></span></div>
+              <p>Let <span class="m">D = x<sup>3</sup> + y<sup>3</sup> + z<sup>3</sup> − 3xyz</span>. Differentiate <span class="m">u = ln D</span> (using <span class="m">(ln D)' = D'/D</span>) for each variable:</p>
+              <p>• <span class="m">u<sub>x</sub> = <span class="frac"><span class="n">3x<sup>2</sup> − 3yz</span><span class="d">D</span></span></span> &nbsp;• <span class="m">u<sub>y</sub> = <span class="frac"><span class="n">3y<sup>2</sup> − 3xz</span><span class="d">D</span></span></span> &nbsp;• <span class="m">u<sub>z</sub> = <span class="frac"><span class="n">3z<sup>2</sup> − 3xy</span><span class="d">D</span></span></span>.</p>
+              <p>Add all three over the common denominator <span class="m">D</span>:</p>
+              <div class="mb">u<sub>x</sub> + u<sub>y</sub> + u<sub>z</sub> = <span class="frac"><span class="n">3(x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup> − xy − yz − zx)</span><span class="d">x<sup>3</sup> + y<sup>3</sup> + z<sup>3</sup> − 3xyz</span></span></div>
+              <p><strong>Crucial Algebraic Identity:</strong> Multiply out <span class="m">(x + y + z)(x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup> − xy − yz − zx)</span> and you get <span class="m">x<sup>3</sup> + y<sup>3</sup> + z<sup>3</sup> − 3xyz = D</span>! (Note: in PDF 1, this factorization is also written using complex cube roots of unity <span class="m">ω</span> satisfying <span class="m">ω<sup>3</sup>=1</span> and <span class="m">1+ω+ω<sup>2</sup>=0</span> as <span class="m">(x+y+z)(x+ωy+ω<sup>2</sup>z)(x+ω<sup>2</sup>y+ωz)</span> — same result!) Canceling the matching factor leaves:</p>
+              <div class="mb">u<sub>x</sub> + u<sub>y</sub> + u<sub>z</sub> = <span class="frac"><span class="n">3</span><span class="d">x + y + z</span></span> = 3(x + y + z)<sup>−1</sup></div>
+              <p>Now apply the operator <span class="m">(<span class="frac"><span class="n">∂</span><span class="d">∂x</span></span> + <span class="frac"><span class="n">∂</span><span class="d">∂y</span></span> + <span class="frac"><span class="n">∂</span><span class="d">∂z</span></span>)</span> a SECOND time to <span class="m">w = 3(x + y + z)<sup>−1</sup></span>:</p>
+              <p><span class="m">w<sub>x</sub> = −<span class="frac"><span class="n">3</span><span class="d">(x+y+z)<sup>2</sup></span></span></span>, &nbsp;<span class="m">w<sub>y</sub> = −<span class="frac"><span class="n">3</span><span class="d">(x+y+z)<sup>2</sup></span></span></span>, &nbsp;<span class="m">w<sub>z</sub> = −<span class="frac"><span class="n">3</span><span class="d">(x+y+z)<sup>2</sup></span></span></span>.</p>
+              <p>Add all three: <span class="m">−3 − 3 − 3 = −9</span> over <span class="m">(x + y + z)<sup>2</sup></span>! Proven!</p>
+            </div>
+            <div class="final-ans">(1 + 3xyz + x²y²z²)e<sup>xyz</sup> &nbsp;|&nbsp; Proven: −9/(x + y + z)².</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 (2D) &amp; Tutorial Q22 (3D): Radial Functions u = f(r)</span>
+            <span class="tag tag-pdf">2D &amp; 3D Radial Proof</span>
+          </div>
+          <div class="example-q">
+            If <span class="m">u = f(r)</span> where <span class="m">r = <span class="sqrt"><span class="rad">√</span><span class="radicand">x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup></span></span></span> (3D Tutorial Q22; omit <span class="m">z</span> for 2D PDF 1), prove <span class="m">u<sub>xx</sub> + u<sub>yy</sub> + u<sub>zz</sub> = f''(r) + <span class="frac"><span class="n">2</span><span class="d">r</span></span> f'(r)</span> (or <span class="m"><span class="frac"><span class="n">1</span><span class="d">r</span></span> f'(r)</span> in 2D).
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Step 1: Find ∂r/∂x, ∂r/∂y, ∂r/∂z cleanly by squaring first!</div>
+              <p>Write <span class="m">r<sup>2</sup> = x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup></span>. Differentiate both sides with respect to <span class="m">x</span> (freezing <span class="m">y, z</span> as constants): <span class="m">2r <span class="frac"><span class="n">∂r</span><span class="d">∂x</span></span> = 2x</span>. Divide both sides by <span class="m">2r</span> to get <span class="m"><span class="frac"><span class="n">∂r</span><span class="d">∂x</span></span> = <span class="frac"><span class="n">x</span><span class="d">r</span></span></span>. Differentiating with respect to <span class="m">y</span> (freezing <span class="m">x, z</span>) gives <span class="m">2r <span class="frac"><span class="n">∂r</span><span class="d">∂y</span></span> = 2y</span>, so <span class="m">r<sub>y</sub> = <span class="frac"><span class="n">y</span><span class="d">r</span></span></span>, and differentiating with respect to <span class="m">z</span> gives <span class="m">2r <span class="frac"><span class="n">∂r</span><span class="d">∂z</span></span> = 2z</span>, so <span class="m">r<sub>z</sub> = <span class="frac"><span class="n">z</span><span class="d">r</span></span></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Step 2: First and Second Partials of u = f(r) via Chain + Quotient Rule</div>
+              <p>By Chain Rule: <span class="m">u<sub>x</sub> = f'(r) · r<sub>x</sub> = f'(r) · <span class="frac"><span class="n">x</span><span class="d">r</span></span></span>.</p>
+              <p>Now differentiate <span class="m">x · [r<sup>−1</sup> f'(r)]</span> by <span class="m">x</span> using Product Rule + Quotient/Power Rule (noting <span class="m"><span class="frac"><span class="n">∂</span><span class="d">∂x</span></span>(r<sup>−1</sup>) = −r<sup>−2</sup> r<sub>x</sub> = −<span class="frac"><span class="n">x</span><span class="d">r<sup>3</sup></span></span></span>):</p>
+              <div class="mb">u<sub>xx</sub> = 1 · <span class="frac"><span class="n">f'(r)</span><span class="d">r</span></span> + x [ f''(r) · <span class="frac"><span class="n">x</span><span class="d">r</span></span> · <span class="frac"><span class="n">1</span><span class="d">r</span></span> − f'(r) · <span class="frac"><span class="n">x</span><span class="d">r<sup>3</sup></span></span> ] = <span class="frac"><span class="n">x<sup>2</sup></span><span class="d">r<sup>2</sup></span></span> f''(r) + (<span class="frac"><span class="n">1</span><span class="d">r</span></span> − <span class="frac"><span class="n">x<sup>2</sup></span><span class="d">r<sup>3</sup></span></span>) f'(r)</div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Step 3: Compute u<sub>yy</sub> and u<sub>zz</sub> explicitly, then add all three!</div>
+              <div class="calc-note">
+                Repeating the exact Product Rule steps with <span class="m">y</span> and <span class="m">z</span>:<br>
+                • <span class="m">u<sub>yy</sub> = <span class="frac"><span class="n">y<sup>2</sup></span><span class="d">r<sup>2</sup></span></span> f''(r) + (<span class="frac"><span class="n">1</span><span class="d">r</span></span> − <span class="frac"><span class="n">y<sup>2</sup></span><span class="d">r<sup>3</sup></span></span>) f'(r)</span><br>
+                • <span class="m">u<sub>zz</sub> = <span class="frac"><span class="n">z<sup>2</sup></span><span class="d">r<sup>2</sup></span></span> f''(r) + (<span class="frac"><span class="n">1</span><span class="d">r</span></span> − <span class="frac"><span class="n">z<sup>2</sup></span><span class="d">r<sup>3</sup></span></span>) f'(r)</span>
+              </div>
+              <p>Add <span class="m">u<sub>xx</sub> + u<sub>yy</sub> + u<sub>zz</sub></span> together:</p>
+              <div class="mb">u<sub>xx</sub> + u<sub>yy</sub> + u<sub>zz</sub> = <span class="frac"><span class="n">x<sup>2</sup>+y<sup>2</sup>+z<sup>2</sup></span><span class="d">r<sup>2</sup></span></span> f''(r) + (<span class="frac"><span class="n">3</span><span class="d">r</span></span> − <span class="frac"><span class="n">x<sup>2</sup>+y<sup>2</sup>+z<sup>2</sup></span><span class="d">r<sup>3</sup></span></span>) f'(r)</div>
+              <p>Replace <span class="m">x<sup>2</sup>+y<sup>2</sup>+z<sup>2</sup></span> by <span class="m">r<sup>2</sup></span>: <span class="m"><span class="frac"><span class="n">r<sup>2</sup></span><span class="d">r<sup>2</sup></span></span> = 1</span> and <span class="m"><span class="frac"><span class="n">3</span><span class="d">r</span></span> − <span class="frac"><span class="n">r<sup>2</sup></span><span class="d">r<sup>3</sup></span></span> = <span class="frac"><span class="n">3</span><span class="d">r</span></span> − <span class="frac"><span class="n">1</span><span class="d">r</span></span> = <span class="frac"><span class="n">2</span><span class="d">r</span></span></span>! (In 2D, <span class="m">2/r − 1/r = 1/r</span>.)</p>
+            </div>
+            <div class="final-ans">3D Laplace: f''(r) + (2/r)f'(r); &nbsp;2D Laplace: f''(r) + (1/r)f'(r).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.3 Total Differential & Chain Rule -->
+      <section class="lesson-section" id="chain-rule">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 3.3 · Total Differential, Multivariable Chain Rule &amp; Implicit Diff.</span>
+            <h2>Connecting Changing Variables Together</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u3-l3" /> Understood</label>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">🔗 Three Everyday Formulas for Connected Changes</div>
+          <ol>
+            <li><strong>Total Differential:</strong> If <span class="m">u = f(x, y)</span>, then <span class="m">du = <span class="frac"><span class="n">∂u</span><span class="d">∂x</span></span> dx + <span class="frac"><span class="n">∂u</span><span class="d">∂y</span></span> dy</span>.</li>
+            <li><strong>Chain Rule (Tree Method):</strong> If <span class="m">u</span> depends on <span class="m">p, q</span> which depend on <span class="m">x, y</span>, add every branch leading to <span class="m">x</span>: <span class="m"><span class="frac"><span class="n">∂u</span><span class="d">∂x</span></span> = <span class="frac"><span class="n">∂u</span><span class="d">∂p</span></span><span class="frac"><span class="n">∂p</span><span class="d">∂x</span></span> + <span class="frac"><span class="n">∂u</span><span class="d">∂q</span></span><span class="frac"><span class="n">∂q</span><span class="d">∂x</span></span></span>.</li>
+            <li><strong>Implicit Shortcut:</strong> If <span class="m">F(x, y) = 0</span> holds, differentiate <span class="m">dF = F<sub>x</sub> dx + F<sub>y</sub> dy = 0</span> to get <span class="m"><span class="frac"><span class="n">dy</span><span class="d">dx</span></span> = −<span class="frac"><span class="n">F<sub>x</sub></span><span class="d">F<sub>y</sub></span></span></span> (provided <span class="m">F<sub>y</sub> ≠ 0</span>).</li>
+          </ol>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 Chain &amp; Differential Trio: Polar Identities, Wave Function &amp; Cyclic F(y−z, z−x, x−y)</span>
+            <span class="tag tag-pdf">Chain Rule Problems</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. Polar Coordinates: If x = r cos θ and y = r sin θ, prove (dx)²+(dy)² = (dr)²+r²(dθ)² and x dy − y dx = r² dθ</div>
+              <p>Take total differentials using Product Rule:</p>
+              <p><span class="m">dx = (cos θ) dr + r (−sin θ) dθ = cos θ dr − r sin θ dθ</span></p>
+              <p><span class="m">dy = (sin θ) dr + r (cos θ) dθ = sin θ dr + r cos θ dθ</span></p>
+              <p><strong>Square and add using <span class="m">(A ± B)<sup>2</sup> = A<sup>2</sup> ± 2AB + B<sup>2</sup></span>:</strong></p>
+              <p><span class="m">(dx)<sup>2</sup> = cos<sup>2</sup>θ (dr)<sup>2</sup> − 2r sin θ cos θ dr dθ + r<sup>2</sup> sin<sup>2</sup>θ (dθ)<sup>2</sup></span></p>
+              <p><span class="m">(dy)<sup>2</sup> = sin<sup>2</sup>θ (dr)<sup>2</sup> + 2r sin θ cos θ dr dθ + r<sup>2</sup> cos<sup>2</sup>θ (dθ)<sup>2</sup></span></p>
+              <p>The middle terms <span class="m">−2r sinθ cosθ dr dθ</span> and <span class="m">+2r sinθ cosθ dr dθ</span> cancel to 0! Group <span class="m">(cos<sup>2</sup>θ + sin<sup>2</sup>θ = 1)</span> to get <span class="m"><strong>(dr)<sup>2</sup> + r<sup>2</sup>(dθ)<sup>2</sup></strong></span>!</p>
+              <p><strong>Now compute <span class="m">x dy − y dx</span>:</strong></p>
+              <p><span class="m">r cos θ (sin θ dr + r cos θ dθ) − r sin θ (cos θ dr − r sin θ dθ) = r cos θ sin θ dr − r sin θ cos θ dr + r<sup>2</sup>(cos<sup>2</sup>θ + sin<sup>2</sup>θ) dθ = <strong>r<sup>2</sup> dθ</strong></span>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. Wave Identity: z = x f(x + y) + y g(x + y) ⇒ prove z<sub>xx</sub> − 2z<sub>xy</sub> + z<sub>yy</sub> = 0</div>
+              <p>Compute first partials (remember derivative of <span class="m">(x+y)</span> by either <span class="m">x</span> or <span class="m">y</span> is 1):</p>
+              <p><span class="m">z<sub>x</sub> = f(x+y) + x f'(x+y) + y g'(x+y)</span> &nbsp;|&nbsp; <span class="m">z<sub>y</sub> = x f'(x+y) + g(x+y) + y g'(x+y)</span>.</p>
+              <p>Compute second partials:</p>
+              <p><span class="m">z<sub>xx</sub> = f' + f' + x f'' + y g'' = 2f' + x f'' + y g''</span></p>
+              <p><span class="m">z<sub>yy</sub> = x f'' + g' + g' + y g'' = 2g' + x f'' + y g''</span></p>
+              <p><span class="m">z<sub>xy</sub> = ∂/∂y(z<sub>x</sub>) = f' + x f'' + g' + y g''</span></p>
+              <p>Now combine <span class="m">z<sub>xx</sub> − 2z<sub>xy</sub> + z<sub>yy</sub></span>: <span class="m">(2f'+xf''+yg'') − (2f'+2xf''+2g'+2yg'') + (2g'+xf''+yg'') = <strong>0</strong></span>! Every piece cancels out!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3. Cyclic variables: u = F(y − z, z − x, x − y) ⇒ prove u<sub>x</sub> + u<sub>y</sub> + u<sub>z</sub> = 0</div>
+              <p>Name the 3 boxes: <span class="m">p = y − z</span>, <span class="m">q = z − x</span>, <span class="m">r = x − y</span>, so <span class="m">u = F(p, q, r)</span>.</p>
+              <p>Apply the Chain Rule to each partial:</p>
+              <p>• <span class="m">u<sub>x</sub> = F<sub>p</sub>(0) + F<sub>q</sub>(−1) + F<sub>r</sub>(1) = −F<sub>q</sub> + F<sub>r</sub></span></p>
+              <p>• <span class="m">u<sub>y</sub> = F<sub>p</sub>(1) + F<sub>q</sub>(0) + F<sub>r</sub>(−1) = F<sub>p</sub> − F<sub>r</sub></span></p>
+              <p>• <span class="m">u<sub>z</sub> = F<sub>p</sub>(−1) + F<sub>q</sub>(1) + F<sub>r</sub>(0) = −F<sub>p</sub> + F<sub>q</sub></span></p>
+              <p>Add all three: <span class="m">(F<sub>p</sub> − F<sub>p</sub>) + (F<sub>q</sub> − F<sub>q</sub>) + (F<sub>r</sub> − F<sub>r</sub>) = <strong>0</strong></span>!</p>
+            </div>
+            <div class="final-ans">All three multivariable Chain Rule identities proven! (Note: if φ(x,y)=0 and ψ(x,z)=0, dy/dx = −φ_x/φ_y and dz/dx = −ψ_x/ψ_z gives dy/dz = (φ_x ψ_z)/(φ_y ψ_x) by Chain Rule!)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.4 Euler's Theorem -->
+      <section class="lesson-section" id="euler-homog">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 3.4 · Scaling Test &amp; Euler Corollaries</span>
+            <h2>Euler's Theorem on Homogeneous Functions</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u3-l4" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 How to Spot Degree n by "Zooming" by Factor t</div>
+          <p>Replace EVERY <span class="m">x → tx</span> and <span class="m">y → ty</span>. If every <span class="m">t</span> pulls completely outside as a single factor <span class="m">t<sup>n</sup></span> leaving the original function intact (<span class="m">f(tx, ty) = t<sup>n</sup> f(x, y)</span>), then <span class="m">f</span> is <strong>homogeneous of degree <span class="m">n</span></strong>.</p>
+          <p><strong>Euler's Direct Formulas (When <span class="m">u</span> itself is homogeneous of degree <span class="m">n</span>):</strong></p>
+          <div class="mb">x <span class="frac"><span class="n">∂u</span><span class="d">∂x</span></span> + y <span class="frac"><span class="n">∂u</span><span class="d">∂y</span></span> = n u &nbsp;&nbsp;|&nbsp;&nbsp; x<sup>2</sup> u<sub>xx</sub> + 2xy u<sub>xy</sub> + y<sup>2</sup> u<sub>yy</sub> = n(n − 1) u</div>
+          <p><strong>Euler's Disguised Form (When <span class="m">u</span> is wrapped inside <span class="m">tan<sup>−1</sup></span>, <span class="m">cos<sup>−1</sup></span>, or <span class="m">sin<sup>−1</sup></span>):</strong></p>
+          <p>If <span class="m">z = f(u)</span> IS homogeneous of degree <span class="m">n</span> (even if <span class="m">u</span> isn't!), let <span class="m">g(u) = n <span class="frac"><span class="n">f(u)</span><span class="d">f'(u)</span></span></span>. Then:</p>
+          <div class="mb">x u<sub>x</sub> + y u<sub>y</sub> = g(u) &nbsp;&nbsp;|&nbsp;&nbsp; x<sup>2</sup> u<sub>xx</sub> + 2xy u<sub>xy</sub> + y<sup>2</sup> u<sub>yy</sub> = g(u) [g'(u) − 1]</div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 &amp; Tutorial Classics: 4 Famous Euler's Theorem Problems</span>
+            <span class="tag tag-pdf">Euler's Theorem</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. Direct: u = <span class="frac"><span class="n">1</span><span class="d">x<sup>2</sup></span></span> + <span class="frac"><span class="n">1</span><span class="d">xy</span></span> + <span class="frac"><span class="n">log x − log y</span><span class="d">x<sup>2</sup> + y<sup>2</sup></span></span></div>
+              <p>Replace <span class="m">x → tx, y → ty</span>: first notice <span class="m">log(tx) − log(ty) = log(<span class="frac"><span class="n">tx</span><span class="d">ty</span></span>) = log(<span class="frac"><span class="n">x</span><span class="d">y</span></span>)</span> — all <span class="m">t</span>'s cancel in the log!</p>
+              <p>Every term gets divided by <span class="m">t<sup>2</sup></span>: <span class="m">u(tx, ty) = t<sup>−2</sup> u(x, y)</span>. Degree is <span class="m">n = −2</span>, so by Euler's Theorem: <span class="m">x u<sub>x</sub> + y u<sub>y</sub> = <strong>−2u</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. Disguised 1st Order: u = cos<sup>−1</sup>(<span class="frac"><span class="n">x + y</span><span class="d">√x + √y</span></span>)</div>
+              <p>Unwrap <span class="m">cos<sup>−1</sup></span>: set <span class="m">z = cos u = <span class="frac"><span class="n">x + y</span><span class="d">x<sup>1/2</sup> + y<sup>1/2</sup></span></span></span>. Scale by <span class="m">t</span>: top factors out <span class="m">t<sup>1</sup></span>, bottom factors out <span class="m">t<sup>1/2</sup></span>. Subtract exponents: <span class="m">t<sup>1 − 1/2</sup> = t<sup>1/2</sup></span> ⇒ <span class="m">n = <span class="frac"><span class="n">1</span><span class="d">2</span></span></span>!</p>
+              <p>Here <span class="m">f(u) = cos u</span>, so <span class="m">f'(u) = −sin u</span>:</p>
+              <div class="mb">x u<sub>x</sub> + y u<sub>y</sub> = <span class="frac"><span class="n">1</span><span class="d">2</span></span> · <span class="frac"><span class="n">cos u</span><span class="d">−sin u</span></span> = <strong>−<span class="frac"><span class="n">1</span><span class="d">2</span></span> cot u</strong></div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3. Sum of Different Degrees: u = x<sup>n</sup> f(y/x) + y<sup>−n</sup> g(x/y)</div>
+              <p>Let <span class="m">V<sub>1</sub> = x<sup>n</sup> f(y/x)</span> (degree <span class="m">+n</span>) and <span class="m">V<sub>2</sub> = y<sup>−n</sup> g(x/y)</span> (degree <span class="m">−n</span>).</p>
+              <p>For <span class="m">V<sub>1</sub></span>: <span class="m">xV<sub>1x</sub> + yV<sub>1y</sub> = n V<sub>1</sub></span> and <span class="m">x<sup>2</sup>V<sub>1xx</sub> + 2xyV<sub>1xy</sub> + y<sup>2</sup>V<sub>1yy</sub> = n(n − 1)V<sub>1</sub></span>.</p>
+              <p>For <span class="m">V<sub>2</sub></span> (swap <span class="m">n → −n</span>!): <span class="m">xV<sub>2x</sub> + yV<sub>2y</sub> = −n V<sub>2</sub></span> and <span class="m">x<sup>2</sup>V<sub>2xx</sub> + 2xyV<sub>2xy</sub> + y<sup>2</sup>V<sub>2yy</sub> = (−n)(−n − 1)V<sub>2</sub> = n(n + 1)V<sub>2</sub></span>.</p>
+              <p>Add both 2nd-order AND 1st-order Euler expressions together: <span class="m">[n(n−1) + n]V<sub>1</sub> + [n(n+1) − n]V<sub>2</sub> = n<sup>2</sup>V<sub>1</sub> + n<sup>2</sup>V<sub>2</sub> = <strong>n<sup>2</sup> u</strong></span>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">4. Disguised 2nd Order: u = tan<sup>−1</sup>(<span class="frac"><span class="n">x<sup>3</sup> + y<sup>3</sup></span><span class="d">x − y</span></span>)</div>
+              <p>Unwrap: <span class="m">z = tan u = <span class="frac"><span class="n">x<sup>3</sup> + y<sup>3</sup></span><span class="d">x − y</span></span></span> has degree <span class="m">n = 3 − 1 = 2</span>. Since <span class="m">f(u) = tan u</span> and <span class="m">f'(u) = sec<sup>2</sup>u</span>:</p>
+              <p><span class="m">g(u) = 2 <span class="frac"><span class="n">tan u</span><span class="d">sec<sup>2</sup>u</span></span> = 2 <span class="frac"><span class="n">sin u / cos u</span><span class="d">1 / cos<sup>2</sup>u</span></span> = 2 sin u cos u = <strong>sin 2u</strong></span> (so <span class="m">x u<sub>x</sub> + y u<sub>y</sub> = sin 2u</span>).</p>
+              <p>Now differentiate <span class="m">g(u) = sin 2u</span>: <span class="m">g'(u) = 2 cos 2u</span>. Plug into <span class="m">g(u)[g'(u) − 1]</span>:</p>
+              <p><span class="m">sin 2u (2 cos 2u − 1)</span>. Recall trig identity <span class="m">cos 2u = 1 − 2 sin<sup>2</sup>u</span> ⇒ <span class="m">2(1 − 2 sin<sup>2</sup>u) − 1 = 2 − 4 sin<sup>2</sup>u − 1 = 1 − 4 sin<sup>2</sup>u</span>!</p>
+              <div class="mb">x<sup>2</sup> u<sub>xx</sub> + 2xy u<sub>xy</sub> + y<sup>2</sup> u<sub>yy</sub> = <strong>(1 − 4 sin<sup>2</sup>u) sin 2u</strong></div>
+            </div>
+            <div class="final-ans">Every homogeneous &amp; inverse-trig Euler identity derived from scratch!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.5 Tangent Plane, Normal Line, Linearization & Errors -->
+      <section class="lesson-section" id="tangent-errors">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 3.5 · Geometry, Touching Surfaces &amp; Error Propagation</span>
+            <h2>Tangent Planes, Normal Lines, Linearization &amp; Errors</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u3-l5" /> Understood</label>
+        </div>
+
+        <div class="box box-warn">
+          <div class="box-title">📐 Surface Formula vs 2D Level Curve Formula (Avoid Slide Trap!)</div>
+          <p>For a 3D surface <span class="m">F(x, y, z) = 0</span> at point <span class="m">(x<sub>0</sub>, y<sub>0</sub>, z<sub>0</sub>)</span>, the normal arrow is <span class="m">⟨F<sub>x</sub>, F<sub>y</sub>, F<sub>z</sub>⟩</span> evaluated at <span class="m">(x<sub>0</sub>, y<sub>0</sub>, z<sub>0</sub>)</span>:</p>
+          <ul>
+            <li><strong>Tangent Plane:</strong> <span class="m">F<sub>x</sub>(x − x<sub>0</sub>) + F<sub>y</sub>(y − y<sub>0</sub>) + F<sub>z</sub>(z − z<sub>0</sub>) = 0</span>.</li>
+            <li><strong>Symmetric Normal Line:</strong> <span class="m"><span class="frac"><span class="n">x − x<sub>0</sub></span><span class="d">F<sub>x</sub></span></span> = <span class="frac"><span class="n">y − y<sub>0</sub></span><span class="d">F<sub>y</sub></span></span> = <span class="frac"><span class="n">z − z<sub>0</sub></span><span class="d">F<sub>z</sub></span></span></span>.</li>
+            <li><strong>Linearization of z = f(x, y):</strong> <span class="m">L(x, y) = f(x<sub>0</sub>, y<sub>0</sub>) + f<sub>x</sub>(x − x<sub>0</sub>) + f<sub>y</sub>(y − y<sub>0</sub>)</span> (note: this comes from setting <span class="m">F = f(x, y) − z = 0</span>, giving <span class="m">F<sub>z</sub> = −1</span>! Do NOT drop <span class="m">z − z<sub>0</sub></span> — <span class="m">f<sub>x</sub>(x−x<sub>0</sub>)+f<sub>y</sub>(y−y<sub>0</sub>)=0</span> is only for a flat 2D level curve <span class="m">f(x,y)=c</span>!).</li>
+          </ul>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 Classics: Sphere Tangent, Plane Touching Surface, Linearization &amp; Numerical Error</span>
+            <span class="tag tag-pdf">PDF 1 Problems</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. Tangent Plane &amp; Normal Line to x² + y² + z² = 3 at (1, 1, 1)</div>
+              <p>Let <span class="m">F(x, y, z) = x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup> − 3 = 0</span>. Partials: <span class="m">F<sub>x</sub> = 2x</span>, <span class="m">F<sub>y</sub> = 2y</span>, <span class="m">F<sub>z</sub> = 2z</span>.</p>
+              <p>At <span class="m">(1, 1, 1)</span>: <span class="m">F<sub>x</sub> = 2, F<sub>y</sub> = 2, F<sub>z</sub> = 2</span>.</p>
+              <p><strong>Tangent Plane:</strong> <span class="m">2(x − 1) + 2(y − 1) + 2(z − 1) = 0</span>. Divide every term by 2: <span class="m">x − 1 + y − 1 + z − 1 = 0 ⇒ <strong>x + y + z = 3</strong></span>.</p>
+              <p><strong>Normal Line:</strong> <span class="m"><span class="frac"><span class="n">x − 1</span><span class="d">2</span></span> = <span class="frac"><span class="n">y − 1</span><span class="d">2</span></span> = <span class="frac"><span class="n">z − 1</span><span class="d">2</span></span></span>. Multiply through by 2 and add 1: <span class="m"><strong>x = y = z</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. Show plane 4x − 6y − z + 14 = 0 touches surface x² + 3y² + 2z = 0 &amp; find contact point</div>
+              <p>Write <span class="m">F = x<sup>2</sup> + 3y<sup>2</sup> + 2z = 0</span>. Suppose it touches at <span class="m">(x<sub>0</sub>, y<sub>0</sub>, z<sub>0</sub>)</span>. Normal is <span class="m">F<sub>x</sub> = 2x<sub>0</sub>, F<sub>y</sub> = 6y<sub>0</sub>, F<sub>z</sub> = 2</span>.</p>
+              <p>So tangent plane is <span class="m">2x<sub>0</sub>(x − x<sub>0</sub>) + 6y<sub>0</sub>(y − y<sub>0</sub>) + 2(z − z<sub>0</sub>) = 0</span>, or <span class="m">2x<sub>0</sub>x + 6y<sub>0</sub>y + 2z − (2x<sub>0</sub><sup>2</sup> + 6y<sub>0</sub><sup>2</sup> + 2z<sub>0</sub>) = 0</span>.</p>
+              <p>Compare coefficients directly against <span class="m">4x − 6y − z + 14 = 0</span>! Notice our <span class="m">z</span> term has <span class="m">+2</span> while the given plane has <span class="m">−1</span>. Multiply the given plane by <span class="m">−2</span> so both have <span class="m">+2z</span>: <span class="m">−8x + 12y + 2z − 28 = 0</span>.</p>
+              <p>Match <span class="m">x</span> and <span class="m">y</span> pieces: <span class="m">2x<sub>0</sub> = −8 ⇒ <strong>x<sub>0</sub> = −4</strong></span>, and <span class="m">6y<sub>0</sub> = 12 ⇒ <strong>y<sub>0</sub> = 2</strong></span>!</p>
+              <p>Find <span class="m">z<sub>0</sub></span> using surface equation <span class="m">x<sub>0</sub><sup>2</sup> + 3y<sub>0</sub><sup>2</sup> + 2z<sub>0</sub> = 0</span>: <span class="m">(−4)<sup>2</sup> + 3(2)<sup>2</sup> + 2z<sub>0</sub> = 0 ⇒ 16 + 12 + 2z<sub>0</sub> = 0 ⇒ 2z<sub>0</sub> = −28 ⇒ <strong>z<sub>0</sub> = −14</strong></span>.</p>
+              <p><strong>Verify point <span class="m">(−4, 2, −14)</span> lies on the plane:</strong> <span class="m">4(−4) − 6(2) − (−14) + 14 = −16 − 12 + 14 + 14 = 0</span>! Both slopes and point match ⇒ tangent confirmed!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3. Linearization of xe<sup>xy</sup> at (1, 0) &amp; Error Approximation (1.99)<sup>2</sup> (3.01)<sup>3</sup> (0.98)<sup>1/10</sup></div>
+              <p><strong>Linearization:</strong> <span class="m">f(1, 0) = 1·e<sup>0</sup> = 1</span>. <span class="m">f<sub>x</sub> = 1·e<sup>xy</sup> + x·y e<sup>xy</sup> = (1 + xy)e<sup>xy</sup> ⇒ f<sub>x</sub>(1,0) = 1</span>. <span class="m">f<sub>y</sub> = x<sup>2</sup> e<sup>xy</sup> ⇒ f<sub>y</sub>(1,0) = 1</span>. So <span class="m">L(x, y) = 1 + 1(x − 1) + 1(y − 0) = <strong>x + y</strong></span>!</p>
+              <p><strong>Approximation:</strong> Define <span class="m">f(x, y, z) = x<sup>2</sup> y<sup>3</sup> z<sup>1/10</sup></span> near clean base <span class="m">(2, 3, 1)</span> with <span class="m">dx = −0.01, dy = +0.01, dz = −0.02</span>. Base value: <span class="m">f(2, 3, 1) = 2<sup>2</sup> · 3<sup>3</sup> · 1 = 4 × 27 = <strong>108</strong></span>.</p>
+              <p>Use log-differential trick (<span class="m">ln f = 2 ln x + 3 ln y + 0.1 ln z</span>): <span class="m"><span class="frac"><span class="n">df</span><span class="d">f</span></span> = 2<span class="frac"><span class="n">dx</span><span class="d">x</span></span> + 3<span class="frac"><span class="n">dy</span><span class="d">y</span></span> + 0.1<span class="frac"><span class="n">dz</span><span class="d">z</span></span></span>.</p>
+              <p>Plug numbers: <span class="m"><span class="frac"><span class="n">df</span><span class="d">108</span></span> = 2(<span class="frac"><span class="n">−0.01</span><span class="d">2</span></span>) + 3(<span class="frac"><span class="n">+0.01</span><span class="d">3</span></span>) + 0.1(<span class="frac"><span class="n">−0.02</span><span class="d">1</span></span>) = −0.01 + 0.01 − 0.002 = −0.002</span>.</p>
+              <p>Multiply: <span class="m">df = 108 × (−0.002) = −0.216</span>. Result: <span class="m">108 − 0.216 = <strong>107.784</strong></span>! <em>(By the same log-differential method, for the lens equation 2/f = 1/v − 1/u, small percentage errors combine directly by taking natural log and differentiating both sides!)</em></p>
+            </div>
+            <div class="final-ans">Sphere tangent: x+y+z=3 | Touch point: (−4, 2, −14) | L(x,y)=x+y | 107.784.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.6 Maxima, Minima & Lagrange Multipliers -->
+      <section class="lesson-section" id="max-min">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 3.6 · Bowls, Domes, Pringles &amp; Constrained Optimization</span>
+            <h2>Maxima, Minima, Saddle Points &amp; Lagrange Multipliers</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u3-l6" /> Understood</label>
+        </div>
+
+        <div class="box box-thm">
+          <div class="box-title">⛰️ Unconstrained 2-Variable Second Derivative Test (r, s, t Test)</div>
+          <ol>
+            <li><strong>Find flat spots (Critical Points):</strong> Solve BOTH <span class="m">f<sub>x</sub> = 0</span> AND <span class="m">f<sub>y</sub> = 0</span> simultaneously.</li>
+            <li>Compute second partials at each point: <span class="m">r = f<sub>xx</sub></span>, <span class="m">s = f<sub>xy</sub></span>, <span class="m">t = f<sub>yy</sub></span>, and discriminant <span class="m">D = rt − s<sup>2</sup></span>.</li>
+            <li>Classify:
+              <br>• If <span class="m">D &gt; 0</span> and <span class="m">r &gt; 0</span> ⇒ Bowl curving upward ⇒ <strong>Local Minimum</strong>!
+              <br>• If <span class="m">D &gt; 0</span> and <span class="m">r &lt; 0</span> ⇒ Dome curving downward ⇒ <strong>Local Maximum</strong>!
+              <br>• If <span class="m">D &lt; 0</span> ⇒ Up in one direction, down in another (like a Pringle chip) ⇒ <strong>Saddle Point</strong> (neither max nor min)!
+              <br>• If <span class="m">D = 0</span> ⇒ Test is <strong>inconclusive</strong> — examine <span class="m">f(x, y) − f(a, b)</span> directly!</li>
+          </ol>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 Extrema Quartet: x²+y²+(x+y+1)², &nbsp; x³+y³−3xy, &nbsp; 4x²−xy+4y²+x³y+xy³−4, &nbsp; and x⁴+y⁴</span>
+            <span class="tag tag-pdf">Extrema Problems</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. f(x, y) = x<sup>3</sup> + y<sup>3</sup> − 3xy (Both Min &amp; Saddle!)</div>
+              <p>Set <span class="m">f<sub>x</sub> = 3x<sup>2</sup> − 3y = 0 ⇒ y = x<sup>2</sup></span>. Plug into <span class="m">f<sub>y</sub> = 3y<sup>2</sup> − 3x = 0 ⇒ 3(x<sup>2</sup>)<sup>2</sup> − 3x = 0 ⇒ 3x(x<sup>3</sup> − 1) = 0</span>.</p>
+              <p>Critical x-values: <span class="m">x = 0</span> (giving <span class="m">y = 0</span>) and <span class="m">x = 1</span> (giving <span class="m">y = 1</span>).</p>
+              <p>Second partials: <span class="m">r = f<sub>xx</sub> = 6x</span>, <span class="m">s = f<sub>xy</sub> = −3</span>, <span class="m">t = f<sub>yy</sub> = 6y</span>.</p>
+              <p>• At <span class="m">(0, 0)</span>: <span class="m">r = 0, s = −3, t = 0 ⇒ D = (0)(0) − (−3)<sup>2</sup> = −9 &lt; 0</span> ⇒ <strong>Saddle Point</strong>!</p>
+              <p>• At <span class="m">(1, 1)</span>: <span class="m">r = 6, s = −3, t = 6 ⇒ D = 36 − 9 = 27 &gt; 0</span> and <span class="m">r = 6 &gt; 0</span> ⇒ <strong>Local Minimum</strong>, value <span class="m">1 + 1 − 3 = <strong>−1</strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. x<sup>2</sup> + y<sup>2</sup> + (x + y + 1)<sup>2</sup> &nbsp; and &nbsp; 3. 4x<sup>2</sup>−xy+4y<sup>2</sup>+x<sup>3</sup>y+xy<sup>3</sup>−4 &nbsp; and &nbsp; 4. x<sup>4</sup>+y<sup>4</sup></div>
+              <p><strong>#2:</strong> Differentiate <span class="m">f = x<sup>2</sup> + y<sup>2</sup> + (x+y+1)<sup>2</sup></span> with respect to <span class="m">x</span> (freezing <span class="m">y</span>): <span class="m">f<sub>x</sub> = 2x + 2(x+y+1)·(1) = 4x + 2y + 2 = 0</span>. Divide all terms by 2: <span class="m">2x + y = −1</span>. Differentiate with respect to <span class="m">y</span> (freezing <span class="m">x</span>): <span class="m">f<sub>y</sub> = 2y + 2(x+y+1)·(1) = 2x + 4y + 2 = 0</span>. Divide by 2: <span class="m">x + 2y = −1</span>. Subtracting (<span class="m">2x+y = −1</span>) minus (<span class="m">x+2y = −1</span>) gives <span class="m">x − y = 0</span>, so <span class="m">x = y</span>. Plug <span class="m">y = x</span> into <span class="m">2x + x = −1</span>: <span class="m">3x = −1</span>, so <strong><span class="m">(x, y) = (−1/3, −1/3)</span></strong>. Second partials: <span class="m">r = f<sub>xx</sub> = 4, s = f<sub>xy</sub> = 2, t = f<sub>yy</sub> = 4</span>, so <span class="m">D = (4)(4) − 2<sup>2</sup> = 16 − 4 = 12 &gt; 0</span> with <span class="m">r = 4 &gt; 0</span> ⇒ <strong>Minimum</strong>!</p>
+              <p><strong>#3:</strong> Critical points satisfy <span class="m">8x − y + 3x<sup>2</sup>y + y<sup>3</sup> = 0</span> and <span class="m">−x + 8y + x<sup>3</sup> + 3xy<sup>2</sup> = 0</span>. Adding &amp; subtracting yields <span class="m">(0, 0)</span> (with <span class="m">r=8, s=−1, t=8, D=63 &gt; 0 ⇒</span> <strong>Minimum −4</strong>) and two saddle points at <span class="m"><strong>(3/2, −3/2)</strong></span> and <span class="m"><strong>(−3/2, 3/2)</strong></span> (where <span class="m">D &lt; 0</span>).</p>
+              <p><strong>#4 (<span class="m">f = x<sup>4</sup> + y<sup>4</sup></span>):</strong> At <span class="m">(0, 0)</span>, <span class="m">r = 12x<sup>2</sup> = 0, s = 0, t = 12y<sup>2</sup> = 0 ⇒ D = 0</span> (inconclusive!). Look directly: for ANY <span class="m">(x, y) ≠ (0, 0)</span>, even powers satisfy <span class="m">x<sup>4</sup> + y<sup>4</sup> &gt; 0 = f(0, 0)</span> ⇒ <strong>Minimum</strong> at <span class="m">(0, 0)</span>!</p>
+            </div>
+            <div class="final-ans">Every critical point classified cleanly — including D = 0!</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">Lagrange Multipliers (PDF 1): Minimize x²+y²+z² s.t. 2x+3y+5z=30, and Extremize xy on Circle x²+y²=1</span>
+            <span class="tag tag-pdf">Lagrange Multipliers</span>
+          </div>
+          <div class="box box-why" style="margin-bottom:0.8rem;">
+            <div class="box-title">💡 Why ∇f = λ ∇g Works</div>
+            <p>To find the highest/lowest value of <span class="m">f</span> while forced to stay on a fence/constraint <span class="m">g = c</span>, the contour curve of <span class="m">f</span> and the constraint fence <span class="m">g = c</span> must gently kiss tangentially — meaning their perpendicular gradient vectors point in the SAME direction (<span class="m">∇f = λ ∇g</span>)! Define Lagrangian <span class="m">L = f − λ(g − c)</span> and set <span class="m">L<sub>x</sub> = L<sub>y</sub> = L<sub>z</sub> = 0</span>.</p>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">Problem A: Minimize f = x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup> subject to 2x + 3y + 5z = 30</div>
+              <p>Write <span class="m">∇f = ⟨2x, 2y, 2z⟩</span> and <span class="m">∇g = ⟨2, 3, 5⟩</span>. Setting <span class="m">∇f = λ ∇g</span> gives: <span class="m">2x = 2λ ⇒ x = λ</span>, <span class="m">2y = 3λ ⇒ y = <span class="frac"><span class="n">3</span><span class="d">2</span></span>λ</span>, <span class="m">2z = 5λ ⇒ z = <span class="frac"><span class="n">5</span><span class="d">2</span></span>λ</span>.</p>
+              <p>Plug into the constraint <span class="m">2x + 3y + 5z = 30</span>:</p>
+              <div class="mb">2(λ) + 3(<span class="frac"><span class="n">3</span><span class="d">2</span></span>λ) + 5(<span class="frac"><span class="n">5</span><span class="d">2</span></span>λ) = 30 ⇒ <span class="frac"><span class="n">4 + 9 + 25</span><span class="d">2</span></span> λ = 30 ⇒ <span class="frac"><span class="n">38</span><span class="d">2</span></span> λ = 30 ⇒ 19λ = 30 ⇒ λ = <span class="frac"><span class="n">30</span><span class="d">19</span></span></div>
+              <p>Find coordinates: <span class="m">x = <strong><span class="frac"><span class="n">30</span><span class="d">19</span></span></strong></span>, <span class="m">y = <span class="frac"><span class="n">3</span><span class="d">2</span></span>·<span class="frac"><span class="n">30</span><span class="d">19</span></span> = <strong><span class="frac"><span class="n">45</span><span class="d">19</span></span></strong></span>, <span class="m">z = <span class="frac"><span class="n">5</span><span class="d">2</span></span>·<span class="frac"><span class="n">30</span><span class="d">19</span></span> = <strong><span class="frac"><span class="n">75</span><span class="d">19</span></span></strong></span>.</p>
+              <p>Minimum value: <span class="m"><span class="frac"><span class="n">900 + 2025 + 5625</span><span class="d">361</span></span> = <span class="frac"><span class="n">8550</span><span class="d">361</span></span> = <strong><span class="frac"><span class="n">450</span><span class="d">19</span></span></strong> ≈ 23.68</span>!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">Problem B: Max/Min of f(x, y) = xy on unit circle x<sup>2</sup> + y<sup>2</sup> = 1</div>
+              <p>Set <span class="m">∇f = ⟨y, x⟩ = λ ⟨2x, 2y⟩</span> ⇒ <span class="m">y = 2λx</span> and <span class="m">x = 2λy</span>. Multiply first by <span class="m">x</span> and second by <span class="m">y</span>: <span class="m">xy = 2λx<sup>2</sup> = 2λy<sup>2</sup> ⇒ x<sup>2</sup> = y<sup>2</sup></span> (since <span class="m">λ ≠ 0</span>; if <span class="m">λ=0</span> then <span class="m">x=y=0</span> which isn't on the circle!). Plug <span class="m">y<sup>2</sup> = x<sup>2</sup></span> into <span class="m">x<sup>2</sup> + x<sup>2</sup> = 1 ⇒ x<sup>2</sup> = 1/2 ⇒ x = ±<span class="frac"><span class="n">1</span><span class="d">√2</span></span></span>, <span class="m">y = ±<span class="frac"><span class="n">1</span><span class="d">√2</span></span></span>.</p>
+              <p>When signs match: <span class="m">xy = +<strong>1/2</strong></span> (Maximum). When opposite: <span class="m">xy = −<strong>1/2</strong></span> (Minimum).</p>
+            </div>
+            <div class="final-ans">Min distance² = 450/19 (= 8550/361); Circle xy max = +1/2, min = −1/2.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.7 Gradient & Directional Derivative -->
+      <section class="lesson-section" id="gradient-dd">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 3.7 · Steepest Ascent, Unit Directions &amp; Scalar Potentials</span>
+            <h2>Gradient Vector ∇f &amp; Directional Derivative D<sub>u</sub>f</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u3-l7" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 Gradient Compass &amp; Walking Slope Formula</div>
+          <ul>
+            <li><strong>Gradient Vector:</strong> <span class="m">∇f = f<sub>x</sub><span class="hat">i</span> + f<sub>y</sub><span class="hat">j</span> + f<sub>z</sub><span class="hat">k</span></span> always points in the direction of <strong>maximum increase</strong>, and its length <span class="m">|∇f| = <span class="sqrt"><span class="rad">√</span><span class="radicand">f<sub>x</sub><sup>2</sup> + f<sub>y</sub><sup>2</sup> + f<sub>z</sub><sup>2</sup></span></span></span> is the maximum possible steepness!</li>
+            <li><strong>Directional Derivative along any vector <span class="vec">v</span>:</strong> FIRST shrink <span class="vec">v</span> to length 1: <span class="m"><span class="hat">u</span> = <span class="frac"><span class="n"><span class="vec">v</span></span><span class="d">|<span class="vec">v</span>|</span></span></span>. Then dot-multiply components: <span class="m">D<sub>u</sub>f = ∇f · <span class="hat">u</span></span>!</li>
+          </ul>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 Quartet: Gradient, Directional Derivative, Max Slope &amp; Recovering Scalar Potential</span>
+            <span class="tag tag-pdf">Vector Calculus Basics</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. Gradient of 2x²+3y²+z² at (2, 1, 3) &amp; 2. D_u f of x³+y³+z³ at (1, −1, 2) along j − k</div>
+              <p><strong>#1:</strong> <span class="m">∇f = 4x<span class="hat">i</span> + 6y<span class="hat">j</span> + 2z<span class="hat">k</span></span>. At <span class="m">(2, 1, 3)</span>: <span class="m">4(2)<span class="hat">i</span> + 6(1)<span class="hat">j</span> + 2(3)<span class="hat">k</span> = <strong>8<span class="hat">i</span> + 6<span class="hat">j</span> + 6<span class="hat">k</span></strong></span>.</p>
+              <p><strong>#2:</strong> <span class="m">∇f = ⟨3x<sup>2</sup>, 3y<sup>2</sup>, 3z<sup>2</sup>⟩</span>. At <span class="m">(1, −1, 2)</span>: <span class="m">∇f = ⟨3(1), 3(1), 3(4)⟩ = ⟨3, 3, 12⟩</span>.</p>
+              <p>Direction vector is <span class="m"><span class="vec">v</span> = <span class="hat">j</span> − <span class="hat">k</span> = ⟨0, 1, −1⟩</span>. Its length is <span class="m">|<span class="vec">v</span>| = <span class="sqrt"><span class="rad">√</span><span class="radicand">0<sup>2</sup>+1<sup>2</sup>+(−1)<sup>2</sup></span></span> = <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span></span>. So <span class="m"><span class="hat">u</span> = <span class="frac"><span class="n">1</span><span class="d">√2</span></span>⟨0, 1, −1⟩</span>.</p>
+              <p>Dot product: <span class="m">D<sub>u</sub>f = <span class="frac"><span class="n">3(0) + 3(1) + 12(−1)</span><span class="d">√2</span></span> = <span class="frac"><span class="n">3 − 12</span><span class="d">√2</span></span> = <strong>−<span class="frac"><span class="n">9</span><span class="d">√2</span></span></strong></span>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3. Max Slope of x²−y²+z² at (1, −2, 3) &amp; 4. Scalar Potential φ with ∇φ = (4xy−z³)i + 2x²j − 3xz²k</div>
+              <p><strong>#3:</strong> <span class="m">∇f = ⟨2x, −2y, 2z⟩</span>. At <span class="m">(1, −2, 3)</span>: <span class="m">⟨2, +4, 6⟩</span>. Max directional derivative is <span class="m">|∇f| = <span class="sqrt"><span class="rad">√</span><span class="radicand">2<sup>2</sup> + 4<sup>2</sup> + 6<sup>2</sup></span></span> = <span class="sqrt"><span class="rad">√</span><span class="radicand">4 + 16 + 36</span></span> = <strong><span class="sqrt"><span class="rad">√</span><span class="radicand">56</span></span></strong> (= 2√14)</span>.</p>
+              <p><strong>#4:</strong> Since <span class="m">φ<sub>x</sub> = 4xy − z<sup>3</sup></span>, integrate by <span class="m">x</span> (freezing <span class="m">y, z</span>): <span class="m">φ = 2x<sup>2</sup>y − xz<sup>3</sup> + g(y, z)</span>. Check <span class="m">∂φ/∂y = 2x<sup>2</sup> + g<sub>y</sub> = 2x<sup>2</sup> ⇒ g<sub>y</sub> = 0</span>. Check <span class="m">∂φ/∂z = −3xz<sup>2</sup> + g<sub>z</sub> = −3xz<sup>2</sup> ⇒ g<sub>z</sub> = 0</span>. So <span class="m">g</span> is just a constant <span class="m">C</span>! Answer: <span class="m"><strong>φ(x, y, z) = 2x<sup>2</sup>y − xz<sup>3</sup> + C</strong></span>.</p>
+            </div>
+            <div class="final-ans">∇f = 8i+6j+6k | D_u f = −9/√2 | Max slope √56 | φ = 2x²y − xz³ + C.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.8 Jacobians -->
+      <section class="lesson-section" id="jacobian">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 3.8 · Jacobian Determinants &amp; Chain Rule</span>
+            <h2>Jacobians: Stretching Coordinate Grids</h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u3-l8" /> Understood</label>
+        </div>
+
+        <div class="box box-zero">
+          <div class="box-title">🧱 Quick Zero-Knowledge Determinant Refresher (No Unit 5 Needed Yet!)</div>
+          <p>A <strong>2×2 determinant</strong> is a cross-subtraction inside vertical bars: <span class="m"><span class="det-box"><span class="mat-row"><span class="mat-cell">a</span><span class="mat-cell">b</span></span><span class="mat-row"><span class="mat-cell">c</span><span class="mat-cell">d</span></span></span> = ad − bc</span>.</p>
+          <p>The <strong>Jacobian</strong> puts row 1 = partials of <span class="m">u</span>, row 2 = partials of <span class="m">v</span>:</p>
+          <div class="mb">
+            J = <span class="frac"><span class="n">∂(u, v)</span><span class="d">∂(x, y)</span></span> = <span class="det-box">
+              <span class="mat-row"><span class="mat-cell">u<sub>x</sub></span><span class="mat-cell">u<sub>y</sub></span></span>
+              <span class="mat-row"><span class="mat-cell">v<sub>x</sub></span><span class="mat-cell">v<sub>y</sub></span></span>
+            </span> = u<sub>x</sub> v<sub>y</sub> − u<sub>y</sub> v<sub>x</sub>
+          </div>
+          <p><strong>Chain Rule for Jacobians:</strong> Just like fractions cancel! <span class="m"><span class="frac"><span class="n">∂(x, y)</span><span class="d">∂(r, θ)</span></span> = <span class="frac"><span class="n">∂(x, y)</span><span class="d">∂(u, v)</span></span> · <span class="frac"><span class="n">∂(u, v)</span><span class="d">∂(r, θ)</span></span></span>, and <span class="m">J · J<sup>−1</sup> = 1</span>!</p>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head">
+            <span class="example-title">PDF 1 Jacobian Trio: Trig 2×2, Symmetric 3×3 Factoring &amp; Chain Rule Multiplication</span>
+            <span class="tag tag-pdf">Jacobian Problems</span>
+          </div>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-label">1. 2×2 Jacobian: u = x sin y, &nbsp; v = y sin x</div>
+              <p>Partials: <span class="m">u<sub>x</sub> = sin y</span>, <span class="m">u<sub>y</sub> = x cos y</span>, <span class="m">v<sub>x</sub> = y cos x</span>, <span class="m">v<sub>y</sub> = sin x</span>.</p>
+              <div class="mb">
+                J = <span class="det-box"><span class="mat-row"><span class="mat-cell">sin y</span><span class="mat-cell">x cos y</span></span><span class="mat-row"><span class="mat-cell">y cos x</span><span class="mat-cell">sin x</span></span></span>
+                = <strong>sin x sin y − xy cos x cos y</strong>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-label">2. 3×3 Jacobian: u = xyz, &nbsp; v = x² + y² + z², &nbsp; w = x + y + z</div>
+              <p>Compute every partial derivative first:</p>
+              <p>Row 1 (<span class="m">u</span>): <span class="m">yz, &nbsp; xz, &nbsp; xy</span>. &nbsp;Row 2 (<span class="m">v</span>): <span class="m">2x, &nbsp; 2y, &nbsp; 2z</span>. &nbsp;Row 3 (<span class="m">w</span>): <span class="m">1, &nbsp; 1, &nbsp; 1</span>.</p>
+              <p>Factor the <span class="m">2</span> out of Row 2: <span class="m">J = 2 × det([yz, xz, xy], [x, y, z], [1, 1, 1])</span>.</p>
+              <p>Subtract Column 3 from Column 1 (<span class="m">C<sub>1</sub> → C<sub>1</sub> − C<sub>3</sub></span>) and from Column 2 (<span class="m">C<sub>2</sub> → C<sub>2</sub> − C<sub>3</sub></span>) to create zeros in the bottom row!</p>
+              <div class="mb">
+                J = 2 <span class="det-box">
+                  <span class="mat-row"><span class="mat-cell">y(z−x)</span><span class="mat-cell">x(z−y)</span><span class="mat-cell">xy</span></span>
+                  <span class="mat-row"><span class="mat-cell">x−z</span><span class="mat-cell">y−z</span><span class="mat-cell">z</span></span>
+                  <span class="mat-row"><span class="mat-cell">0</span><span class="mat-cell">0</span><span class="mat-cell">1</span></span>
+                </span>
+              </div>
+              <p>Expand along Row 3 (<span class="m">0 − 0 + 1 × (top-left 2×2)</span>), pulling out <span class="m">(x − z)</span> from Col 1 and <span class="m">(y − z)</span> from Col 2 (note <span class="m">z−x = −(x−z)</span> and <span class="m">z−y = −(y−z)</span>):</p>
+              <div class="mb">
+                J = 2(x − z)(y − z) <span class="det-box"><span class="mat-row"><span class="mat-cell">−y</span><span class="mat-cell">−x</span></span><span class="mat-row"><span class="mat-cell">1</span><span class="mat-cell">1</span></span></span>
+                = 2(x − z)(y − z)(−y − (−x))
+                = <strong>2(x − y)(y − z)(x − z)</strong>
+              </div>
+              <p><em>Quick sanity check at (1, 2, 3):</em> <span class="m">2(1−2)(2−3)(1−3) = 2(−1)(−1)(−2) = −4</span>, matching direct cofactor expansion!</p>
+            </div>
+            <div class="step-card">
+              <div class="step-label">3. Chain Rule: x = a(u + v), y = b(u − v) and u = r² cos 2θ, v = r² sin 2θ</div>
+              <p>First <span class="m"><span class="frac"><span class="n">∂(x, y)</span><span class="d">∂(u, v)</span></span> = <span class="det-box"><span class="mat-row"><span class="mat-cell">a</span><span class="mat-cell">a</span></span><span class="mat-row"><span class="mat-cell">b</span><span class="mat-cell">−b</span></span></span> = −ab − ab = −2ab</span>.</p>
+              <p>Second <span class="m"><span class="frac"><span class="n">∂(u, v)</span><span class="d">∂(r, θ)</span></span> = <span class="det-box"><span class="mat-row"><span class="mat-cell">2r cos 2θ</span><span class="mat-cell">−2r<sup>2</sup> sin 2θ</span></span><span class="mat-row"><span class="mat-cell">2r sin 2θ</span><span class="mat-cell">2r<sup>2</sup> cos 2θ</span></span></span> = 4r<sup>3</sup>(cos<sup>2</sup>2θ + sin<sup>2</sup>2θ) = 4r<sup>3</sup></span>.</p>
+              <p>Multiply them together: <span class="m"><span class="frac"><span class="n">∂(x, y)</span><span class="d">∂(r, θ)</span></span> = (−2ab)(4r<sup>3</sup>) = <strong>−8abr<sup>3</sup></strong></span>!</p>
+            </div>
+            <div class="final-ans">1: sin x sin y − xy cos x cos y | 2: 2(x−y)(y−z)(x−z) | 3: −8abr³.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.9 Interactive Lab & Quiz -->
+      <section class="lesson-section" id="u3-lab">
+        <div class="lesson-header">
+          <div>
+            <span class="lesson-num">Lesson 3.9 · Interactive Gradient Lab &amp; Self-Check</span>
+            <h2>Explore Partials &amp; Gradients Live on <span class="m">f(x, y) = x<sup>2</sup> + 3xy + y<sup>2</sup></span></h2>
+          </div>
+          <label class="check-understood"><input type="checkbox" data-lesson-id="u3-l9" /> Understood</label>
+        </div>
+
+        <div class="lab-card">
+          <h3>🧭 Interactive Partial Slope &amp; Gradient Explorer</h3>
+          <p style="margin:0 0 0.6rem; color:var(--text-muted); font-size:0.92rem;">
+            Slide <span class="m">x</span> and <span class="m">y</span> to watch how freezing one variable gives <span class="m">f<sub>x</sub> = 2x + 3y</span> and <span class="m">f<sub>y</sub> = 3x + 2y</span>, and how both combine into the steepest uphill arrow <span class="m">∇f</span>!
+          </p>
+          <div class="lab-grid">
+            <div>
+              <label for="lab-u3-x"><strong>East position <span class="m">x</span>:</strong> <span id="lab-u3-xval">2</span></label><br>
+              <input type="range" id="lab-u3-x" min="-5" max="5" step="1" value="2" style="width:100%;" />
+            </div>
+            <div>
+              <label for="lab-u3-y"><strong>North position <span class="m">y</span>:</strong> <span id="lab-u3-yval">1</span></label><br>
+              <input type="range" id="lab-u3-y" min="-5" max="5" step="1" value="1" style="width:100%;" />
+            </div>
+          </div>
+          <div id="lab-u3-out" class="box box-calc" style="margin-top:0.9rem; margin-bottom:0;"></div>
+        </div>
+
+        <div class="box box-exam" style="margin-bottom:1.25rem;">
+          <div class="box-title">🎯 Exam Preparation Checklist — Unit 3 Key Checks</div>
+          <ul>
+            <li><strong>2D Limits:</strong> Always test BOTH straight lines (<span class="m">y = mx</span>) AND curved parabolas (<span class="m">y = mx<sup>2</sup></span>). To PROVE a limit exists, use Polar Coordinates <span class="m">x = r cos θ, y = r sin θ</span>!</li>
+            <li><strong>Euler’s Theorem:</strong> If <span class="m">u = f<sup>−1</sup>(expression)</span> (like <span class="m">cos<sup>−1</sup></span> or <span class="m">tan<sup>−1</sup></span>), unwrap <span class="m">z = f(u)</span> first, find its degree <span class="m">n</span>, and apply <span class="m">x u<sub>x</sub> + y u<sub>y</sub> = n f(u)/f'(u)</span>!</li>
+            <li><strong>Directional Derivative:</strong> ALWAYS convert direction vector <span class="vec">v</span> to unit length (<span class="m"><span class="hat">u</span> = <span class="vec">v</span>/|<span class="vec">v</span>|</span>) before computing <span class="m">∇f · <span class="hat">u</span></span>.</li>
+            <li><strong>Tangent Plane:</strong> Remember <span class="m">z − z<sub>0</sub></span> is essential in 3D surfaces <span class="m">z = f(x, y)</span>!</li>
+          </ul>
+        </div>
+
+        <div class="quiz-card">
+          <p><strong>1. If a 2D limit <span class="m">lim<sub>(x,y)→(0,0)</sub> f(x, y)</span> gives <span class="m">0</span> along EVERY straight line <span class="m">y = mx</span>, is the limit guaranteed to exist and equal 0?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-correct="false" data-reason="Careful! Look back at x²y/(x⁴ + y²): every straight line gave 0, yet the curved parabola y = x² gave 1/2, so the limit DNE!">Yes — checking all straight lines covers every direction.</button>
+            <button type="button" class="quiz-opt" data-correct="true" data-reason="Correct! Curved paths like parabolas y = mx² or cubics can sneak in with a different limit. Use Polar Coordinates or Squeeze Theorem to truly prove a limit exists.">No — curved paths like parabolas y = mx² can give a different value!</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="box box-exam" style="margin-bottom:1.25rem;">
+          <div class="box-title">🎯 Exam Preparation Checklist — Unit 3 Key Checks</div>
+          <ul>
+            <li><strong>2D Limits:</strong> Always test BOTH straight lines (<span class="m">y = mx</span>) AND curved parabolas (<span class="m">y = mx<sup>2</sup></span>). To PROVE a limit exists, use Polar Coordinates <span class="m">x = r cos θ, y = r sin θ</span>!</li>
+            <li><strong>Euler’s Theorem:</strong> If <span class="m">u = f<sup>−1</sup>(expression)</span> (like <span class="m">cos<sup>−1</sup></span> or <span class="m">tan<sup>−1</sup></span>), unwrap <span class="m">z = f(u)</span> first, find its degree <span class="m">n</span>, and apply <span class="m">x u<sub>x</sub> + y u<sub>y</sub> = n f(u)/f'(u)</span>!</li>
+            <li><strong>Directional Derivative:</strong> ALWAYS convert direction vector <span class="vec">v</span> to unit length (<span class="m"><span class="hat">u</span> = <span class="vec">v</span>/|<span class="vec">v</span>|</span>) before computing <span class="m">∇f · <span class="hat">u</span></span>.</li>
+            <li><strong>Tangent Plane:</strong> Remember <span class="m">z − z<sub>0</sub></span> is essential in 3D surfaces <span class="m">z = f(x, y)</span>!</li>
+          </ul>
+        </div>
+
+        <div class="quiz-card">
+          <p><strong>2. In the Second Derivative Test, if at a critical point <span class="m">r = f<sub>xx</sub> = −6</span>, <span class="m">s = f<sub>xy</sub> = 2</span>, and <span class="m">t = f<sub>yy</sub> = −4</span>, what kind of point is it?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-correct="true" data-reason="Compute D = rt − s² = (−6)(−4) − 2² = 24 − 4 = 20 > 0. Since D > 0 and r = −6 < 0 (curving downward like a dome), it is a Local Maximum!">Local Maximum (since D = 20 &gt; 0 and r = −6 &lt; 0).</button>
+            <button type="button" class="quiz-opt" data-correct="false" data-reason="Notice (−6) × (−4) = +24! Subtract 2² = 4 gives D = +20 > 0 (not negative), and r < 0 means concave down (a hilltop/maximum).">Saddle Point (because r &lt; 0 and t &lt; 0).</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <div class="unit-footer-nav">
+        <a href="unit2.html" class="btn">← Previous: Unit 2 (Infinite Series)</a>
+        <a href="unit4.html" class="btn btn-primary">Next: Unit 4 — Differential Equations →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    IC Notes · Unit 3: Calculus of Several Variables
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
